@@ -313,8 +313,8 @@ def test_pick_list_says_what_each_same_name_company_is():
         r("https://www.apollo.com/funds", "Funds | Apollo Global Management"),
         r("https://www.apollo.io/blog/new-home", "Building Apollo's New Home"),
     ]
-    probes = [probe("apollo.io", "The AI GTM System for Go-to-Market Teams &amp; Sales", order=2)]
+    probes = [probe("apollo.com", "Home"), probe("apollo.io", "The AI GTM System for Go-to-Market Teams &amp; Sales | Apollo", order=2)]
     described = {c["domain"]: c["description"] for c in choose("Apollo", results, probes)["candidates"]}
-    assert described["apollo.com"] == "Home | Apollo Global Management"
+    assert described["apollo.com"] == "Apollo Global Management"
     assert described["apollo.io"] == "The AI GTM System for Go-to-Market Teams & Sales"
-    assert resolve._description("Apollo", "Apollo") == ""
+    assert resolve._description(["Apollo", "Home | Apollo.ai"], "Apollo", "apollo.ai") == ""

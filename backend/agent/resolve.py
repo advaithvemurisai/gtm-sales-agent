@@ -172,14 +172,14 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = (), spelli
     redirects = {p["probed"]: p["domain"] for p in probes}
     by_domain: dict[str, dict] = {}
 
-    homepage_titles: dict[str, str] = {}
+    titles: dict[str, list[tuple[bool, str]]] = {}  # (is the homepage, title) per domain, for descriptions
 
     def add(domain: str, title: str, score: float, rank: int, homepage: bool = False) -> None:
         label = domain_label(domain)
         title_name = _title_name(title)
         name = title_name if title_name and similarity(title_name, label) >= 0.6 else label.capitalize()
-        if homepage and title.strip():
-            homepage_titles.setdefault(domain, title)
+        if title.strip():
+            titles.setdefault(domain, []).append((homepage, title))
         current = by_domain.get(domain)
         if current is None or score > current["score"]:
             by_domain[domain] = {"name": name, "domain": domain, "score": score,
@@ -209,7 +209,8 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = (), spelli
                 homepage=True)
 
     for candidate in by_domain.values():
-        candidate["description"] = _description(homepage_titles.get(candidate["domain"], ""), candidate["name"])
+        ordered = sorted(titles.get(candidate["domain"], []), key=lambda item: not item[0])  # homepages first
+        candidate["description"] = _description([title for _, title in ordered], candidate["name"], candidate["domain"])
         candidate["mentions"] = _mentions(candidate["domain"], results)
         candidate["exact"] = similarity(typed, domain_label(candidate["domain"])) == 1.0
     return sorted(by_domain.values(), key=lambda c: (-c["score"], not c["exact"], -c["mentions"], c["rank"]))
@@ -246,14 +247,26 @@ def _public(candidate: dict) -> dict:
     return {"name": candidate["name"], "domain": candidate["domain"]}
 
 
-def _description(title: str, name: str) -> str:
-    """A homepage title as a one-line hint of what a company does, for telling same-name companies apart
-    ("Home | Apollo Global Management", "The AI GTM System for Go-to-Market Teams"). Empty when the title is
-    only the name."""
-    text = re.sub(r"\s+", " ", html.unescape(title or "")).strip()
-    if not text or "".join(_words(text)) == "".join(_words(name)):
-        return ""
-    return text if len(text) <= 80 else text[:79].rsplit(" ", 1)[0] + "…"
+_GENERIC_TITLE_PARTS = {"home", "homepage", "home page", "welcome", "official site", "official website", "404",
+                        "not found", "page not found"}
+
+
+def _description(titles: list[str], name: str, domain: str) -> str:
+    """A one-line hint of what a company does, from its page titles, for telling same-name companies apart in
+    the pick-list ("Apollo Global Management", "The AI GTM System for Go-to-Market Teams").
+
+    Title parts that only repeat the company's name or domain, or say "Home", are dropped; the first title with
+    anything left wins. Empty when no title says more than the name.
+    """
+    own = {"".join(_words(name)), domain_label(domain), "".join(_words(domain))}
+    for title in titles:
+        parts = re.split(r"\s+[|\-–—·:]\s+|\s*\|\s*|:\s+", re.sub(r"\s+", " ", html.unescape(title)).strip())
+        kept = [part.strip() for part in parts
+                if part.strip() and "".join(_words(part)) not in own and part.strip().lower() not in _GENERIC_TITLE_PARTS]
+        if kept:
+            text = " · ".join(kept)
+            return text if len(text) <= 80 else text[:79].rsplit(" ", 1)[0] + "…"
+    return ""
 
 
 def _assert_public_host(host: str) -> None:
