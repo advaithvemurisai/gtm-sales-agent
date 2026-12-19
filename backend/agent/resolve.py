@@ -7,7 +7,8 @@ its domain:
 - With a website, the domain is checked (it must exist and load) and becomes the identity.
 - Without one, two searches for the official site and probes of the name as a domain (name.com, name.ai,
   ...) yield candidate domains, which code scores by how closely they match the typed name, allowing for
-  typos. One clear match is used; several close matches are
+  typos. When nothing matches the typed spelling exactly, the spelling the search results themselves use
+  ("Databricks" for "Databriks") is probed as a domain too. One clear match is used; several close matches are
   returned to the user to choose from; no match leaves the identity unconfirmed (research still runs, so a
   fictional company finds nothing, but the verdict is marked unconfirmed).
 """
@@ -33,6 +34,11 @@ DOMINANT_MENTIONS = 2  # search results naming a domain before it can win over e
 FETCH_TIMEOUT_SECONDS = 8
 PROBE_TIMEOUT_SECONDS = 5
 _PROBE_TLDS = ("com", "ai", "io", "app", "co", "so")
+# TLDs companies use worldwide. A same-name site on a country's own TLD (vanta.co.jp) is a regional namesake,
+# not a rival to the global company the results point to; one on these (apollo.io vs apollo.com) is.
+_GLOBAL_TLDS = {*_PROBE_TLDS, "net", "org", "dev", "tech", "xyz", "inc", "us"}
+SPELLING_MIN_TITLES = 2  # search-result titles that must use a near spelling before it is probed
+SPELLING_PENALTY = 0.05  # a match on the results' spelling ranks just below one on the typed spelling
 # Page titles of parked, for-sale, blocked or broken sites; a probed domain showing one isn't a company.
 _DEAD_SITE_MARKERS = (
     "for sale", "buy this domain", "domain is", "parked", "something went wrong", "access denied", "just a moment",
@@ -40,6 +46,7 @@ _DEAD_SITE_MARKERS = (
     "under construction", "index of", "account suspended", "default web page", "welcome to nginx",
 )
 _MAX_REDIRECTS = 3
+_TITLE_SEARCH_CHARS = 2_000_000
 
 # Sites that describe companies rather than being one; they are never a company's own domain.
 _DIRECTORY_DOMAINS = {
@@ -49,6 +56,7 @@ _DIRECTORY_DOMAINS = {
     "cbinsights.com", "indeed.com", "builtin.com", "wellfound.com", "producthunt.com", "apple.com",
     "play.google.com", "google.com", "yahoo.com", "reuters.com", "cnbc.com", "wsj.com", "nytimes.com",
     "sec.gov", "craft.co", "owler.com", "dnb.com", "rocketreach.co", "trustpilot.com", "tavily.com",
+    "cutestat.com", "siterate.org", "webcatalog.io",
 }
 _QUERY_SUFFIXES = ("homepage", "official site")
 _NAME_FILLER = {"inc", "llc", "ltd", "limited", "corp", "corporation", "co", "company", "the", "gmbh", "plc", "sa", "ag"}
@@ -114,19 +122,52 @@ def _title_name(title: str) -> str:
 
 
 def _mentions(domain: str, results: list[dict]) -> int:
-    """How many search results are on the domain or name it: the famous namesake is the one results point to."""
+    """How many search results are on the domain or name it: the famous namesake is the one results point to.
+
+    The domain has to appear whole: "vanta.co" inside "vanta.com/about" or "vanta.co.jp" isn't a mention.
+    """
+    named = re.compile(rf"(?<![a-z0-9.-]){re.escape(domain)}(?![a-z0-9-]|\.[a-z0-9])")
     return sum(
         1 for r in results
-        if domain_of(r.get("url")) == domain or domain in f"{r.get('title') or ''} {r.get('content') or ''}".lower()
+        if domain_of(r.get("url")) == domain or named.search(f"{r.get('title') or ''} {r.get('content') or ''}".lower())
     )
 
 
-def _candidates(typed: str, results: list[dict], probes: list[dict] = ()) -> list[dict]:
+def _is_global(domain: str) -> bool:
+    return domain.rsplit(".", 1)[-1] in _GLOBAL_TLDS and domain.count(".") == 1
+
+
+def spellings_in_results(typed: str, results: list[dict]) -> list[str]:
+    """Near spellings of the typed name that search-result titles use, most common first ("Databriks" ->
+    ["databricks"]). Search engines correct typos, so the titles usually carry the real name even when no
+    result is the company's own site; directory and encyclopedia titles count here. The typed spelling itself
+    is left out."""
+    size = len(_words(typed))
+    typed_key = "".join(_words(typed))
+    counts: dict[str, int] = {}
+    for result in results:
+        words = _words(result.get("title") or "")
+        found = {"".join(words[i:i + size]) for i in range(len(words) - size + 1)}
+        for key in found:
+            if key != typed_key and similarity(typed_key, key) >= MATCH_SCORE:
+                counts[key] = counts.get(key, 0) + 1
+    ranked = sorted(counts, key=lambda key: (-counts[key], -similarity(typed_key, key)))
+    return [key for key in ranked if counts[key] >= SPELLING_MIN_TITLES]
+
+
+def _candidates(typed: str, results: list[dict], probes: list[dict] = (), spelling: str | None = None) -> list[dict]:
     """One scored candidate per company domain, best first.
 
     Candidates come from search results and from probed domains (typed-name.com/.ai/...; see probe_domains).
-    A domain that redirects (klavyio.com -> klaviyo.com) counts as where it lands.
+    A domain that redirects (klavyio.com -> klaviyo.com) counts as where it lands. With a spelling taken from
+    the results (see spellings_in_results), a name is scored against it as well, just below the typed name.
     """
+    def score(name: str) -> float:
+        typed_score = similarity(typed, name)
+        if not spelling:
+            return typed_score
+        return max(typed_score, round(similarity(spelling, name) - SPELLING_PENALTY, 3))
+
     redirects = {p["probed"]: p["domain"] for p in probes}
     by_domain: dict[str, dict] = {}
 
@@ -152,14 +193,14 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = ()) -> lis
         # mrcy.com) or when the domain itself names the same thing. A domain that doesn't spell the name is
         # never an exact match, so it can't outrank one that does.
         is_homepage = urlparse(result.get("url") or "").path.strip("/") == ""
-        title_score = similarity(typed, title_name) if title_name and (is_homepage or similarity(title_name, label) >= MATCH_SCORE) else 0
+        title_score = score(title_name) if title_name and (is_homepage or similarity(title_name, label) >= MATCH_SCORE) else 0
         if similarity(typed, label) < 1.0:
             title_score = min(title_score, 0.95)
-        add(domain, result.get("title") or "", max(similarity(typed, label), title_score), rank)
+        add(domain, result.get("title") or "", max(score(label), title_score), rank)
 
     for probe in probes:
         if probe["domain"] not in _DIRECTORY_DOMAINS:
-            add(probe["domain"], probe["title"], similarity(typed, domain_label(probe["domain"])), len(results) + probe["order"])
+            add(probe["domain"], probe["title"], score(domain_label(probe["domain"])), len(results) + probe["order"])
 
     for candidate in by_domain.values():
         candidate["mentions"] = _mentions(candidate["domain"], results)
@@ -167,21 +208,27 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = ()) -> lis
     return sorted(by_domain.values(), key=lambda c: (-c["score"], not c["exact"], -c["mentions"], c["rank"]))
 
 
-def choose(typed: str, results: list[dict], probes: list[dict] = ()) -> dict:
+def choose(typed: str, results: list[dict], probes: list[dict] = (), spelling: str | None = None) -> dict:
     """Decide from search results and probed domains: {"status": "resolved" | "ambiguous" | "not_found", ...}.
 
     One clear best match resolves. When several match about as well, the one the search results point to far
     more often (at least DOMINANT_MENTIONS, and twice any rival) is the company people mean; otherwise the
-    user picks.
+    user picks. Popularity never settles a clash between two sites that both own the exact name on a global
+    TLD and both appear in the results (apollo.com, Apollo Global, vs apollo.io): those are two real
+    companies, and the user picks.
     """
-    strong = [c for c in _candidates(typed, results, probes) if c["score"] >= MATCH_SCORE]
+    strong = [c for c in _candidates(typed, results, probes, spelling) if c["score"] >= MATCH_SCORE]
     if not strong:
         return {"status": "not_found", "candidates": []}
     close = [c for c in strong if c["score"] >= strong[0]["score"] - RIVAL_MARGIN]
     if len(close) == 1:
         return {"status": "resolved", "company": _public(close[0])}
     leader = max(close, key=lambda c: c["mentions"])
-    if leader["mentions"] >= DOMINANT_MENTIONS and all(leader["mentions"] >= 2 * c["mentions"] for c in close if c is not leader):
+    same_name_rival = leader["exact"] and any(
+        c["exact"] and c["mentions"] and _is_global(c["domain"]) for c in close if c is not leader
+    )
+    if (not same_name_rival and leader["mentions"] >= DOMINANT_MENTIONS
+            and all(leader["mentions"] >= 2 * c["mentions"] for c in close if c is not leader)):
         return {"status": "resolved", "company": _public(leader)}
     return {"status": "ambiguous", "candidates": [_public(c) for c in strong[:MAX_CANDIDATES]]}
 
@@ -202,6 +249,16 @@ def _assert_public_host(host: str) -> None:
             raise WebsiteUnreachable(f"{host} isn't a public website")
 
 
+def _get(url: str, timeout: float) -> httpx.Response:
+    """GET without following redirects; a dropped connection is retried once, since a blip shouldn't make a real
+    website read as unreachable."""
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; research-bot)"}
+    try:
+        return httpx.get(url, timeout=timeout, follow_redirects=False, headers=headers)
+    except (httpx.ConnectError, httpx.ReadError, httpx.RemoteProtocolError):
+        return httpx.get(url, timeout=timeout, follow_redirects=False, headers=headers)
+
+
 def check_website(domain: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> dict:
     """Confirm a domain exists and is public; return its final domain (after redirects) and page title.
 
@@ -213,8 +270,7 @@ def check_website(domain: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> dict:
         host = urlparse(url).hostname or ""
         _assert_public_host(host)
         try:
-            response = httpx.get(url, timeout=timeout, follow_redirects=False,
-                                 headers={"User-Agent": "Mozilla/5.0 (compatible; research-bot)"})
+            response = _get(url, timeout)
         except httpx.TimeoutException:
             return {"domain": registrable_domain(host), "title": ""}
         except httpx.HTTPError as error:
@@ -222,7 +278,8 @@ def check_website(domain: str, timeout: float = FETCH_TIMEOUT_SECONDS) -> dict:
         if response.is_redirect and response.headers.get("location"):
             url = urljoin(url, response.headers["location"])
             continue
-        match = re.search(r"<title[^>]*>(.*?)</title>", response.text[:200_000], re.I | re.S)
+        # Some homepages inline a lot of script before the title (databricks.com's sits past 200 KB).
+        match = re.search(r"<title[^>]*>(.*?)</title>", response.text[:_TITLE_SEARCH_CHARS], re.I | re.S)
         return {"domain": registrable_domain(host), "title": re.sub(r"\s+", " ", match.group(1)).strip() if match else ""}
     return {"domain": registrable_domain(urlparse(url).hostname or domain), "title": ""}
 
@@ -295,7 +352,13 @@ def resolve_company(name: str, website: str | None) -> dict:
     with ThreadPoolExecutor(max_workers=1) as pool:
         probing = pool.submit(probe_domains, typed)
         results = search_official_sites(typed)
-        decision = choose(typed, results, probing.result())
+        probes = probing.result()
+    decision = choose(typed, results, probes)
+    exact_hit = decision["status"] == "resolved" and domain_label(decision["company"]["domain"]) == "".join(_words(typed))
+    spellings = [] if exact_hit else spellings_in_results(typed, results)
+    if spellings:
+        # No site owns the typed spelling; probe the one the results use (databricks.com for "Databriks").
+        decision = choose(typed, results, probes + probe_domains(spellings[0]), spelling=spellings[0])
     if decision["status"] == "ambiguous":
         raise CompanyChoiceNeeded(typed, decision["candidates"])
     if decision["status"] == "not_found":

@@ -229,3 +229,79 @@ def test_probe_domains_drops_dead_and_unrelated_sites(monkeypatch):
     monkeypatch.setattr(resolve, "check_website", fake_check)
     assert [p["domain"] for p in resolve.probe_domains("Linear")] == ["linear.app"]
     assert resolve.probe_domains("A") == []
+
+
+def test_domain_mentions_must_be_whole():
+    results = [r("https://www.vanta.com/about", "Vanta", "See vanta.com/pricing or the Japanese site vanta.co.jp.")]
+    assert resolve._mentions("vanta.com", results) == 1
+    assert resolve._mentions("vanta.co", results) == 0
+    assert resolve._mentions("vanta.co.jp", results) == 1
+
+
+def test_results_spelling_is_found_when_the_typed_one_is_a_typo():
+    results = [
+        r("http://thedatabricks.com", "Home - The DataBricks"),
+        r("https://pt.wikipedia.org/wiki/Databricks", "Databricks – Wikipédia"),
+        r("https://www.dnb.com/x", "DATABRICKS, INC. | D&B Business Directory"),
+        r("https://netmag.tw/tag/databriks", "Databriks archive"),
+    ]
+    assert resolve.spellings_in_results("Databriks", results) == ["databricks"]
+    assert resolve.spellings_in_results("Datadog", [r("https://a.example", "Datadog")] * 3) == []
+
+
+def test_typo_resolves_to_the_site_spelled_like_the_results(monkeypatch):
+    results = [
+        r("http://thedatabricks.com", "Home - The DataBricks"),
+        r("https://pt.wikipedia.org/wiki/Databricks", "Databricks – Wikipédia"),
+        r("https://www.dnb.com/x", "DATABRICKS, INC. | D&B Business Directory"),
+    ]
+    probes = {"databricks": [probe("databricks.com", "Databricks: Leading Data and AI Platform")]}
+    monkeypatch.setattr(resolve, "tavily_search", lambda query, *a, **k: results)
+    monkeypatch.setattr(resolve, "probe_domains", lambda typed: probes.get(typed, []))
+
+    identity = resolve_company("Databriks", None)
+    assert identity["domain"] == "databricks.com" and identity["match"] == "corrected"
+
+
+def test_two_companies_owning_the_exact_name_make_the_user_pick():
+    results = [
+        r("http://www.apollo.com/homepage", "Home | Apollo Global Management"),
+        r("https://www.apollo.com/aboutus", "About | Apollo Global Management"),
+        r("https://www.apollo.com/funds", "Funds | Apollo Global Management"),
+        r("https://www.apollo.io/blog/new-home", "Building Apollo's New Home"),
+    ]
+    probes = [probe("apollo.com", "Home"), probe("apollo.io", "The AI GTM System", order=2)]
+    decision = choose("Apollo", results, probes)
+    assert decision["status"] == "ambiguous"
+    assert {"apollo.com", "apollo.io"} <= {c["domain"] for c in decision["candidates"]}
+
+
+def test_a_regional_namesake_does_not_block_the_global_company():
+    results = [
+        r("https://www.vanta.com/about", "Vanta: About us"),
+        r("https://www.vanta.com/resources/what-is-vanta", "What is Vanta? | Vanta"),
+        r("https://vanta.co.jp", "Vanta | Home"),
+    ]
+    probes = [probe("vanta.com", "SOC 2 compliance"), probe("vanta.co", "Vanta Consortium", order=4)]
+    assert choose("Vanta", results, probes)["company"]["domain"] == "vanta.com"
+
+
+def test_title_is_read_past_a_long_inline_script(monkeypatch):
+    page = "<html><head><script>" + "x" * 500_000 + "</script><title>Databricks: Data and AI</title>"
+    monkeypatch.setattr(socket, "getaddrinfo", lambda host, *a, **k: [(None, None, None, None, ("93.184.216.34", 443))])
+    monkeypatch.setattr(resolve.httpx, "get", lambda url, **k: httpx.Response(200, text=page))
+    assert resolve.check_website("databricks.com")["title"] == "Databricks: Data and AI"
+
+
+def test_a_dropped_connection_is_retried_once(monkeypatch):
+    calls = []
+
+    def flaky(url, **k):
+        calls.append(url)
+        if len(calls) == 1:
+            raise httpx.ConnectError("reset")
+        return httpx.Response(200, text="<title>Linear</title>")
+
+    monkeypatch.setattr(socket, "getaddrinfo", lambda host, *a, **k: [(None, None, None, None, ("93.184.216.34", 443))])
+    monkeypatch.setattr(resolve.httpx, "get", flaky)
+    assert resolve.check_website("linear.app")["title"] == "Linear" and len(calls) == 2

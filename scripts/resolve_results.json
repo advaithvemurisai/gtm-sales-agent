@@ -1,12 +1,9 @@
 {
   "summary": {
     "cases": 28,
-    "accuracy": 0.75,
-    "wrong_company": [
-      "R02",
-      "R19"
-    ],
-    "asked": 2
+    "accuracy": 1.0,
+    "wrong_company": [],
+    "asked": 3
   },
   "rows": [
     {
@@ -26,20 +23,23 @@
       "company": "Databriks",
       "outcome": {
         "status": "resolved",
-        "domain": "thedatabricks.com",
-        "name": "Thedatabricks",
+        "domain": "databricks.com",
+        "name": "Databricks",
         "match": "corrected"
       },
-      "ok": false,
-      "wrong_company": true
+      "ok": true,
+      "wrong_company": false
     },
     {
       "id": "R03",
       "company": "Hubspott",
       "outcome": {
-        "status": "not_found"
+        "status": "resolved",
+        "domain": "hubspot.com",
+        "name": "HubSpot",
+        "match": "corrected"
       },
-      "ok": false,
+      "ok": true,
       "wrong_company": false
     },
     {
@@ -113,18 +113,24 @@
       "id": "R09",
       "company": "Datadgo",
       "outcome": {
-        "status": "not_found"
+        "status": "resolved",
+        "domain": "datadoghq.com",
+        "name": "Datadoghq",
+        "match": "corrected"
       },
-      "ok": false,
+      "ok": true,
       "wrong_company": false
     },
     {
       "id": "R10",
       "company": "Notoin",
       "outcome": {
-        "status": "not_found"
+        "status": "resolved",
+        "domain": "notion.com",
+        "name": "Notion",
+        "match": "corrected"
       },
-      "ok": false,
+      "ok": true,
       "wrong_company": false
     },
     {
@@ -143,23 +149,12 @@
       "id": "R12",
       "company": "Vanta",
       "outcome": {
-        "status": "ambiguous",
-        "candidates": [
-          {
-            "name": "Vanta",
-            "domain": "vanta.com"
-          },
-          {
-            "name": "Vanta",
-            "domain": "vanta.co"
-          },
-          {
-            "name": "Vanta",
-            "domain": "vanta.co.jp"
-          }
-        ]
+        "status": "resolved",
+        "domain": "vanta.com",
+        "name": "Vanta",
+        "match": "exact"
       },
-      "ok": false,
+      "ok": true,
       "wrong_company": false
     },
     {
@@ -190,10 +185,21 @@
       "id": "R15",
       "company": "Mercury",
       "outcome": {
-        "status": "resolved",
-        "domain": "mercury.com",
-        "name": "Mercury",
-        "match": "exact"
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "name": "Mercury",
+            "domain": "mercury.com"
+          },
+          {
+            "name": "Mercury",
+            "domain": "mercury.ai"
+          },
+          {
+            "name": "Mercury",
+            "domain": "mercury.io"
+          }
+        ]
       },
       "ok": true,
       "wrong_company": false
@@ -238,13 +244,24 @@
       "id": "R19",
       "company": "Apollo",
       "outcome": {
-        "status": "resolved",
-        "domain": "apollo.com",
-        "name": "Apollo",
-        "match": "exact"
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "name": "Apollo",
+            "domain": "apollo.com"
+          },
+          {
+            "name": "Apollo",
+            "domain": "apollo.io"
+          },
+          {
+            "name": "Apollo",
+            "domain": "apollo.ai"
+          }
+        ]
       },
-      "ok": false,
-      "wrong_company": true
+      "ok": true,
+      "wrong_company": false
     },
     {
       "id": "R20",
@@ -262,9 +279,12 @@
       "id": "R21",
       "company": "Linear",
       "outcome": {
-        "status": "not_found"
+        "status": "resolved",
+        "domain": "linear.app",
+        "name": "Linear",
+        "match": "exact"
       },
-      "ok": false,
+      "ok": true,
       "wrong_company": false
     },
     {
