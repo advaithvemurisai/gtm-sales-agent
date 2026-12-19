@@ -2,14 +2,88 @@
   "summary": {
     "cases": 15,
     "runs_per_case": 3,
-    "agreement": 0.733,
-    "stability": 0.867,
-    "citation_coverage": 1.0,
-    "latency_p50_s": 24.4,
-    "latency_p95_s": 26.0,
-    "cost_per_run_usd": 0.222,
-    "llm_calls_per_run": 8,
+    "agreement": 0.933,
+    "stability": 1.0,
+    "citation_coverage": 0.967,
+    "latency_p50_s": 11.0,
+    "latency_p95_s": 14.1,
+    "tokens_per_run": 23910,
+    "llm_calls_per_run": 5,
     "confidence_capped": 0
+  },
+  "icp_profiles": {
+    "spend": {
+      "target_company_size": "50-1000",
+      "funding_stage": [
+        "Series A",
+        "Series B",
+        "Series C"
+      ],
+      "tech_signals": [
+        "NetSuite",
+        "QuickBooks Online",
+        "Expensify",
+        "Slack",
+        "Bill.com"
+      ],
+      "hiring_signals": [
+        "Controller",
+        "VP of Finance",
+        "Head of Finance",
+        "Accounting Manager",
+        "Director of FP&A"
+      ],
+      "budget_indicator": "mid-market",
+      "raw_description": "Spend management and corporate cards for fast-growing tech companies."
+    },
+    "compliance": {
+      "target_company_size": "50-500",
+      "funding_stage": [
+        "Seed",
+        "Series A",
+        "Series B"
+      ],
+      "tech_signals": [
+        "AWS",
+        "GitHub",
+        "Okta",
+        "Slack",
+        "Jira"
+      ],
+      "hiring_signals": [
+        "Head of Security",
+        "Security Engineer",
+        "Director of IT",
+        "GRC Manager",
+        "VP of Engineering"
+      ],
+      "budget_indicator": "mid-market",
+      "raw_description": "Security compliance automation (SOC 2, ISO 27001) for scaling SaaS companies."
+    },
+    "devtools": {
+      "target_company_size": "20-500",
+      "funding_stage": [
+        "Series A",
+        "Series B",
+        "Series C"
+      ],
+      "tech_signals": [
+        "GitHub",
+        "GitLab",
+        "Jenkins",
+        "CircleCI",
+        "Kubernetes"
+      ],
+      "hiring_signals": [
+        "VP of Engineering",
+        "Director of Engineering",
+        "DevOps Engineer",
+        "Platform Engineer",
+        "Engineering Manager"
+      ],
+      "budget_indicator": "mid-market",
+      "raw_description": "Developer productivity and CI tooling for engineering teams of 20-500 people."
+    }
   },
   "rows": [
     {
@@ -20,21 +94,45 @@
         "PURSUE",
         "WATCH"
       ],
-      "decision": "DEPRIORITIZE",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 24.4,
-      "cost_usd": 0.2127,
-      "llm_calls": 8,
-      "cited": 8,
+      "decision": "WATCH",
+      "confidence": "high",
+      "decision_rule": "Watch: the company fits on paper, but there is no technology or hiring evidence of a need yet.",
+      "flags": [],
+      "latency_s": 10.9,
+      "tokens": 21723,
+      "llm_calls": 5,
+      "cited": 7,
       "cited_total": 8,
+      "reasoning": "Linear is a WATCH because it fits on paper: company size (about 141 employees), funding stage (Series C) and budget (about $100M revenue, mid-market) all meet the targets. However, there is no technology data at all, and the open roles are in engineering, sales, design and support, with no finance roles such as Controller or Head of Finance. So nothing yet shows a need for spend management or corporate cards.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "unknown"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
-        "DEPRIORITIZE",
-        "DEPRIORITIZE",
+        "WATCH",
+        "WATCH",
         "WATCH"
       ],
-      "agree": false,
-      "stable": false
+      "agree": true,
+      "stable": true
     },
     {
       "company": "Attio",
@@ -45,13 +143,37 @@
         "WATCH"
       ],
       "decision": "PURSUE",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 23.3,
-      "cost_usd": 0.2154,
-      "llm_calls": 8,
+      "confidence": "high",
+      "decision_rule": "Pursue: the company fits the profile and shows a current need.",
+      "flags": [],
+      "latency_s": 11.1,
+      "tokens": 26251,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Attio is a Pursue because it fits the profile and shows a current need: company size (about 196 employees, inside the 50-1000 target), funding stage (Series B, inside the Series A-C target) and budget (Series B suggests a mid-market budget) are all met, and there are no risk flags. Hiring roles is not met, since open roles are engineering, sales and design with no finance leadership such as Controller or Head of Finance, so the finance-owner contact has to be found another way. The growth signals still support active scaling.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "PURSUE",
         "PURSUE",
@@ -69,12 +191,38 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 24.4,
-      "cost_usd": 0.2301,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: it sells a product that competes with yours.",
+      "flags": [
+        "competitor"
+      ],
+      "latency_s": 12.0,
+      "tokens": 25394,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Ramp is deprioritized because it sells a finance-first corporate card and spend-management platform, which competes directly with our spend management and corporate card product. The scorecard also shows poor fit on company size (about 1,200 employees vs. 50-1000), funding stage (Growth vs. Series A-C), technology (none of the target finance tools found), and hiring roles (no finance leadership roles). Only budget was met, which does not offset the competitor flag.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -93,12 +241,38 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 28.5,
-      "cost_usd": 0.2524,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: it sells a product that competes with yours.",
+      "flags": [
+        "competitor"
+      ],
+      "latency_s": 11.0,
+      "tokens": 23618,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Stripe is deprioritized because the deciding rule says it sells a product that competes with ours: its listed services include Issuing, which is a card-issuing offering, alongside Payments and Billing. The scorecard also shows company size (about 11,000 employees vs. a 50-1000 target), funding stage (Growth vs. Series A-C), technology and hiring roles all not met, and only budget is met, with revenue of about $5.0B pointing to an enterprise budget rather than mid-market. The evidence shows no finance-leader hiring (Controller, VP of Finance and similar), so nothing offsets the competitor flag.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -116,12 +290,36 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 24.2,
-      "cost_usd": 0.2221,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [],
+      "latency_s": 12.4,
+      "tokens": 27269,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Walmart is deprioritized because both company size and funding stage fall outside the target: it has about 2,100,000 employees against a 50-1000 target, and it is public rather than Series A, B or C. Hiring roles also don't match, since open roles are engineering and customer support with no Controller, VP of Finance or FP&A titles. Slack usage and an enterprise-scale budget are met, but they don't offset the two misses that set the rule, and no risk flags were raised.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -138,20 +336,44 @@
         "PURSUE",
         "WATCH"
       ],
-      "decision": "DEPRIORITIZE",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 24.3,
-      "cost_usd": 0.2273,
-      "llm_calls": 8,
+      "decision": "WATCH",
+      "confidence": "high",
+      "decision_rule": "Watch: funding stage not met.",
+      "flags": [],
+      "latency_s": 15.5,
+      "tokens": 25449,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
-      "decisions": [
-        "DEPRIORITIZE",
-        "DEPRIORITIZE",
-        "DEPRIORITIZE"
+      "reasoning": "Supabase is a WATCH because funding stage is not met: it is at Growth stage (Series F, about $1.15B raised), outside the Seed to Series B target. Company size (about 350 employees), technology (AWS, GitHub Actions) and budget (estimated $251M revenue, though not disclosed) all fit. Hiring roles are not met because the scorecard shows no Head of Security, Security Engineer, GRC Manager or similar roles, though the wider evidence lists security-related openings that fall outside the scorecard's matched titles.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
       ],
-      "agree": false,
+      "decisions": [
+        "WATCH",
+        "WATCH",
+        "WATCH"
+      ],
+      "agree": true,
       "stable": true
     },
     {
@@ -163,13 +385,37 @@
         "WATCH"
       ],
       "decision": "WATCH",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 21.5,
-      "cost_usd": 0.2131,
-      "llm_calls": 8,
-      "cited": 9,
-      "cited_total": 9,
+      "confidence": "high",
+      "decision_rule": "Watch: funding stage not met.",
+      "flags": [],
+      "latency_s": 9.6,
+      "tokens": 21697,
+      "llm_calls": 5,
+      "cited": 7,
+      "cited_total": 8,
+      "reasoning": "Linear is a WATCH because the funding stage rule was not met: it is Series C, outside the Seed, Series A, Series B target. Company size (about 141 employees) and budget (about $100M revenue, mid-market) fit, but hiring roles show no security, IT or GRC positions and technology data is missing, so nothing offsets the funding gap yet.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "unknown"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "WATCH",
         "WATCH",
@@ -187,12 +433,38 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 26.0,
-      "cost_usd": 0.2452,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: it sells a product that competes with yours.",
+      "flags": [
+        "competitor"
+      ],
+      "latency_s": 9.8,
+      "tokens": 24756,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Vanta is deprioritized because it sells SOC 2 and ISO 27001 compliance automation, which is the same product you sell, so it is a direct competitor rather than a buyer. The scorecard also misses on company size (about 1,979 employees vs. 50-500), funding stage (Growth, not Seed to Series B), and hiring roles (sales and marketing openings, no security or GRC roles). Only technology (uses Okta) and budget (about $300M revenue) are met, which doesn't offset the competitor flag.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -209,18 +481,42 @@
         "WATCH",
         "DEPRIORITIZE"
       ],
-      "decision": "WATCH",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 24.6,
-      "cost_usd": 0.2154,
-      "llm_calls": 8,
+      "decision": "DEPRIORITIZE",
+      "confidence": "high",
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [],
+      "latency_s": 10.3,
+      "tokens": 22883,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Notion is deprioritized because both company size and funding stage fall outside the target: about 1,000 employees against a 50-500 range, and Series C against Seed to Series B. The evidence on size is not fully consistent (one source lists 533, another 5,000), but the scorecard rests on the roughly 1,000 figure. Technology (AWS) and budget (about $600M revenue) are met, but current hiring is mostly customer success and engineering, with no security, IT or GRC leadership roles in the scorecard.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
-        "WATCH",
-        "WATCH",
-        "WATCH"
+        "DEPRIORITIZE",
+        "DEPRIORITIZE",
+        "DEPRIORITIZE"
       ],
       "agree": true,
       "stable": true
@@ -234,12 +530,36 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 24.9,
-      "cost_usd": 0.2032,
-      "llm_calls": 8,
-      "cited": 8,
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [],
+      "latency_s": 11.0,
+      "tokens": 23317,
+      "llm_calls": 5,
+      "cited": 7,
       "cited_total": 8,
+      "reasoning": "Google is deprioritized because both company size and funding stage fall outside the target: it has about 180,000 employees against a 50-500 target, and it is publicly traded rather than Seed, Series A or Series B. Technology is a match (GitHub, GitHub Pages, Jira) and revenue of $307.4B shows an enterprise budget, but that does not offset the two misses. Hiring roles are unknown because no open roles were found, and there are no risk flags.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "unknown"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -256,21 +576,45 @@
         "PURSUE",
         "WATCH"
       ],
-      "decision": "DEPRIORITIZE",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 22.2,
-      "cost_usd": 0.2211,
-      "llm_calls": 8,
+      "decision": "PURSUE",
+      "confidence": "high",
+      "decision_rule": "Pursue: the company fits the profile and shows a current need.",
+      "flags": [],
+      "latency_s": 9.2,
+      "tokens": 23412,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
-      "decisions": [
-        "DEPRIORITIZE",
-        "WATCH",
-        "DEPRIORITIZE"
+      "reasoning": "Retool is a PURSUE because it fits the profile and shows a current need. Company size (about 420 employees vs. a 20-500 target), funding stage (Series C), technology (GitHub in the stack), hiring roles (engineering manager openings) and budget (revenue of $73.5M, mid-market) are all met, and there are no risk flags. Employee and revenue figures vary across sources (350 to 471 headcount; one source says $5.0M revenue), so size sits near the top of the range and the budget figure is not fully consistent.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
       ],
-      "agree": false,
-      "stable": false
+      "decisions": [
+        "PURSUE",
+        "PURSUE",
+        "PURSUE"
+      ],
+      "agree": true,
+      "stable": true
     },
     {
       "company": "Linear",
@@ -281,13 +625,37 @@
         "WATCH"
       ],
       "decision": "WATCH",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 22.9,
-      "cost_usd": 0.215,
-      "llm_calls": 8,
-      "cited": 8,
+      "confidence": "high",
+      "decision_rule": "Watch: the company fits on paper, but there is no technology or hiring evidence of a need yet.",
+      "flags": [],
+      "latency_s": 11.0,
+      "tokens": 21734,
+      "llm_calls": 5,
+      "cited": 7,
       "cited_total": 8,
+      "reasoning": "Linear is a WATCH: it fits on paper, with about 141 employees (inside the 20-500 target), Series C funding, and a revenue estimate of $100M that points to a mid-market budget. But there is no technology data at all, and current hiring is for product engineering, sales, support and design rather than DevOps, platform or engineering leadership roles, so nothing yet shows a CI or developer-productivity need.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "unknown"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "WATCH",
         "WATCH",
@@ -305,13 +673,37 @@
         "WATCH"
       ],
       "decision": "DEPRIORITIZE",
-      "confidence": "medium",
-      "model_confidence": "medium",
-      "latency_s": 24.9,
-      "cost_usd": 0.22,
-      "llm_calls": 8,
+      "confidence": "high",
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [],
+      "latency_s": 11.5,
+      "tokens": 22424,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Vercel is deprioritized because both company size and funding stage fall outside the target: about 915 employees against a 20-500 range, and a Growth stage rather than Series A, B or C. Technology (Kubernetes) and budget (about $200M revenue, mid-market) fit, but they don't offset the two misses, and hiring roles also miss since open roles are Software Engineer, sales and Forward Deployed Engineer rather than DevOps, Platform or engineering leadership. No risk flags were raised, and the evidence is inconsistent on headcount (580 to 915), though every figure is above or near the upper bound.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -329,12 +721,38 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 24.7,
-      "cost_usd": 0.2277,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [
+        "uses_competitor"
+      ],
+      "latency_s": 14.1,
+      "tokens": 24601,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Microsoft is deprioritized because both company size and funding stage fall outside the target: about 223,000 employees against a 20-500 target, and it is a public company rather than Series A-C. Technology (uses GitHub) and hiring roles (Principal Software Engineering Manager) match, but GitHub is also flagged as a competitor, and the enterprise-scale budget does not offset the two misses. Evidence on whether any small team inside Microsoft buys independently is missing, so none is assumed.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
@@ -353,12 +771,38 @@
       ],
       "decision": "DEPRIORITIZE",
       "confidence": "high",
-      "model_confidence": "high",
-      "latency_s": 20.6,
-      "cost_usd": 0.2125,
-      "llm_calls": 8,
+      "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+      "flags": [
+        "uses_competitor"
+      ],
+      "latency_s": 11.3,
+      "tokens": 24129,
+      "llm_calls": 5,
       "cited": 8,
       "cited_total": 8,
+      "reasoning": "Shopify is deprioritized because both company size and funding stage fall outside the target: about 12,028 employees versus the 20-500 range, and it is publicly traded rather than Series A-C. Technology fits on paper (Kubernetes, GKE, GitHub), but a stated Buildkite CI platform is a competitor risk, and current hiring is sales roles rather than engineering leadership or DevOps/platform roles. Headcount figures vary by source (5,000+ to 12,028), but all are far above 500.",
+      "criteria": [
+        {
+          "criterion": "Company size",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Funding stage",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Technology",
+          "status": "met"
+        },
+        {
+          "criterion": "Hiring roles",
+          "status": "not_met"
+        },
+        {
+          "criterion": "Budget",
+          "status": "met"
+        }
+      ],
       "decisions": [
         "DEPRIORITIZE",
         "DEPRIORITIZE",
