@@ -74,7 +74,7 @@ function InputPanel({ onAnalyze, companyName, setCompanyName, productDescription
           </div>
           {validationError && <p role="alert" className="form-error">{validationError}</p>}
           <div className="command-foot">
-            <span className="command-hint">~25s · 4 sources · every claim cited</span>
+            <span className="command-hint">~15s · 4 sources · every claim cited</span>
             <button className="btn btn-primary" type="submit">
               Check fit <kbd>{IS_MAC ? '⌘' : 'Ctrl'}↵</kbd>
             </button>
@@ -109,7 +109,7 @@ function InputPanel({ onAnalyze, companyName, setCompanyName, productDescription
       <section className="section" id="how-it-works" aria-labelledby="how-title">
         <div className="section-head"><h2 id="how-title">Method</h2><p>The same three stages you watch while a check runs.</p></div>
         <Stages />
-        <p className="method-note">8 model calls per account · edited criteria rerun only the verdict (~7s) · replaces an estimated 20–30 min of manual research</p>
+        <p className="method-note">6 model calls per account · edited criteria rerun only the verdict (~5s) · replaces an estimated 20–30 min of manual research</p>
       </section>
     </main>
   );

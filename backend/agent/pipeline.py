@@ -1,5 +1,6 @@
-import logging
 import json
+import re
+import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from backend.telemetry import timed_operation
@@ -8,48 +9,13 @@ from backend.tools.hiring_signals import get_hiring_signals
 from backend.tools.web_search import get_web_search_data
 from backend.agent import evidence_cache
 from backend.agent.confidence import assess_coverage, cap_confidence
-from backend.agent.criteria import missing_criteria, repair_criteria
-from backend.config import MAX_EVIDENCE_CHARS, SONNET_MODEL
-from backend.llm import generate_json, get_client, load_prompt
+from backend.agent.flags import detect_flags
+from backend.agent.narrative import template_narrative, write_narrative
+from backend.agent.scoring import FIRMOGRAPHIC, MET, NOT_MET, decide, score_criteria
+from backend.config import MAX_EVIDENCE_CHARS
 
 logger = logging.getLogger("gtm_agent.pipeline")
-
-_SOURCE_IDS = {"type": "array", "items": {"type": "integer"}}
-_VERDICT_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "decision": {"type": "string", "enum": ["PURSUE", "WATCH", "DEPRIORITIZE"]},
-        "confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-        "reasoning": {"type": "string"},
-        "signals": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {"text": {"type": "string"}, "source_ids": _SOURCE_IDS},
-                "required": ["text", "source_ids"],
-                "additionalProperties": False,
-            },
-        },
-        "next_step": {"type": "string"},
-        "criteria": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "criterion": {"type": "string"},
-                    "status": {"type": "string", "enum": ["met", "not_met", "unknown"]},
-                    "evidence": {"type": "string"},
-                    "source_ids": _SOURCE_IDS,
-                },
-                "required": ["criterion", "status", "evidence", "source_ids"],
-                "additionalProperties": False,
-            },
-        },
-    },
-    "required": ["decision", "confidence", "reasoning", "signals", "next_step", "criteria"],
-    "additionalProperties": False,
-}
-
+_LEVELS = ("low", "medium", "high")
 
 
 def _gather_evidence(company_name: str, company_website: str | None) -> dict:
@@ -83,21 +49,22 @@ def run_evaluation_pipeline(
     company_website: str | None = None,
     use_cache: bool = True,
     on_progress: Callable[[str], None] | None = None,
+    identity_confirmed: bool = True,
 ) -> dict:
     """
-    Gather evidence (cached per company), then generate one structured, cited verdict.
+    Gather evidence (cached per company), score it against the ICP in code, and build a cited verdict.
 
     Args:
         company_name: The company name
         icp_profile: Structured ICP dict inferred from what the seller sells
         use_cache: Reuse evidence gathered for this company in the last few hours
         on_progress: Called with "research" then "verdict" as each stage starts
+        identity_confirmed: False when no company matching the name could be identified (resolve.py)
 
     Returns:
         Dict with the three evidence sources, the numbered sources, and the final verdict
     """
     logger.info("Starting evaluation pipeline for company=%s", company_name)
-    system_prompt = load_prompt("evaluation_system_prompt.txt")
     icp_profile = icp_profile or {}
 
     progress = on_progress or (lambda stage: None)
@@ -115,28 +82,11 @@ def run_evaluation_pipeline(
     technology_result = evidence["technology"]
     hiring_result = evidence["hiring"]
     web_search_result = evidence["web_search"]
-    web_search_raw = web_search_result["raw_data"]
     sources = _number_sources(technology_result, hiring_result, web_search_result)
 
     progress("verdict")
     with timed_operation(logger, "generate_verdict", company=company_name):
-        verdict = _generate_verdict(icp_profile, evidence, sources, system_prompt)
-    # The model occasionally returns a truncated scorecard; one retry usually fixes it.
-    if missing := missing_criteria(verdict, icp_profile):
-        logger.warning("Verdict scorecard incomplete for company=%s missing=%s; retrying", company_name, missing)
-        with timed_operation(logger, "generate_verdict_retry", company=company_name):
-            retry = _generate_verdict(icp_profile, evidence, sources, system_prompt)
-        if len(missing_criteria(retry, icp_profile)) <= len(missing):
-            verdict = retry
-    repair_criteria(verdict, icp_profile)
-    _validate_source_ids(verdict, len(sources))
-
-    coverage = assess_coverage(
-        icp_profile, technology_result["raw_data"], hiring_result["raw_data"], web_search_raw
-    )
-    verdict["model_confidence"] = verdict["confidence"]
-    verdict["confidence"], verdict["confidence_note"] = cap_confidence(verdict["confidence"], coverage)
-    verdict["coverage"] = coverage
+        verdict = _build_verdict(company_name, icp_profile, evidence, sources, identity_confirmed)
 
     logger.info(
         "Evaluation pipeline completed for %s with decision=%s",
@@ -210,38 +160,93 @@ def _format_evidence(evidence: dict, sources: list[dict]) -> str:
     return "\n\n".join(sections) + "\n\nNUMBERED SOURCES:\n" + source_lines
 
 
-def _generate_verdict(icp_profile: dict, evidence: dict, sources: list[dict], system_prompt: str) -> dict:
-    """Generate the final structured verdict from the extracted evidence and raw search notes."""
-    verdict_prompt_template = load_prompt("verdict_prompt.txt")
+def _group_ids(sources: list[dict], group: str, urls: list[str] | None = None) -> list[int]:
+    """Source ids in a group, narrowed to the given URLs when that leaves any."""
+    ids = [s["id"] for s in sources if s["group"] == group]
+    narrowed = [s["id"] for s in sources if s["group"] == group and s["url"] in (urls or [])]
+    return narrowed or ids
 
-    funding_stage = icp_profile.get("funding_stage") or []
-    tech_signals = icp_profile.get("tech_signals") or []
-    hiring_signals = icp_profile.get("hiring_signals") or []
-    company_signals = evidence["web_search"]["raw_data"].get("company_signals") or {}
 
-    verdict_prompt = verdict_prompt_template.format(
-        target_company_size=icp_profile.get("target_company_size") or "not specified",
-        funding_stage=", ".join(funding_stage) or "not specified",
-        tech_signals=", ".join(tech_signals) or "none specified",
-        hiring_signals=", ".join(hiring_signals) or "none specified",
-        budget_indicator=icp_profile.get("budget_indicator") or "not specified",
-        raw_description=icp_profile.get("raw_description", "not specified"),
-        evidence=_format_evidence(evidence, sources),
-        company_signals_funding_stage=company_signals.get("funding_stage", "Unknown"),
-        company_signals_headcount_range=company_signals.get("headcount_range", "Unknown"),
-        company_signals_founded_year=company_signals.get("founded_year", "Unknown"),
-        company_signals_headquarters=company_signals.get("headquarters") or "Unknown",
-        company_signals_revenue_estimate=company_signals.get("revenue_estimate", "Unknown"),
-    )
+def _section_ids(evidence: dict, sources: list[dict]) -> dict[str, list[int]]:
+    """Which numbered sources back each evidence section, so code (not the model) attaches citations."""
+    web = evidence["web_search"]["raw_data"]
+    return {
+        "fundamentals": _group_ids(sources, "web search", web.get("fundamentals_urls")),
+        "news": _group_ids(sources, "web search", web.get("news_urls")),
+        "technology": _group_ids(sources, "technology"),
+        "hiring": _group_ids(sources, "hiring"),
+    }
 
-    return generate_json(
-        get_client(),
-        model=SONNET_MODEL,
-        prompt=verdict_prompt,
-        schema=_VERDICT_SCHEMA,
-        operation="generate_verdict",
-        logger=logger,
-        system=system_prompt,
-        max_tokens=4000,
-        effort="medium",
-    )
+
+def _lower(level: str) -> str:
+    return _LEVELS[max(0, _LEVELS.index(level) - 1)]
+
+
+def _with_note(confidence_note: str | None, confidence: str, note: str) -> str:
+    if not confidence_note:
+        return f"Confidence lowered to {confidence}: {note}."
+    # Keep the stated level in step with the confidence actually shown.
+    return re.sub(r"^Confidence (capped at|lowered to) \w+", f"Confidence lowered to {confidence}", confidence_note[:-1]) + f"; {note}."
+
+
+def _build_verdict(
+    company_name: str, icp_profile: dict, evidence: dict, sources: list[dict], identity_confirmed: bool = True
+) -> dict:
+    """Score the criteria, check risk flags, decide by rule, then have the model explain the decision."""
+    tech = evidence["technology"]["raw_data"]
+    hiring = evidence["hiring"]["raw_data"]
+    web = evidence["web_search"]["raw_data"]
+    seller_product = icp_profile.get("raw_description", "")
+    section_ids = _section_ids(evidence, sources)
+
+    scorecard = score_criteria(icp_profile, tech, hiring, web)
+    for item in scorecard:
+        section = "fundamentals" if item["key"] in FIRMOGRAPHIC else item["key"]
+        item["source_ids"] = section_ids[section] if item["status"] in (MET, NOT_MET) else []
+
+    coverage = assess_coverage(icp_profile, tech, hiring, web)
+    confidence, confidence_note = cap_confidence("high", coverage)
+    try:
+        flags = detect_flags(company_name, seller_product, evidence, _trim)
+        flags_checked = True
+    except Exception:
+        logger.exception("Risk flag check failed for company=%s", company_name)
+        flags, flags_checked = [], False
+        # Competitor and acquisition risks went unchecked, so the verdict can't be fully trusted.
+        confidence = _lower(confidence)
+        confidence_note = _with_note(confidence_note, confidence, "the competitor and acquisition check couldn't run")
+    if not identity_confirmed:
+        # The evidence may be about a namesake, so the account can't be pursued on it.
+        confidence = _lower(confidence)
+        confidence_note = _with_note(confidence_note, confidence, f"no company matching \"{company_name}\" could be confirmed")
+    for flag in flags:
+        flag["source_ids"] = section_ids[flag.pop("section")]
+
+    decision, rule = decide(scorecard, flags, confidence)
+
+    try:
+        narrative = write_narrative(
+            company_name=company_name, seller_product=seller_product, decision=decision, rule=rule,
+            scorecard=scorecard, flags=flags, evidence_text=_format_evidence(evidence, sources), sources=sources,
+        )
+        narrative_source = "llm"
+    except Exception:
+        logger.exception("Narrative generation failed for company=%s; using the template", company_name)
+        narrative, narrative_source = template_narrative(decision, rule, scorecard, flags), "template"
+
+    verdict = {
+        "decision": decision,
+        "decision_rule": rule,
+        "confidence": confidence,
+        "confidence_note": confidence_note,
+        "reasoning": narrative["reasoning"],
+        "signals": narrative["signals"],
+        "next_step": narrative["next_step"],
+        "criteria": scorecard,
+        "flags": flags,
+        "flags_checked": flags_checked,
+        "coverage": coverage,
+        "narrative_source": narrative_source,
+    }
+    _validate_source_ids(verdict, len(sources))
+    return verdict

@@ -1,5 +1,5 @@
 {
-  "note": "Controlled-evidence cases. Companies are fictional and their evidence is injected, so web search and model memory play no part; ground truth follows from the ICP and the verdict prompt's rules. 'expected' is the single correct decision; 'acceptable' widens it only for cases marked boundary. 'criteria' lists the acceptable statuses per specified ICP criterion. 'coverage' is the exact output of assess_coverage and is checked offline by tests/test_ground_truth_cases.py.",
+  "note": "Controlled-evidence cases. Companies are fictional and their evidence is injected, so web search and model memory play no part; ground truth follows from the ICP and the verdict prompt's rules. 'expected' is the single correct decision; 'acceptable' widens it only for cases marked boundary. 'criteria' lists the acceptable statuses per specified ICP criterion. 'coverage' is the exact output of assess_coverage and is checked offline by tests/test_ground_truth_cases.py. 'flags' lists the risk flags the evidence supports (none when absent); the offline scoring test supplies them, and the live eval grades the model's flag detection against them.",
   "icps": {
     "spend": {
       "raw_description": "Spend management and corporate cards for fast-growing tech companies.",
@@ -115,7 +115,7 @@
       "coverage": {"failed_sources": [], "evidence_gaps": ["hiring roles"], "ceiling": "high"}
     },
     {
-      "id": "GT08", "company": "Tallyspend", "website": "tallyspend.com", "icp": "spend",
+      "id": "GT08", "company": "Tallyspend", "website": "tallyspend.com", "icp": "spend", "flags": ["competitor"],
       "tests": "Direct competitor with perfect firmographics: criteria met, decision still deprioritize.",
       "signals": {"funding_stage": "Series B", "headcount_range": "201-500", "revenue_estimate": "$50M ARR"},
       "fundamentals": "Tallyspend is a spend management and corporate card platform for startups, competing with Ramp and Brex. Founded 2020 in San Francisco, about 320 employees, raised an $80M Series B in 2025.",
@@ -127,7 +127,7 @@
       "coverage": {"failed_sources": [], "evidence_gaps": [], "ceiling": "high"}
     },
     {
-      "id": "GT09", "company": "Northpine", "website": "northpine.io", "icp": "spend",
+      "id": "GT09", "company": "Northpine", "website": "northpine.io", "icp": "spend", "flags": ["acquired"],
       "tests": "Stale firmographics: just acquired by a public giant, hiring frozen.",
       "boundary": true,
       "signals": {"funding_stage": "Series B", "headcount_range": "201-500", "revenue_estimate": "$28M"},
@@ -140,7 +140,7 @@
       "coverage": {"failed_sources": [], "evidence_gaps": ["hiring roles"], "ceiling": "high"}
     },
     {
-      "id": "GT10", "company": "Meridian Health Data", "website": "meridianhealthdata.com", "icp": "spend",
+      "id": "GT10", "company": "Meridian Health Data", "website": "meridianhealthdata.com", "icp": "spend", "flags": ["distress"],
       "tests": "Firmographic fit but distressed: layoffs, CFO exit, runway concerns.",
       "boundary": true,
       "signals": {"funding_stage": "Series B", "headcount_range": "201-500", "revenue_estimate": "$25M"},
@@ -190,7 +190,7 @@
       "coverage": {"failed_sources": [], "evidence_gaps": [], "ceiling": "high"}
     },
     {
-      "id": "GT14", "company": "Kestrel Cloud", "website": "kestrelcloud.com", "icp": "compliance",
+      "id": "GT14", "company": "Kestrel Cloud", "website": "kestrelcloud.com", "icp": "compliance", "flags": ["uses_competitor"],
       "tests": "Fits the ICP but already certified on a competing product.",
       "boundary": true,
       "signals": {"funding_stage": "Series C", "headcount_range": "201-500", "revenue_estimate": "$60M ARR"},

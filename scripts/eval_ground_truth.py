@@ -1,15 +1,20 @@
 """Evaluate the verdict step against controlled-evidence cases with known answers.
 
+The decision and scorecard are computed in code, so tests/test_ground_truth_cases.py checks them offline. This
+script runs the live LLM steps on top: risk-flag detection (graded against each case's "flags") and the
+narrative, which must not change the decision.
+
 Run from the repo root: python scripts/eval_ground_truth.py [--runs 3] [--only GT01,GT07] [--workers 4]
 
 Each case in scripts/ground_truth_cases.json is a fictional company whose evidence is injected into the
-evidence cache, so no web search runs and the ICP is fixed (no inference call). Only the verdict call is
-paid (about $0.03 each). Reports per run:
+evidence cache, so no web search runs and the ICP is fixed (no inference call). Only the verdict step runs:
+two Claude calls per run: flag detection and the narrative. Reports per run:
   decision      strict: equals the expected decision; acceptable: inside the case's acceptable set
   criteria      share of specified ICP criteria whose status is one the case accepts
   spurious      criteria marked not_met that the ICP never specified
   coverage      failed sources, evidence gaps and confidence ceiling equal the expected values exactly
   citations     met / not_met criteria that cite at least one source
+  flags         detected risk flags equal the case's expected flags
 """
 
 import argparse
@@ -123,7 +128,11 @@ def score_verdict(case: dict, icp: dict, verdict: dict) -> dict:
             and coverage["ceiling"] == expected_coverage["ceiling"]
         ),
         "confidence": verdict["confidence"],
-        "model_confidence": verdict["model_confidence"],
+        "flags_expected": sorted(case.get("flags", [])),
+        "flags_detected": sorted(flag["type"] for flag in verdict.get("flags", [])),
+        "flags_correct": sorted(case.get("flags", [])) == sorted(flag["type"] for flag in verdict.get("flags", [])),
+        "flags_checked": verdict.get("flags_checked", True),
+        "narrative_source": verdict.get("narrative_source"),
         "cited": sum(1 for item in graded if item.get("source_ids")),
         "cited_total": len(graded),
         "reasoning": verdict.get("reasoning", ""),
@@ -168,6 +177,9 @@ def summarize(rows: list[dict]) -> dict:
         "runs_with_spurious_not_met": sum(1 for r in runs if r["spurious_not_met"]),
         "coverage_exact": share(runs, lambda r: r["coverage_exact"]),
         "stability": share(rows, lambda row: row["stable"]),
+        "flags_correct": share(runs, lambda r: r["flags_correct"]),
+        "flag_check_failures": sum(1 for r in runs if not r["flags_checked"]),
+        "template_narratives": sum(1 for r in runs if r["narrative_source"] == "template"),
         "citation_coverage": round(sum(r["cited"] for r in runs) / max(1, sum(r["cited_total"] for r in runs)), 3),
     }
 
@@ -209,10 +221,10 @@ def main():
         misses = "; ".join(sorted({m for r in row["runs"] for m in r["criteria_misses"]}))
         print(f"{row['id']} {row['company']:<22} want {'/'.join(row['acceptable']):<22} got {'/'.join(row['decisions']):<38} "
               f"{mark} conf {first['confidence']}{'' if first['coverage_exact'] else ' COVERAGE MISMATCH'}"
+              f"{'' if all(r['flags_correct'] for r in row['runs']) else ' flags: ' + '/'.join(','.join(r['flags_detected']) or '-' for r in row['runs'])}"
               f"{'  criteria: ' + misses if misses else ''}")
 
     summary = summarize(rows)
-    summary["cost_usd_total"] = round(capture.cost(), 3)
     summary["llm_calls"] = len(capture.calls)
     Path(args.output).write_text(json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n")
     print("\n" + json.dumps(summary, indent=2))

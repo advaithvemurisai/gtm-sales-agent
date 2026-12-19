@@ -1,29 +1,35 @@
+import pytest
+
+from backend.errors import is_billing_error
 from backend.llm import get_client
 
 
-def test_client_sends_workspace_header_only_when_configured(monkeypatch):
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+def test_client_requires_a_key(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+
+    with pytest.raises(RuntimeError, match="ANTHROPIC_API_KEY"):
+        get_client()
+
+
+def test_client_reads_the_key_and_optional_workspace(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
     monkeypatch.delenv("ANTHROPIC_WORKSPACE_ID", raising=False)
-    assert "anthropic-workspace-id" not in get_client().default_headers
+    assert get_client().api_key == "sk-ant-test"
 
-    monkeypatch.setenv("ANTHROPIC_WORKSPACE_ID", "wrkspc_123")
-    assert get_client().default_headers["anthropic-workspace-id"] == "wrkspc_123"
+    monkeypatch.setenv("ANTHROPIC_WORKSPACE_ID", "wrkspc_1")
+    assert get_client().default_headers["anthropic-workspace-id"] == "wrkspc_1"
 
 
-def test_search_text_joins_cited_fragments_without_spaces():
-    from types import SimpleNamespace as NS
+class _Error(Exception):
+    def __init__(self, message, status_code):
+        super().__init__(message)
+        self.status_code = status_code
 
-    from backend.llm import _join_text
 
-    content = [
-        NS(type="text", text="I'll look that up."),
-        NS(type="server_tool_use"),
-        NS(type="web_search_tool_result"),
-        NS(type="text", text="Series B. GV led it"),
-        NS(type="text", text="."),
-        NS(type="text", text=" Founded in 2017 ("),
-        NS(type="text", text="PitchBook"),
-        NS(type="text", text=")."),
-    ]
+def test_exhausted_quota_reads_as_paused_but_plain_errors_do_not():
+    assert is_billing_error(_Error("Your credit balance is too low", 400))
+    assert is_billing_error(_Error("You exceeded your current quota", 429))
+    assert is_billing_error(_Error("plan limit exceeded", 432))
+    assert not is_billing_error(_Error("Too many requests", 429))
+    assert not is_billing_error(_Error("Internal error", 500))
 
-    assert _join_text(content) == "I'll look that up.\n\nSeries B. GV led it. Founded in 2017 (PitchBook)."

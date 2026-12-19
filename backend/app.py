@@ -18,6 +18,7 @@ load_dotenv()
 from backend.config import MAX_COMPANY_NAME_LENGTH, MAX_PRODUCT_DESCRIPTION_LENGTH
 from backend.errors import is_billing_error
 from backend.agent.icp import infer_icp_signals
+from backend.agent.resolve import CompanyChoiceNeeded, WebsiteUnreachable, resolve_company
 from backend.agent.pipeline import run_evaluation_pipeline
 from backend.agent.response import build_analysis_response
 
@@ -83,6 +84,7 @@ class AnalyzeRequest(BaseModel):
 
 class AnalyzeResponse(BaseModel):
     company_name: str
+    company: dict | None = None
     icp_profile: dict
     verdict: dict
     evidence: dict
@@ -91,8 +93,30 @@ class AnalyzeResponse(BaseModel):
 class _AnalysisError(Exception):
     """A failed analysis, already mapped to an HTTP status and a client-safe message."""
 
-    def __init__(self, status_code: int, detail: str, code: str | None = None):
-        self.status_code, self.detail, self.code = status_code, detail, code
+    def __init__(self, status_code: int, detail: str, code: str | None = None, extra: dict | None = None):
+        self.status_code, self.detail, self.code, self.extra = status_code, detail, code, extra or {}
+
+    def content(self) -> dict:
+        return {"detail": self.detail, "code": self.code, **self.extra}
+
+
+def _identify(request: "AnalyzeRequest") -> dict:
+    """Pin the request to one company before spending any research. Raises _AnalysisError when the user must
+    choose between companies or fix the website."""
+    try:
+        return resolve_company(request.company_name, request.company_website)
+    except CompanyChoiceNeeded as choice:
+        raise _AnalysisError(409, f"Several companies match \u201c{choice.name}\u201d. Which one did you mean?",
+                             "choose_company", {"candidates": choice.candidates})
+    except WebsiteUnreachable:
+        raise _AnalysisError(422, f"Couldn't reach {request.company_website}. Check the address, or leave it blank.", "bad_website")
+    except Exception as error:
+        if is_billing_error(error):
+            raise
+        # Identification is a safeguard; if its search fails, research proceeds with the identity unconfirmed.
+        logger.exception("Company identification failed for company=%s", request.company_name)
+        typed = " ".join(request.company_name.split())
+        return {"name": typed, "domain": None, "match": "unconfirmed", "typed": typed}
 
 
 def _run_analysis(request: AnalyzeRequest, progress=lambda stage: None) -> dict:
@@ -100,6 +124,8 @@ def _run_analysis(request: AnalyzeRequest, progress=lambda stage: None) -> dict:
     started_at = time.perf_counter()
     logger.info("Analyze request received for company=%s", request.company_name)
     try:
+        progress("identify")
+        identity = _identify(request)
         # Reuse an edited profile when the seller has reviewed the inference.
         if request.icp_profile:
             icp_profile = request.icp_profile.model_dump()
@@ -109,12 +135,14 @@ def _run_analysis(request: AnalyzeRequest, progress=lambda stage: None) -> dict:
         icp_profile["raw_description"] = request.product_description
 
         result = run_evaluation_pipeline(
-            company_name=request.company_name,
+            company_name=identity["name"],
             icp_profile=icp_profile,
-            company_website=request.company_website,
+            company_website=identity["domain"],
             on_progress=progress,
+            identity_confirmed=identity["match"] != "unconfirmed",
         )
-        response = build_analysis_response(request.company_name, icp_profile, result)
+        response = build_analysis_response(identity["name"], icp_profile, result)
+        response["company"] = identity
 
         logger.info(
             "Analyze response prepared for company=%s with decision=%s duration_ms=%.1f",
@@ -124,6 +152,8 @@ def _run_analysis(request: AnalyzeRequest, progress=lambda stage: None) -> dict:
         )
         return response
 
+    except _AnalysisError:
+        raise
     except Exception as e:
         logger.exception(
             "Analyze pipeline failed for company=%s duration_ms=%.1f",
@@ -151,7 +181,7 @@ def analyze(request: AnalyzeRequest, http_request: Request) -> AnalyzeResponse:
         return AnalyzeResponse(**_run_analysis(request))
     except _AnalysisError as error:
         if error.code:
-            return JSONResponse(status_code=error.status_code, content={"detail": error.detail, "code": error.code})
+            return JSONResponse(status_code=error.status_code, content=error.content())
         raise HTTPException(status_code=error.status_code, detail=error.detail)
 
 
@@ -162,7 +192,8 @@ def _sse(event: str, data: dict) -> str:
 @app.post("/analyze/stream")
 def analyze_stream(request: AnalyzeRequest, http_request: Request):
     """Same analysis as /analyze, streamed as server-sent events: `stage` events as each real stage
-    starts (icp, research, verdict), then one `result` or `error` event."""
+    starts (identify, icp, research, verdict), then one `result` or `error` event. A `choose_company` error
+    carries the candidate companies for the user to pick from."""
     _check_rate_limit(http_request)
     events: queue.Queue = queue.Queue()
 
@@ -170,7 +201,7 @@ def analyze_stream(request: AnalyzeRequest, http_request: Request):
         try:
             events.put(("result", AnalyzeResponse(**_run_analysis(request, lambda stage: events.put(("stage", {"stage": stage})))).model_dump()))
         except _AnalysisError as error:
-            events.put(("error", {"detail": error.detail, "code": error.code or "server"}))
+            events.put(("error", {**error.content(), "code": error.code or "server"}))
         events.put(None)
 
     threading.Thread(target=work, daemon=True).start()

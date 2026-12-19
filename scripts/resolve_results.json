@@ -1,0 +1,366 @@
+{
+  "summary": {
+    "cases": 28,
+    "accuracy": 1.0,
+    "wrong_company": [],
+    "asked": 3
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "company": "Rippleing",
+      "outcome": {
+        "status": "resolved",
+        "domain": "rippling.com",
+        "name": "Rippling",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R02",
+      "company": "Databriks",
+      "outcome": {
+        "status": "resolved",
+        "domain": "databricks.com",
+        "name": "Databricks",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R03",
+      "company": "Hubspott",
+      "outcome": {
+        "status": "resolved",
+        "domain": "hubspot.com",
+        "name": "HubSpot",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R04",
+      "company": "Samsra",
+      "outcome": {
+        "status": "resolved",
+        "domain": "samsara.com",
+        "name": "Samsara",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R05",
+      "company": "Klavyio",
+      "outcome": {
+        "status": "resolved",
+        "domain": "klaviyo.com",
+        "name": "Klaviyo",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R06",
+      "company": "Atlasian",
+      "outcome": {
+        "status": "resolved",
+        "domain": "atlassian.com",
+        "name": "Atlassian",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R07",
+      "company": "Cloudfare",
+      "outcome": {
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "name": "Cutestat",
+            "domain": "cutestat.com"
+          },
+          {
+            "name": "Cloudflare",
+            "domain": "cloudflare.com"
+          }
+        ]
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R08",
+      "company": "Shoppify",
+      "outcome": {
+        "status": "resolved",
+        "domain": "shopify.com",
+        "name": "URL CDN Shoppify",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R09",
+      "company": "Datadgo",
+      "outcome": {
+        "status": "resolved",
+        "domain": "datadoghq.com",
+        "name": "Datadoghq",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R10",
+      "company": "Notoin",
+      "outcome": {
+        "status": "resolved",
+        "domain": "notion.com",
+        "name": "Notion",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R11",
+      "company": "Datadog",
+      "outcome": {
+        "status": "resolved",
+        "domain": "datadoghq.com",
+        "name": "Datadoghq",
+        "match": "corrected"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R12",
+      "company": "Vanta",
+      "outcome": {
+        "status": "resolved",
+        "domain": "vanta.com",
+        "name": "Vanta",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R13",
+      "company": "Supabase",
+      "outcome": {
+        "status": "resolved",
+        "domain": "supabase.com",
+        "name": "Supabase Platform",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R14",
+      "company": "PostHog",
+      "outcome": {
+        "status": "resolved",
+        "domain": "posthog.com",
+        "name": "Posthog",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R15",
+      "company": "Mercury",
+      "outcome": {
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "name": "Mercury",
+            "domain": "mercury.com"
+          },
+          {
+            "name": "Mercury",
+            "domain": "mercury.ai"
+          },
+          {
+            "name": "Mercury",
+            "domain": "mercury.io"
+          }
+        ]
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R16",
+      "company": "Clay",
+      "outcome": {
+        "status": "resolved",
+        "domain": "clay.com",
+        "name": "Clay",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R17",
+      "company": "Plaid",
+      "outcome": {
+        "status": "resolved",
+        "domain": "plaid.com",
+        "name": "About Plaid",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R18",
+      "company": "Sierra",
+      "outcome": {
+        "status": "resolved",
+        "domain": "sierra.ai",
+        "name": "Sierra",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R19",
+      "company": "Apollo",
+      "outcome": {
+        "status": "ambiguous",
+        "candidates": [
+          {
+            "name": "Apollo",
+            "domain": "apollo.com"
+          },
+          {
+            "name": "Apollo",
+            "domain": "apollo.io"
+          },
+          {
+            "name": "Apollo",
+            "domain": "apollo.ai"
+          }
+        ]
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R20",
+      "company": "Harvey",
+      "outcome": {
+        "status": "resolved",
+        "domain": "harvey.ai",
+        "name": "Harvey",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R21",
+      "company": "Linear",
+      "outcome": {
+        "status": "resolved",
+        "domain": "linear.app",
+        "name": "Linear",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R22",
+      "company": "Ramp",
+      "outcome": {
+        "status": "resolved",
+        "domain": "ramp.com",
+        "name": "Ramp",
+        "match": "exact"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R23",
+      "company": "Linear",
+      "outcome": {
+        "status": "resolved",
+        "domain": "linear.app",
+        "name": "Linear",
+        "match": "website"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R24",
+      "company": "Notion",
+      "outcome": {
+        "status": "resolved",
+        "domain": "notion.com",
+        "name": "Notion",
+        "match": "website"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R25",
+      "company": "Mercury",
+      "outcome": {
+        "status": "resolved",
+        "domain": "mercury.com",
+        "name": "Mercury",
+        "match": "website"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R26",
+      "company": "Zentrovane Analytics",
+      "outcome": {
+        "status": "not_found"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R27",
+      "company": "Quorvane Systems",
+      "outcome": {
+        "status": "not_found"
+      },
+      "ok": true,
+      "wrong_company": false
+    },
+    {
+      "id": "R28",
+      "company": "Lumetric Fieldworks",
+      "outcome": {
+        "status": "not_found"
+      },
+      "ok": true,
+      "wrong_company": false
+    }
+  ]
+}

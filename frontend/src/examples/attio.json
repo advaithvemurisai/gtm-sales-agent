@@ -1,7 +1,7 @@
 {
   "company_name": "Attio",
   "icp_profile": {
-    "target_company_size": "100-1000",
+    "target_company_size": "200-2000",
     "funding_stage": [
       "Series B",
       "Series C",
@@ -10,118 +10,133 @@
     "tech_signals": [
       "Salesforce",
       "HubSpot",
+      "Snowflake",
       "Outreach",
-      "Gong",
-      "Snowflake"
+      "Gong"
     ],
     "hiring_signals": [
       "VP of Revenue Operations",
-      "Director of Revenue Operations",
+      "Head of Revenue Operations",
       "Revenue Operations Manager",
       "Sales Operations Analyst",
-      "Head of Data Analytics"
+      "Director of Sales Operations"
     ],
     "budget_indicator": "mid-market",
     "raw_description": "Data warehouse and analytics platform for revenue operations teams."
   },
   "verdict": {
-    "decision": "DEPRIORITIZE",
-    "reasoning": "Attio is a CRM that now brands itself as \"the CRM for agentic revenue\" and has just launched a SQL engine and live BI connectors for forecasting and win-rate analysis (sources 23, 28), so it overlaps with our revenue-ops analytics category and also competes with Salesforce and HubSpot, the tools we sell around. Company size (about 175-205 employees), funding stage (Series B) and likely mid-market budget all fit, but it has no revenue operations hiring and no confirmed Salesforce, HubSpot, Gong or Snowflake use. A competitor is a deprioritize even when the criteria match.",
+    "decision": "WATCH",
+    "reasoning": "Attio is on WATCH because company size is not met: about 196 employees sits just under the 200-2000 target, even though funding stage (Series B), technology (Snowflake in the stack) and budget all fit. Hiring roles also fall short, since open roles are engineering, solutions engineering and SDR positions with no revenue operations or sales operations leadership roles listed. No risk flags were raised, and headcount sources give ranges (51-200, 51-250, ~100-250), so the exact size is uncertain.",
     "signals": [
       {
-        "text": "Category overlap: Attio is a CRM that just shipped a SQL engine for forecasting and win-rate analysis plus Postgres-compatible connectors for Looker and Metabase, which overlaps with our analytics offering.",
+        "text": "Company size not met: about 196 employees per PitchBook, just below the 200 minimum; other profiles give wider ranges (51-250, ~100-250), so it may be near or over the line.",
         "source_ids": [
-          23,
-          28
+          11,
+          12,
+          13
         ]
       },
       {
-        "text": "Company size and funding stage fit: Series B ($52M, led by GV, Aug 2025) with about 176-204 employees.",
+        "text": "Funding stage and budget met: Series B ($52M led by GV in 2025, $124M total raised) fits the target stage and mid-market budget profile.",
         "source_ids": [
-          15,
-          16,
-          17,
-          18
+          11,
+          12,
+          14,
+          15
         ]
       },
       {
-        "text": "Hiring roles: 36 open roles, all in engineering, sales, marketing and talent, and none in revenue operations or data analytics.",
+        "text": "Technology met: Snowflake appears in Attio's stack alongside dbt, Tableau and RudderStack, but hiring roles not met: open roles are Solutions Engineer, SDR, Senior Design Engineer and similar, with no RevOps or Sales Ops leadership.",
         "source_ids": [
-          10,
-          11
+          4,
+          6,
+          7,
+          8
         ]
       }
     ],
-    "color": "red",
+    "color": "yellow",
     "confidence": "high",
-    "next_step": "Do not prospect Attio as a buyer. Revisit only if it posts a Director of Revenue Operations or Head of Data Analytics role, or if its product direction moves away from built-in analytics. A partnership or integration conversation is a separate path.",
+    "next_step": "Verify current headcount first (for example via LinkedIn) to see whether Attio has crossed 200 employees, and check whether a RevOps or Sales Operations hire appears on its careers page, since either would move it out of WATCH.",
     "confidence_note": "",
     "criteria": [
       {
         "criterion": "Company size",
-        "status": "met",
-        "evidence": "Headcount about 176-204 (Tracxn 204, PitchBook 196, Dealroom 176), within 100-1000",
+        "status": "not_met",
+        "evidence": "about 196 employees, outside the target (200-2000)",
         "source_ids": [
-          15,
-          17,
-          18
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       },
       {
         "criterion": "Funding stage",
         "status": "met",
-        "evidence": "Series B, $52M led by GV in August 2025",
+        "evidence": "Series B (target: Series B, Series C, Series D)",
         "source_ids": [
-          16,
-          20,
-          21
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       },
       {
         "criterion": "Technology",
-        "status": "not_met",
-        "evidence": "Uses its own CRM; Outreach appears only as an integration repo, and no Salesforce, HubSpot, Gong or Snowflake use was found",
+        "status": "met",
+        "evidence": "Uses Snowflake",
         "source_ids": [
           1,
+          2,
+          3,
           4,
-          8
+          5
         ]
       },
       {
         "criterion": "Hiring roles",
         "status": "not_met",
-        "evidence": "Open roles are engineering, SDR, AE and solutions engineers; no revenue operations or data analytics titles",
+        "evidence": "Hiring Senior Design Engineer, Solutions Engineer [Pre and Post-Sales] - SMB, Solutions Engineer [Pre and Post-Sales] - Mid-Market, Sales Development Representative; none of VP of Revenue Operations, Head of Revenue Operations, Revenue Operations Manager, Sales Operations Analyst, Director of Sales Operations",
         "source_ids": [
-          10,
-          11,
-          12
+          6,
+          7,
+          8,
+          9,
+          10
         ]
       },
       {
         "criterion": "Budget",
         "status": "met",
-        "evidence": "$116M-$141M raised, 5,000 paying customers; revenue is unreported, so budget is inferred",
+        "evidence": "Series B funding suggests a mid-market budget (target: mid-market)",
         "source_ids": [
-          15,
-          16,
-          18
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       }
-    ]
+    ],
+    "decision_rule": "Watch: company size not met.",
+    "flags": []
   },
   "evidence": {
     "company_signals": {
       "funding_stage": "Series B",
-      "total_funding": "$116M",
-      "headcount": null,
+      "total_funding": "$124M",
+      "headcount": 196,
       "headcount_range": "51-200",
-      "founded_year": 2017,
+      "founded_year": 2019,
       "headquarters": "London, United Kingdom",
-      "revenue_estimate": "Unknown"
+      "revenue_estimate": "\u00a37.2M \u2013 \u00a338M"
     },
-    "technology": "- **Frontend:** React, React Native, Expo, Remix, styled-components, Storybook, TypeScript, JavaScript, WebAssembly\n- **Backend:** Node.js, Koa, TypeScript, Go, Rust, Python, PostgreSQL, Redis, Google Spanner, Pusher\n- **Infrastructure:** Google Cloud, Google Compute Engine, Google Cloud Storage, Pub/Sub, Cloud Tasks, Kubernetes, Cloudflare, Cloudflare Workers, Amazon CloudFront, CentOS, OpenResty, Pulumi, GitHub, GitHub Actions, Jest, Webpack, ESLint, Yarn, Prettier, Airbyte\n- **Analytics:** Mixpanel, Sentry, Datadog, Algolia\n- **Crm Sales:** Attio, Intercom\n- **Other:** Stripe, Postmark, Slack, Airtable, Typeform, Zapier",
-    "hiring": "- **Hiring actively:** yes\n- **Open roles:** Engineering Lead, Product Engineer, Senior Product Engineer [Backend], Staff Product Engineer, Senior Platform Engineer, Security Engineering Lead, Technical Support Specialist, Sales Development Representative, Account Executive, Solutions Engineer [Pre and Post-Sales]\n- **Departments:** Engineering, GTM / Sales / Customer, Marketing, Operations / Other\n- **Headcount trend:** growing",
-    "web_search": "**Fundamentals**\n**Attio** (London-based AI-native CRM)\n\n| Item | Finding |\n|---|---|\n| **Funding stage** | Series B company. The Series B was led by GV (Google Ventures) in August 2025. PitchBook also lists a secondary transaction in March 2026. |\n| **Total funding** | Sources disagree. The company's Series B announcement put the total at $116M. Tracxn says $141M over 7 rounds, which Dealroom also reports. PitchBook says $124M. A reasonable range is about $116M\u2013$141M. |\n| **Headcount** | About 175\u2013205. Tracxn reports 204, PitchBook 196, and Dealroom 176. |\n| **Founded** | 2017 according to most sources. Tracxn says it was founded in 2017 by Nicolas Sharp and Alexander Christie. The UK legal entity was incorporated on Apr 10, 2017. Some sources say 2019 or 2021, but I'd treat those as less reliable. |\n| **Headquarters** | London, United Kingdom |\n| **Revenue estimate** | There's no reliable public figure. Dealroom lists $1\u201310M for the latest reported fiscal year. Its financials table also shows inconsistent numbers, such as $38.5M and $2.6B, so I wouldn't rely on it. The only hard data point I found is that Attio crossed $1M in ARR in December 2022. It now serves over 5,000 paying customers, so current revenue is probably well above the Dealroom range. That is my inference, not a sourced figure. |\n\n**Recent news**\n# Attio: key news, 2025\u20132026\n\n## Funding\n- **Series B, August 2025.** Attio raised $52M in a round led by GV (Google Ventures). Existing investors Redpoint, Point Nine, 01A and Balderton took part. Total funding to date is $116M. One review puts it nearer $141M, so the sources disagree. GV said Attio plans to use the money to scale engineering, expand global go-to-market efforts and speed up AI development.\n- GV's Michael McBride joined Attio's board.\n\n## Growth\n- Attio reported 5,000 paying customers, including Lovable, Granola, Modal, Replicate and Public. It said it was on track for 4x ARR growth in 2025.\n\n## Product launches\n- **Developer ecosystem (2025).** Attio released an App SDK for building apps and features inside the platform.\n- **2026 AI build-out.** One review's changelog timeline lists these releases:\n  - Ask Attio in February, an MCP server days later, a Web Research Agent in March, natural-language Actions in April, and AI-agent Workflows in June.\n  - A granular permissions system on Feb 18, and Ask Attio in Slack on Mar 10.\n  - Redesigned iOS and Android apps, with call recordings on mobile from June 2026.\n- **Hybrid architecture for agents, Oct 14, 2026.** This is the most recent launch.\n  - It includes a SQL engine for forecasting and win-rate analysis, live data connectors, and agent-scale infrastructure supporting up to 100 million records per object.\n  - An activities and interactions beta adds support tickets, product events and other customer touchpoints to the record.\n  - Connectors let BI tools like Metabase or Looker read live CRM data through a Postgres-compatible link.\n  - Attio now brands itself as \"the CRM for agentic revenue.\"\n\n## Partnerships and integrations\n- Attio's April 2026 post says it lets you orchestrate your CRM with direct connections in Claude, ChatGPT, and Notion.\n- It also added a ChatGPT store listing and a Claude model option for Ask Attio.\n- New workflow apps for Resend and ClickUp arrived in September 2026.\n\n## Team and acqui-hire\n- In July 2026, the Inconvo team joined Attio. Its co-founders, Eoghan and Liam Mulcahy, are joining engineering to expand Attio's ecosystem of agents and integrations.\n- I found no specific hiring-headcount announcements. The main hiring signal is the stated plan to scale engineering with the Series B money.\n\nThe Oct 2026 launch details come mainly from X posts, and two of them are labeled \"paid partnership.\" For the official version, check Attio's blog.",
+    "technology": "- **Frontend:** React, React Native, TypeScript, JavaScript, Expo, Remix, styled-components, Storybook, Webpack, CSS, Redux\n- **Backend:** Node.js, Koa, Rust, PostgreSQL, Redis, Pusher, Google Cloud Pub/Sub, Google Cloud Tasks, Cloudflare Workers, Python, SQL\n- **Infrastructure:** CloudFlare, Google Compute Engine, Google Cloud Storage, Google Cloud Platform, Kubernetes, Pulumi, GitHub Actions, Docker, Terraform, Datadog, Sentry, Grafana, Prometheus\n- **Analytics:** Mixpanel, Snowflake, dbt, Tableau, RudderStack\n- **Crm Sales:** Intercom\n- **Other:** Postmark, Stripe, Slack, GitHub, Git, Jest, ESLint, Yarn, Prettier, Twilio, Figma, Asana, Okta, Productboard",
+    "hiring": "- **Hiring actively:** yes\n- **Open roles:** Senior Design Engineer, Solutions Engineer [Pre and Post-Sales] - SMB, Solutions Engineer [Pre and Post-Sales] - Mid-Market, Sales Development Representative, Account Executive, Technical Recruiter, Senior Product Engineer [Backend], Senior Platform Engineer, Staff Product Engineer, Communications Lead\n- **Departments:** Engineering, Sales, Product, Design, Customer Support\n- **Headcount trend:** growing",
+    "web_search": "**Fundamentals**\n[1] Attio 2026 Company Profile: Valuation, Funding & Investors | PitchBook (https://pitchbook.com/profiles/company/226657-45)\nAttio was founded in 2017.\n\nAttio is headquartered in London, United Kingdom.\n\nAttio has 196 total employees.\n\nAttio\u2019s primary industry is Business/Productivity Software.\n\nAttio is a Private company.\n\nThe current revenue for Attio is .\n\nAttio has raised $124M.\n\n01 Advisors, GV, Redpoint Ventures, Balderton Capital, and Headline are 5 of 15 investors who have invested in Attio.\n\nFolk, Pipedrive, Gameball, Affinity, and Glia are some of the 9 competitors of Attio.\n\nMeet our data hygiene team\n\n[2] What is Attio? Profile, leadership & funding \u2014 Komo (https://komo.ai/directory/attio)\n* Home\n* Trust\n* Pricing\nStart Free Trial\n\nAI-native CRM\n\n# What is Attio?\n\nAI-native CRM for startups and scaling companies that need flexible data and workflows.\n\nCategory\n:   AI-native CRM\n\nHeadquarters\n:   London, UK\n\nFounded\n:   2019\n\nEmployees\n:   ~100-250\n\nTotal funding\n:   ~$83M+ disclosed\n\nValuation or Status\n:   Private; latest disclosed round was $52M Series B in 2025 [...] As of June 2026, the most durable facts are its 2019 founding date, London, UK headquarters/operating hub, ~100-250 employee scale and Private; latest disclosed round was $52M Series B in 2025. Where the company does not disclose revenue or profitability, this profile states that explicitly instead of substituting private estimates.\n\nSources:Attio pricingAttio seed announcement [...] \n## How did Attio get here?\n1. 2019Company foundedAttio starts building a modern CRM around synced relationship data.\n2. Nov 2021Seed announcedAttio raises $7.7M led by Point Nine.\n3. 2023Series AAttio raises growth capital to expand product and team.\n4. 2025Series BAttio raises $52M led by GV.\n5. 2026AI-native CRM repositioningAttio markets Ask Attio, Universal Context, Workflows and MCP as core platform pieces.\n6. 2026Pricing expands credit modelPlans expose workspace credits, AI agents and enrichment credit capacity.\n\n[3] Attio: Next-generation customer relationship management | Tamtam (https://www.tamtam.ai/c/attio)\n# About Attio\nIt offers advanced features for managing customer relationships, streamlining communication, and enhancing collaboration within teams for better productivity.\n\n## Key facts\n\nIndustry\n\nSoftware Development\n\nCompany size\n\n51\u2013250 employees\n\nHeadquarters\n\nLondon, England, United Kingdom\n\nFounded\n\n2019\n\nRevenue\n\n\u00a37.2M \u2013 \u00a338MTamtam estimate\n\nWebsite\n\nattio.com\n\nlinkedin.com/company/attio [...] \n# Attio in the news\nAttio secured $52M to scale its AI-native CRM platform that offers real-time data, automation, and customization for modern go-to-market teams.\n\n## Attio at a glance\n\nAttio is a B2B SaaS company in the Software Development industry, headquartered in London, England, United Kingdom.\n\nAttio was founded in 2019.\n\nAttio has 51\u2013250 employees.\n\nAttio's revenue is \u00a37.2M \u2013 \u00a338M (Tamtam estimate). [...] Attio is hiring: 7 recent open roles, including GTM Recruiter, Senior Product Engineer \\[Backend], Product Lead.\n\n## Frequently asked questions about Attio\n\n### What is Attio's revenue?\n\nTamtam estimates Attio's annual revenue at \u00a37.2M \u2013 \u00a338M.\n\n### How many employees does Attio have?\n\nAttio has 51\u2013250 employees.\n\n### Where is Attio headquartered?\n\nAttio is headquartered in London, England, United Kingdom.\n\n[4] Attio - AI Startup Profile | AI Market Watch (https://www.ai-market-watch.com/company/attio)\n# Attio\nCategory: AI Agents\n\nAttio is an agentic AI-native CRM for go-to-market teams that builds pipeline, advances deals, and grows accounts with flexible data models and revenue agents. Attio was founded in 2019. The company is led by Nicolas Sharp. Based in London, England. Team size: 101-200. Total funding raised: $116M. Latest round: Series B ($52M, Aug 2025). Key investors include GV (Google Ventures), Redpoint Ventures, Balderton Capital, Point Nine, 01 Advisors.\n\nFounded\n\n2019 [...] \n\nHeadquarters\n\nLondon, England\n\nTeam size\n\n101-200\n\nTotal funding\n\n$116M\n\n## Value proposition\n\nAttio provides a highly flexible and customizable CRM that adapts to a company's unique data and workflows, moving beyond the rigid structures of traditional CRMs. Its core value lies in its data-driven approach, real-time collaboration features, and powerful AI capabilities to automate tasks and enrich data. [...] \n## Major milestones\nfounders Eoghan & Liam Mulcahy joined Attio Engineering., Launched Workflows to orchestrate revenue agents (Jun 2026), Ask Attio, MCP server, and Universal Context., Expanded team to ~190\u2013200 and US/Europe presence; Michael McBride (GV) joined board.\n\n## Growth metrics\n\nAs of mid/late 2026, Attio states it is trusted by 30,000+ customers. Headcount ~193\u2013199 (Crustdata/LinkedIn, Sep 2026). Series B (Aug 2025) had cited 5,000 paying customers and 4x ARR trajectory.\n\n[5] Attio Company Profile: CEO, Employees, Funding and HQ - LeadWave (https://getleadwave.io/dossier/attio)\n# Attio\nAI-native CRM for go-to-market teams \u00b7 Clerkenwell, United Kingdom\n\nattio.comLinkedInX\n\nEmployees\n\n137\n\n#2,850 of 13,127 by headcount\n\nTotal funding\n\n$10M\u201350M\n\nLast round Oct 2018\n\nFounded\n\n2019\n\n7 years ago [...] \n\n## Overview\n\nAttio is an AI company headquartered in Clerkenwell, United Kingdom, founded in 2019. It has 137 employees (2026) and has raised $10M\u201350M (its funding band). Its CEO is Nicolas Sharp. On LeadWave's lists it ranks #5 of 13 AI CRM companies and #26 of 289 CRM SaaS companies.\n- CRM [...] \nHeadquarters\n\nClerkenwell, United Kingdom\n\nFounded\n\n2019\n\nCompany type\n\nPrivate, venture-backed\n\nCEO\n\nNicolas Sharp\n\nEmployees\n\n137 (2026)\n\nG2 rating\n\n4.3 / 5\n\n531 reviews\n\nCategory\n\nAI company\n\nUpdated November 2026, from LeadWave's database of SaaS and AI companies. Headcount, funding and CEO come from public sources.\n\n## Financials\n\nTotal funding\n\n$10M\u201350M\n\nLast round Oct 2018\n\n**Recent news**\n[1] Attio (https://tavily.com/knowledge/company/abGyA2r0ISGD)\n# Attio\nwww.attio.com\nIndustry: Software Development\nHeadquarters: London, United Kingdom\nLinkedIn: www.linkedin.com/company/attio \u00b7 63,928 followers\n\nDescription: Attio is the agentic CRM that meets you where you work, compounds every customer signal into context, then acts on it across your pipeline to let you move at unmatched speed and scale. [...] \n## Funding\n- All rounds:\n  - Series B \u00b7 2025-09-26 \u00b7 52.00M USD \u00b7 01 Advisors, Google Ventures, Redpoint, Balderton Capital, Point Nine\n  - Funding Round \u00b7 2024-08-28 \u00b7 33.00M USD \u00b7 01 Advisors, Redpoint, Balderton Capital, Point Nine\n  - Series A \u00b7 2023-03-01 \u00b7 23.50M USD \u00b7 Redpoint, Balderton Capital, Point Nine\n  - Series A \u00b7 2022-03-01 \u00b7 22.10M EUR \u00b7 Balderton Capital, Point Nine, Redpoint [...] \n## M&A\n- Acquisitions:\n  - Inconvo (2026-07-01): undisclosed\n## Website traffic\n- Monthly visits (Nov 2026): 1.65M (+16.3% quarter over quarter)\n- Global rank: 27,453\n- Country rank: 16,486\n- Category rank: 448\n- Bounce rate: 37%\n- Pages per visit: 6.2\n- Average visit duration: 309 seconds\n- Top countries: United States 35.4%, United Kingdom 15.4%, Italy 8.1%",
     "sources": [
       {
         "id": 1,
@@ -130,137 +145,72 @@
       },
       {
         "id": 2,
-        "url": "https://attio.com/careers/engineering-lead-europe-remote",
+        "url": "https://stackshare.io/attio",
         "group": "technology"
       },
       {
         "id": 3,
-        "url": "https://attio.com/careers/engineering-manager",
+        "url": "https://www.surfe.com/blog/gtm-engineering",
         "group": "technology"
       },
       {
         "id": 4,
-        "url": "https://github.com/attio",
+        "url": "https://tavily.com/knowledge/company/abGyA2r0ISGD",
         "group": "technology"
       },
       {
         "id": 5,
-        "url": "https://attio.com/platform/developers",
+        "url": "https://www.vanderbuild.co/sales-tools-database/tool/attio",
         "group": "technology"
       },
       {
         "id": 6,
-        "url": "https://attio.com/careers/senior-infrastructure-engineer",
-        "group": "technology"
+        "url": "https://www.theantijobboard.com/startups/companies/attio",
+        "group": "hiring"
       },
       {
         "id": 7,
-        "url": "https://attio.com/architecture",
-        "group": "technology"
+        "url": "https://www.landed.jobs/companies/attio",
+        "group": "hiring"
       },
       {
         "id": 8,
-        "url": "https://rocketreach.co/attio-technology-stack_b45da606fc675178",
-        "group": "technology"
-      },
-      {
-        "id": 9,
-        "url": "https://attio.com/careers/product-engineer-europe-remote",
-        "group": "technology"
-      },
-      {
-        "id": 10,
-        "url": "https://jobs.ashbyhq.com/attio",
-        "group": "hiring"
-      },
-      {
-        "id": 11,
-        "url": "https://startup.jobs/company/attio-com",
-        "group": "hiring"
-      },
-      {
-        "id": 12,
-        "url": "https://saas-agencies.com/company/attio/",
-        "group": "hiring"
-      },
-      {
-        "id": 13,
         "url": "https://www.fastaijobs.com/companies/attio",
         "group": "hiring"
       },
       {
-        "id": 14,
-        "url": "https://scoutify.com/companies/attio/",
+        "id": 9,
+        "url": "https://jobiba.com/company/attio-careers",
         "group": "hiring"
       },
       {
-        "id": 15,
-        "url": "https://tracxn.com/d/companies/attio/__zXaorGoGUFFCntq5i6GuYbFjA5y0l4NPgP5t1R3FhXg",
-        "group": "web search"
+        "id": 10,
+        "url": "https://jobsbylevel.com/companies/attio",
+        "group": "hiring"
       },
       {
-        "id": 16,
-        "url": "https://siliconangle.com/2025/08/26/ai-native-crm-startup-attio-adds-52m-new-funding/",
-        "group": "web search"
-      },
-      {
-        "id": 17,
+        "id": 11,
         "url": "https://pitchbook.com/profiles/company/226657-45",
         "group": "web search"
       },
       {
-        "id": 18,
-        "url": "https://dealroom.co/companies/attio/",
+        "id": 12,
+        "url": "https://komo.ai/directory/attio",
         "group": "web search"
       },
       {
-        "id": 19,
-        "url": "https://www.boringbusinessnerd.com/startups/attio",
+        "id": 13,
+        "url": "https://www.tamtam.ai/c/attio",
         "group": "web search"
       },
       {
-        "id": 20,
-        "url": "https://www.balderton.com/news/attio-raises-52m-to-scale-the-first-ai-native-crm-for-go-to-market-builders/",
+        "id": 14,
+        "url": "https://www.ai-market-watch.com/company/attio",
         "group": "web search"
       },
       {
-        "id": 21,
-        "url": "https://www.gv.com/news/attio-ai-native-crm",
-        "group": "web search"
-      },
-      {
-        "id": 22,
-        "url": "https://technologymagazine.com/news/attio-raises-52m-series-b",
-        "group": "web search"
-      },
-      {
-        "id": 23,
-        "url": "https://marketbetter.ai/blog/attio-crm-review-2026/",
-        "group": "web search"
-      },
-      {
-        "id": 24,
-        "url": "https://tldv.io/blog/attio-crm/",
-        "group": "web search"
-      },
-      {
-        "id": 25,
-        "url": "https://x.com/wallstengine/status/2110412242990825477",
-        "group": "web search"
-      },
-      {
-        "id": 26,
-        "url": "https://x.com/testingcatalog/status/2110834951130161622",
-        "group": "web search"
-      },
-      {
-        "id": 27,
-        "url": "https://attio.com/blog",
-        "group": "web search"
-      },
-      {
-        "id": 28,
-        "url": "https://attio.com/",
+        "id": 15,
+        "url": "https://getleadwave.io/dossier/attio",
         "group": "web search"
       }
     ],
@@ -269,40 +219,34 @@
     "source_urls": {
       "technology": [
         "https://stackshare.io/attio/attio",
-        "https://attio.com/careers/engineering-lead-europe-remote",
-        "https://attio.com/careers/engineering-manager",
-        "https://github.com/attio",
-        "https://attio.com/platform/developers",
-        "https://attio.com/careers/senior-infrastructure-engineer",
-        "https://attio.com/architecture",
-        "https://rocketreach.co/attio-technology-stack_b45da606fc675178",
-        "https://attio.com/careers/product-engineer-europe-remote"
+        "https://stackshare.io/attio",
+        "https://www.surfe.com/blog/gtm-engineering",
+        "https://tavily.com/knowledge/company/abGyA2r0ISGD",
+        "https://www.vanderbuild.co/sales-tools-database/tool/attio"
       ],
       "hiring": [
-        "https://jobs.ashbyhq.com/attio",
-        "https://startup.jobs/company/attio-com",
-        "https://saas-agencies.com/company/attio/",
+        "https://www.theantijobboard.com/startups/companies/attio",
+        "https://www.landed.jobs/companies/attio",
         "https://www.fastaijobs.com/companies/attio",
-        "https://scoutify.com/companies/attio/"
+        "https://jobiba.com/company/attio-careers",
+        "https://jobsbylevel.com/companies/attio"
       ],
       "web_search": [
-        "https://tracxn.com/d/companies/attio/__zXaorGoGUFFCntq5i6GuYbFjA5y0l4NPgP5t1R3FhXg",
-        "https://siliconangle.com/2025/08/26/ai-native-crm-startup-attio-adds-52m-new-funding/",
         "https://pitchbook.com/profiles/company/226657-45",
-        "https://dealroom.co/companies/attio/",
-        "https://www.boringbusinessnerd.com/startups/attio",
-        "https://www.balderton.com/news/attio-raises-52m-to-scale-the-first-ai-native-crm-for-go-to-market-builders/",
-        "https://www.gv.com/news/attio-ai-native-crm",
-        "https://technologymagazine.com/news/attio-raises-52m-series-b",
-        "https://marketbetter.ai/blog/attio-crm-review-2026/",
-        "https://tldv.io/blog/attio-crm/",
-        "https://x.com/wallstengine/status/2110412242990825477",
-        "https://x.com/testingcatalog/status/2110834951130161622",
-        "https://attio.com/blog",
-        "https://attio.com/"
+        "https://komo.ai/directory/attio",
+        "https://www.tamtam.ai/c/attio",
+        "https://www.ai-market-watch.com/company/attio",
+        "https://getleadwave.io/dossier/attio",
+        "https://tavily.com/knowledge/company/abGyA2r0ISGD"
       ]
     }
   },
+  "company": {
+    "name": "Attio",
+    "domain": "attio.com",
+    "match": "website",
+    "typed": "Attio"
+  },
   "product_description": "Data warehouse and analytics platform for revenue operations teams.",
-  "analyzed_at": "2026-10-17T18:26:53.928448+00:00"
+  "analyzed_at": "2026-12-19T17:28:02.095202+00:00"
 }

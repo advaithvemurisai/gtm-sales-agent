@@ -24,6 +24,12 @@ def format_verdict_display(verdict: Dict[str, Any]) -> Dict[str, Any]:
              "source_ids": _source_ids(item)}
             for item in verdict.get("criteria") or []
         ],
+        "decision_rule": _clean_text(verdict.get("decision_rule")),
+        "flags": [
+            {**{key: _clean_text(flag.get(key)) for key in ("type", "quote", "explanation")}, "source_ids": _source_ids(flag)}
+            for flag in verdict.get("flags") or []
+            if isinstance(flag, dict)
+        ],
     }
 
 

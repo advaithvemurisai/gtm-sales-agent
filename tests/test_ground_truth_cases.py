@@ -49,7 +49,7 @@ def test_scorer_flags_failure_read_as_negative_evidence():
     case = next(c for c in CASES if c["id"] == "GT05")
     icp = build_icp(SPEC, case)
     verdict = {
-        "decision": "DEPRIORITIZE", "confidence": "low", "model_confidence": "medium", "reasoning": "",
+        "decision": "DEPRIORITIZE", "confidence": "low", "reasoning": "",
         "coverage": case["coverage"],
         "criteria": [
             {"criterion": "Company size", "status": "met", "source_ids": [1]},
@@ -73,7 +73,7 @@ def test_scorer_flags_failure_read_as_negative_evidence():
 def test_scorer_flags_unspecified_criterion_marked_not_met():
     case = next(c for c in CASES if c["id"] == "GT15")
     verdict = {
-        "decision": "WATCH", "confidence": "high", "model_confidence": "high", "reasoning": "",
+        "decision": "WATCH", "confidence": "high", "reasoning": "",
         "coverage": case["coverage"],
         "criteria": [
             {"criterion": "Company size", "status": "met", "source_ids": [1]},

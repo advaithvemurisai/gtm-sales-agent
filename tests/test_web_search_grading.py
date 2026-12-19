@@ -56,3 +56,28 @@ def test_headcount_is_bucketed_into_schema_ranges():
 
     assert [headcount_range(n) for n in (None, 0, 6, 50, 51, 141, 500, 800, 16622)] == [
         "Unknown", "Unknown", "1-10", "11-50", "51-200", "51-200", "201-500", "501-1000", "1000+"]
+
+
+def test_null_fields_are_not_graded():
+    case = {**CASE, "funding_stage": None, "headcount_range": None, "founded_year": None, "tech_any": None}
+    result = grade(case, _evidence({"headquarters": "New York"}, tech_error="timeout", roles=["SRE"]))
+
+    assert {k: v for k, v in result["fields"].items() if v is None} == {
+        "funding_stage": None, "headcount_range": None, "founded_year": None, "technology": None}
+    assert result["fields"]["headquarters"] and result["fields"]["hiring"]
+
+
+def test_every_case_is_well_formed():
+    import json
+    from pathlib import Path
+
+    cases = json.loads((Path(__file__).resolve().parents[1] / "scripts" / "web_search_cases.json").read_text())["cases"]
+    assert len(cases) == 50 and len({c["id"] for c in cases}) == 50
+    for case in cases:
+        for field in ("funding_stage", "headcount_range", "founded_year", "headquarters", "tech_any"):
+            assert case[field] is None or isinstance(case[field], list), (case["id"], field)
+        assert case["hiring_active"] in (True, False, None)
+        stages = {"Seed", "Series A", "Series B", "Series C", "Growth", "Public", "Bootstrapped", "Unknown"}
+        assert case["funding_stage"] is None or set(case["funding_stage"]) <= stages, case["id"]
+        ranges = {"1-10", "11-50", "51-200", "201-500", "501-1000", "1000+", "Unknown"}
+        assert case["headcount_range"] is None or set(case["headcount_range"]) <= ranges, case["id"]

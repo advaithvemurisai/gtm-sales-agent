@@ -80,7 +80,7 @@ async function readAnalysisStream(response, onStage) {
       const payload = JSON.parse(data);
       if (event === 'stage') onStage(payload.stage);
       else if (event === 'result') return payload;
-      else if (event === 'error') throw requestError(payload.detail, payload.code);
+      else if (event === 'error') throw requestError(payload.detail, payload.code, payload.candidates);
     }
   }
   throw requestError('The analysis ended before a result arrived. Please try again.', 'server');
@@ -88,8 +88,8 @@ async function readAnalysisStream(response, onStage) {
 
 const NETWORK_ERROR = "Couldn't reach the server. It may be starting up; try again in a minute.";
 
-function requestError(message, code) {
-  return Object.assign(new Error(message), { code });
+function requestError(message, code, candidates) {
+  return Object.assign(new Error(message), { code, candidates });
 }
 
 function errorMessage(payload) {
@@ -230,7 +230,7 @@ function App() {
 
   const handleAnalyze = async (data, icpProfile = null) => {
     setLoading(true);
-    const firstStage = icpProfile ? 'research' : 'icp';
+    const firstStage = 'identify';
     setStage(firstStage);
     setSeenStages([firstStage]);
     setError(null);
@@ -258,7 +258,7 @@ function App() {
 
       if (!response.ok) {
         const payload = await response.json().catch(() => ({}));
-        throw requestError(errorMessage(payload), payload?.code || 'server');
+        throw requestError(errorMessage(payload), payload?.code || 'server', payload?.candidates);
       }
 
       const result = streaming
@@ -276,7 +276,7 @@ function App() {
         ...current.filter((item) => historyKey(item) !== historyKey(entry)),
       ].slice(0, HISTORY_LIMIT));
     } catch (err) {
-      setError({ message: err.code ? err.message : 'Something went wrong showing the result. Please try again.', code: err.code || 'client' });
+      setError({ message: err.code ? err.message : 'Something went wrong showing the result. Please try again.', code: err.code || 'client', candidates: err.candidates });
       console.error('Error:', err);
     } finally {
       setLoading(false);
@@ -295,6 +295,19 @@ function App() {
   };
 
   const handleStartOver = () => goToLanding('top');
+
+  // Rerun the last request for the company the user picked from the candidates.
+  const chooseCompany = (candidate) => {
+    const { icp_profile: icpProfile, ...request } = lastRequest;
+    handleAnalyze({ ...request, company_name: candidate.name, company_website: candidate.domain }, icpProfile);
+  };
+
+  // Back to the form with what the user typed, so they can correct the name or add the website.
+  const changeCompany = () => {
+    setCompanyName(companyData.company?.typed || companyData.company_name);
+    setCompanyWebsite('');
+    handleStartOver();
+  };
 
   const navigate = (section) => (event) => {
     if (phase === 'input' && section !== 'top') return;
@@ -340,10 +353,22 @@ function App() {
         <nav><a href="#example" onClick={navigate('example')}>Examples</a><a href="#how-it-works" onClick={navigate('how-it-works')}>Method</a></nav>
       </header>
       {error && (
-        <div className={`notice ${error.code === 'demo_paused' ? 'notice-paused' : 'notice-error'}`} role="alert">
+        <div className={`notice ${error.code === 'demo_paused' || error.code === 'choose_company' ? 'notice-paused' : 'notice-error'}`} role="alert">
           <span>{error.code === 'demo_paused' ? 'Live research is paused right now. ' : error.message}</span>
           {error.code === 'demo_paused' && phase === 'input' && <a href="#example">See a real example below.</a>}
           {error.code === 'network' && lastRequest && <button type="button" onClick={() => handleAnalyze(lastRequest, lastRequest.icp_profile)}>Try again</button>}
+          {error.code === 'choose_company' && lastRequest && (
+            <ul className="company-choices">
+              {error.candidates?.map((candidate) => (
+                <li key={candidate.domain}>
+                  <button type="button" onClick={() => chooseCompany(candidate)}>
+                    <span className="choice-name">{candidate.name} <span className="mono">{candidate.domain}</span></span>
+                    {candidate.description && <span className="choice-note">{candidate.description}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -351,7 +376,7 @@ function App() {
         <div role="status" aria-live="polite" className="loading">
           <h1 className="loading-title">Checking {companyName}<span>…</span></h1>
           <Stages vertical active={stage} skipped={STAGES.slice(0, STAGES.findIndex(({ id }) => id === stage)).map(({ id }) => id).filter((id) => !seenStages.includes(id))} />
-          <p className="elapsed">{String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:{String(elapsedSeconds % 60).padStart(2, '0')} elapsed · usually 20–60s</p>
+          <p className="elapsed">{String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:{String(elapsedSeconds % 60).padStart(2, '0')} elapsed · usually 10–25s</p>
         </div>
       )}
 
@@ -383,6 +408,21 @@ function App() {
                 <span className="mono">saved example · {companyData.analyzed_at}</span>
                 <span>Selling &ldquo;{companyData.product_description?.replace(/\.$/, '')}&rdquo;</span>
                 <button type="button" className="link-button" onClick={handleStartOver}>Check your own account</button>
+              </p>
+            )}
+            {!companyData.saved_example && companyData.company && (
+              <p className="saved-banner identity-banner">
+                {companyData.company.match === 'unconfirmed' ? (
+                  <span>Couldn&rsquo;t confirm which company &ldquo;{companyData.company.typed}&rdquo; is, so this verdict may describe a namesake. Add its website for a reliable result.</span>
+                ) : (
+                  <span>
+                    Researched <strong>{companyData.company.name}</strong> <span className="mono">({companyData.company.domain})</span>
+                    {companyData.company.match === 'corrected' && <>, matched from &ldquo;{companyData.company.typed}&rdquo;</>}.
+                  </span>
+                )}
+                <button type="button" className="link-button" onClick={changeCompany}>
+                  {companyData.company.match === 'unconfirmed' ? 'Add the website' : 'Not right? Change it'}
+                </button>
               </p>
             )}
             <VerdictCard verdict={companyData.verdict} company={companyData.company_name} sources={companyData.evidence?.sources}

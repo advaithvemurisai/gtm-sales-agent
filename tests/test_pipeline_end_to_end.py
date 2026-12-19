@@ -12,7 +12,7 @@ def set_env_vars(monkeypatch):
 def test_run_evaluation_pipeline_and_format_verdict(monkeypatch):
     from backend.agent import evidence_cache
     evidence_cache.clear()
-    """Run the pipeline with mocked backend tools and a mocked LLM client."""
+    """Run the pipeline with mocked research tools and mocked LLM steps."""
     monkeypatch.setattr('backend.agent.pipeline.get_tech_signals', lambda company_name, company_website=None: {
         'raw_data': {'company_name': company_name, 'technologies': {'other': ['ERP']}},
         'summary': 'Technology summary placeholder.',
@@ -25,8 +25,8 @@ def test_run_evaluation_pipeline_and_format_verdict(monkeypatch):
 
     monkeypatch.setattr('backend.agent.pipeline.get_web_search_data', lambda company_name, company_website=None: {
         'raw_data': {
-            'fundamentals': {'company_name': company_name, 'funding_stage': 'Seed'},
-            'news': {'headline': 'Recent market update'},
+            'fundamentals': f'{company_name} raised a seed round.',
+            'news': 'Recent market update.',
             'company_signals': {
                 'funding_stage': 'Seed',
                 'headcount_range': '50-100',
@@ -38,15 +38,14 @@ def test_run_evaluation_pipeline_and_format_verdict(monkeypatch):
         'summary': 'Web search summary placeholder.',
     })
 
-    monkeypatch.setattr('backend.agent.pipeline._generate_verdict', lambda *args, **kwargs: {
-        'decision': 'DEPRIORITIZE',
-        'confidence': 'high',
-        'reasoning': 'Funding stage and hiring activity are not aligned with the target ICP. Some signals indicate a smaller, cost-conscious business.',
+    monkeypatch.setattr('backend.agent.pipeline.detect_flags', lambda *args, **kwargs: [])
+    monkeypatch.setattr('backend.agent.pipeline.write_narrative', lambda **kwargs: {
+        'reasoning': 'Funding stage and company size are outside the target profile.',
         'signals': [
             {'text': 'Funding stage mismatch (web search / fundamentals)', 'source_ids': []},
-            {'text': 'No strong hiring signals for ICP roles', 'source_ids': []},
+            {'text': 'Company size below the target range', 'source_ids': []},
         ],
-        'criteria': [],
+        'next_step': 'Revisit after a Series A.',
     })
 
     result = run_evaluation_pipeline(
@@ -62,8 +61,10 @@ def test_run_evaluation_pipeline_and_format_verdict(monkeypatch):
     )
 
     assert result['company_name'] == 'Test Company'
+    assert result['verdict']['narrative_source'] == 'llm'
     assert result['verdict']['decision'] == 'DEPRIORITIZE'
-    assert result['verdict']['confidence'] == 'high'
+    # Seed and 50-100 people miss both the funding stage and the 100-1000 size target.
+    assert result['verdict']['decision_rule'].startswith('Deprioritize: both company size and funding stage')
 
     formatted = format_verdict_display(result['verdict'])
     assert formatted['decision'] == 'DEPRIORITIZE'
