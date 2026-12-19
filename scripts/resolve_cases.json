@@ -1,0 +1,346 @@
+{
+ "note": "Live company-identification cases (one Tavily search each, no LLM calls). A case passes when the outcome is in 'accept': resolved to one of 'resolved', or asked the user with every domain in 'ask_including' among the candidates (an empty list means asking fails), or not_found where allowed. Resolving to any other domain always fails: that's research on the wrong company.",
+ "cases": [
+  {
+   "id": "R01",
+   "company": "Rippleing",
+   "accept": {
+    "resolved": [
+     "rippling.com"
+    ],
+    "ask_including": [
+     "rippling.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R02",
+   "company": "Databriks",
+   "accept": {
+    "resolved": [
+     "databricks.com"
+    ],
+    "ask_including": [
+     "databricks.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R03",
+   "company": "Hubspott",
+   "accept": {
+    "resolved": [
+     "hubspot.com"
+    ],
+    "ask_including": [
+     "hubspot.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R04",
+   "company": "Samsra",
+   "accept": {
+    "resolved": [
+     "samsara.com"
+    ],
+    "ask_including": [
+     "samsara.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R05",
+   "company": "Klavyio",
+   "accept": {
+    "resolved": [
+     "klaviyo.com"
+    ],
+    "ask_including": [
+     "klaviyo.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R06",
+   "company": "Atlasian",
+   "accept": {
+    "resolved": [
+     "atlassian.com"
+    ],
+    "ask_including": [
+     "atlassian.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R07",
+   "company": "Cloudfare",
+   "accept": {
+    "resolved": [
+     "cloudflare.com"
+    ],
+    "ask_including": [
+     "cloudflare.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R08",
+   "company": "Shoppify",
+   "accept": {
+    "resolved": [
+     "shopify.com"
+    ],
+    "ask_including": [
+     "shopify.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R09",
+   "company": "Datadgo",
+   "accept": {
+    "resolved": [
+     "datadoghq.com"
+    ],
+    "ask_including": [
+     "datadoghq.com"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R10",
+   "company": "Notoin",
+   "accept": {
+    "resolved": [
+     "notion.com",
+     "notion.so"
+    ],
+    "ask_including": [
+     "notion.com",
+     "notion.so"
+    ]
+   },
+   "tests": "Misspelling: should correct to the real company."
+  },
+  {
+   "id": "R11",
+   "company": "Datadog",
+   "accept": {
+    "resolved": [
+     "datadoghq.com"
+    ],
+    "ask_including": []
+   },
+   "tests": "Distinctive name: should resolve without asking."
+  },
+  {
+   "id": "R12",
+   "company": "Vanta",
+   "accept": {
+    "resolved": [
+     "vanta.com"
+    ],
+    "ask_including": []
+   },
+   "tests": "Distinctive name: should resolve without asking."
+  },
+  {
+   "id": "R13",
+   "company": "Supabase",
+   "accept": {
+    "resolved": [
+     "supabase.com"
+    ],
+    "ask_including": []
+   },
+   "tests": "Distinctive name: should resolve without asking."
+  },
+  {
+   "id": "R14",
+   "company": "PostHog",
+   "accept": {
+    "resolved": [
+     "posthog.com"
+    ],
+    "ask_including": []
+   },
+   "tests": "Distinctive name: should resolve without asking."
+  },
+  {
+   "id": "R15",
+   "company": "Mercury",
+   "accept": {
+    "resolved": [
+     "mercury.com"
+    ],
+    "ask_including": [
+     "mercury.com"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R16",
+   "company": "Clay",
+   "accept": {
+    "resolved": [
+     "clay.com"
+    ],
+    "ask_including": [
+     "clay.com"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R17",
+   "company": "Plaid",
+   "accept": {
+    "resolved": [
+     "plaid.com"
+    ],
+    "ask_including": [
+     "plaid.com"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R18",
+   "company": "Sierra",
+   "accept": {
+    "resolved": [
+     "sierra.ai"
+    ],
+    "ask_including": [
+     "sierra.ai"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R19",
+   "company": "Apollo",
+   "accept": {
+    "resolved": [
+     "apollo.io"
+    ],
+    "ask_including": [
+     "apollo.io"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R20",
+   "company": "Harvey",
+   "accept": {
+    "resolved": [
+     "harvey.ai"
+    ],
+    "ask_including": [
+     "harvey.ai"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R21",
+   "company": "Linear",
+   "accept": {
+    "resolved": [
+     "linear.app"
+    ],
+    "ask_including": [
+     "linear.app"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R22",
+   "company": "Ramp",
+   "accept": {
+    "resolved": [
+     "ramp.com"
+    ],
+    "ask_including": [
+     "ramp.com"
+    ]
+   },
+   "tests": "Namesakes or a common word: the GTM company, or ask with it offered."
+  },
+  {
+   "id": "R23",
+   "company": "Linear",
+   "website": "linear.app",
+   "accept": {
+    "resolved": [
+     "linear.app"
+    ],
+    "ask_including": []
+   },
+   "tests": "Website given: identity comes from the site."
+  },
+  {
+   "id": "R24",
+   "company": "Notion",
+   "website": "notion.so",
+   "accept": {
+    "resolved": [
+     "notion.com",
+     "notion.so"
+    ],
+    "ask_including": []
+   },
+   "tests": "Website given: identity comes from the site."
+  },
+  {
+   "id": "R25",
+   "company": "Mercury",
+   "website": "mercury.com",
+   "accept": {
+    "resolved": [
+     "mercury.com"
+    ],
+    "ask_including": []
+   },
+   "tests": "Website given: identity comes from the site."
+  },
+  {
+   "id": "R26",
+   "company": "Zentrovane Analytics",
+   "accept": {
+    "not_found": true
+   },
+   "tests": "Fictional: must stay unconfirmed, never matched to a real company."
+  },
+  {
+   "id": "R27",
+   "company": "Quorvane Systems",
+   "accept": {
+    "not_found": true
+   },
+   "tests": "Fictional: must stay unconfirmed, never matched to a real company."
+  },
+  {
+   "id": "R28",
+   "company": "Lumetric Fieldworks",
+   "accept": {
+    "not_found": true
+   },
+   "tests": "Fictional: must stay unconfirmed, never matched to a real company."
+  }
+ ]
+}

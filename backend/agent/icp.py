@@ -1,5 +1,4 @@
 import logging
-from backend.config import EXTRACTION_EFFORT, EXTRACTION_MAX_TOKENS, SONNET_MODEL
 from backend.llm import generate_json, get_client
 from backend.errors import is_billing_error
 
@@ -23,7 +22,7 @@ _ICP_SCHEMA = {
 
 def infer_icp_signals(product_description: str) -> dict:
     """
-    Use Sonnet to infer all five ICP fields from product description.
+    Use the LLM to infer all five ICP fields from product description.
     Returns structured dict or safe fallback with nulls.
     """
 
@@ -51,16 +50,7 @@ Rules:
 - Never guess wildly. Null is better than wrong."""
 
     try:
-        return generate_json(
-            get_client(),
-            model=SONNET_MODEL,
-            prompt=prompt,
-            schema=_ICP_SCHEMA,
-            operation="infer_icp_signals",
-            logger=logger,
-            max_tokens=EXTRACTION_MAX_TOKENS,
-            effort=EXTRACTION_EFFORT,
-        )
+        return generate_json(get_client(), prompt=prompt, schema=_ICP_SCHEMA, operation="infer_icp_signals", logger=logger)
     except Exception as error:
         logger.exception("ICP inference failed")
         if is_billing_error(error):

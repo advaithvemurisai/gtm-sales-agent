@@ -2,14 +2,14 @@
 
 Run from the repo root: python scripts/eval_verdicts.py [--runs 3] [--limit N] [--fresh-stability]
 
-Requires ANTHROPIC_API_KEY (environment or .env) and makes paid API calls. Reports:
+Requires ANTHROPIC_API_KEY and TAVILY_API_KEY (environment or .env); each run is billed. Reports:
   agreement          share of first-run verdicts inside the case's expected decision set
   stability          share of cases whose decision is identical across all runs. By default the
                      repeat runs reuse the cached evidence, so this isolates verdict variance;
                      --fresh-stability re-researches every run to include search variance too
   citation coverage  share of signals and criteria that cite at least one real source
   latency            p50 / p95 of a fresh (uncached) run
-  cost               token cost per fresh run from the telemetry logs (web search fees excluded)
+  usage              LLM calls and tokens per fresh run, from the telemetry logs
 """
 
 import argparse
@@ -31,13 +31,11 @@ load_dotenv(REPO_ROOT / ".env")
 from backend.agent.icp import infer_icp_signals  # noqa: E402
 from backend.agent.pipeline import run_evaluation_pipeline  # noqa: E402
 
-# USD per 1M tokens (input, output), from Anthropic's published first-party rates. Update if they change.
-PRICES = {"claude-sonnet-5-5": (2.00, 10.00)}
 _USAGE = re.compile(r"LLM call completed operation=(\S+) model=(\S+) .*?input_tokens=(\d+) output_tokens=(\d+)")
 
 
 class UsageCapture(logging.Handler):
-    """Collects the telemetry line each LLM call logs, so cost needs no extra instrumentation."""
+    """Collects the telemetry line each LLM call logs, so usage needs no extra instrumentation."""
 
     def __init__(self):
         super().__init__(logging.INFO)
@@ -52,12 +50,8 @@ class UsageCapture(logging.Handler):
     def reset(self):
         self.calls = []
 
-    def cost(self) -> float:
-        total = 0.0
-        for _, model, tokens_in, tokens_out in self.calls:
-            price_in, price_out = PRICES.get(model, (0.0, 0.0))
-            total += (tokens_in * price_in + tokens_out * price_out) / 1_000_000
-        return total
+    def tokens(self) -> int:
+        return sum(tokens_in + tokens_out for _, _, tokens_in, tokens_out in self.calls)
 
 
 def percentile(values: list[float], pct: float) -> float:
@@ -84,8 +78,8 @@ def run_case(case, icp, args, capture, decisions, row):
             cited, total = citation_coverage(verdict)
             row.update(
                 decision=verdict["decision"], confidence=verdict["confidence"],
-                model_confidence=verdict["model_confidence"], latency_s=round(elapsed, 1),
-                cost_usd=round(capture.cost(), 4), llm_calls=len(capture.calls),
+                decision_rule=verdict.get("decision_rule", ""), flags=[f["type"] for f in verdict.get("flags", [])],
+                latency_s=round(elapsed, 1), tokens=capture.tokens(), llm_calls=len(capture.calls),
                 cited=cited, cited_total=total,
                 # Kept so a miss can be traced to the criterion that drove it.
                 reasoning=verdict.get("reasoning", ""),
@@ -128,7 +122,7 @@ def main():
         row["stable"] = len(set(decisions)) == 1
         rows.append(row)
         print(f"{case['company']:<10} {case['product']:<10} {'/'.join(decisions):<40} "
-              f"{'ok ' if row['agree'] else 'MISS'} {row['latency_s']}s ${row['cost_usd']}", flush=True)
+              f"{'ok ' if row['agree'] else 'MISS'} {row['latency_s']}s {row['llm_calls']} calls", flush=True)
 
     if not rows:
         raise SystemExit("No cases completed.")
@@ -144,9 +138,9 @@ def main():
         "citation_coverage": round(cited / cited_total, 3) if cited_total else 0,
         "latency_p50_s": round(statistics.median(latencies), 1),
         "latency_p95_s": round(percentile(latencies, 0.95), 1),
-        "cost_per_run_usd": round(statistics.mean(r["cost_usd"] for r in rows), 3),
+        "tokens_per_run": round(statistics.mean(r["tokens"] for r in rows)),
         "llm_calls_per_run": round(statistics.mean(r["llm_calls"] for r in rows), 1),
-        "confidence_capped": sum(r["confidence"] != r["model_confidence"] for r in rows),
+        "confidence_capped": sum(r["confidence"] != "high" for r in rows),
     }
     Path(args.output).write_text(json.dumps({"summary": summary, "icp_profiles": icps, "rows": rows}, indent=2) + "\n")
     print("\n" + json.dumps(summary, indent=2))

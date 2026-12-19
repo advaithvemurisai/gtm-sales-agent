@@ -2,9 +2,8 @@
 
 Run from the repo root: python scripts/record_examples.py
 
-Requires ANTHROPIC_API_KEY (read from the environment or .env). This makes paid
-API calls, so run it only when you want to refresh the examples. The landing page
-labels each tab from the verdict it actually got; nothing is edited by hand.
+Requires ANTHROPIC_API_KEY and TAVILY_API_KEY (read from the environment or .env). This is billed, so run
+it only when you want to refresh the examples. The landing page labels each tab from the verdict it actually got; nothing is edited by hand.
 """
 
 import json

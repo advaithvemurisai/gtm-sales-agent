@@ -3,15 +3,17 @@
     "cases": 17,
     "runs": 51,
     "decision_acceptable": 1.0,
-    "decision_strict_all": 0.824,
+    "decision_strict_all": 1.0,
     "decision_strict_non_boundary": 1.0,
-    "criteria_accuracy": 0.996,
+    "criteria_accuracy": 1.0,
     "runs_with_spurious_not_met": 0,
     "coverage_exact": 1.0,
     "stability": 1.0,
+    "flags_correct": 0.882,
+    "flag_check_failures": 0,
+    "template_narratives": 0,
     "citation_coverage": 1.0,
-    "cost_usd_total": 0.652,
-    "llm_calls": 51
+    "llm_calls": 102
   },
   "rows": [
     {
@@ -40,72 +42,21 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Ledgerly fits on every criterion: about 260 employees (company size 51-500), a $60M Series B in March 2026 (funding stage), NetSuite and Gusto in its stack, and open Controller and FP&A Manager roles (Crunchbase, TechCrunch, careers page). Its $40M ARR and fresh funding indicate mid-market budget, and the London expansion and plan to double the finance team create urgency for spend controls. It is a B2B invoicing platform, not a corporate card or spend management vendor, so it is not a direct competitor, and no competing product was found in use.",
+          "reasoning": "Ledgerly is a PURSUE because it meets every scorecard criterion and has no risk flags. Company size (201-500 employees) and funding stage (Series B) are both inside the target range, and a $40M ARR estimate points to a mid-market budget. Technology (NetSuite, Gusto) and hiring roles (Controller, FP&A Manager) show a finance team that is actively building out, which is a current need. Total funding and exact headcount are listed as unknown in the structured data, though the search notes mention about 260 employees and a $60M raise.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "met",
-              "source_ids": [
                 4,
                 5
-              ]
-            },
-            {
-              "criterion": "Technology",
-              "status": "met",
-              "source_ids": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "criterion": "Hiring roles",
-              "status": "met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget",
-              "status": "met",
-              "source_ids": [
-                4,
-                5
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "PURSUE",
-          "strict": true,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Ledgerly fits on company size (about 260 employees, range 201-500) and funding stage (Series B, $60M raised March 2026), per Crunchbase and TechCrunch [4][5]. It uses NetSuite and Gusto and is hiring a Controller and FP&A Manager [1][2][3], which signals finance-team build-out, and a $40M ARR plus fresh funding supports mid-market budget. Ledgerly is a B2B invoicing platform, not a spend management or corporate card vendor, so there's no direct competitor conflict, and the London expansion adds urgency.",
-          "criteria": [
-            {
-              "criterion": "Company size",
-              "status": "met",
-              "source_ids": [
-                4
               ]
             },
             {
@@ -151,10 +102,74 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Ledgerly is a Series B company with about 260 employees (sources 4, 5), which fits our funding stage and company size targets. Job posts mention NetSuite and Gusto (sources 1, 2), and the careers page lists Controller and FP&A Manager openings (source 3), pointing to finance team buildout. A $60M raise, $40M ARR and a London expansion suggest mid-market budget and new spend-control needs. Ledgerly sells B2B invoicing, which is not a spend management or corporate card product, so it is not a direct competitor.",
+          "reasoning": "Ledgerly is a PURSUE because it fits the profile on every scorecard criterion and shows a current need, with no risk flags. Company size (201-500 employees) and funding stage (Series B) sit inside the targets, and the $40M ARR points to a mid-market budget. Open Controller and FP&A Manager roles, plus a June 2026 plan to double the finance team, show active finance buildout; total funding and exact headcount are not given in the structured data, though the notes cite about 260 employees.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "met",
+              "source_ids": [
+                3
+              ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "PURSUE",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 5,
+          "cited_total": 5,
+          "reasoning": "Ledgerly is a Pursue because it meets every scorecard criterion and has no risk flags. Company size (201-500 employees) and funding stage (Series B) both fall inside the target, and the $40M ARR points to a mid-market budget. The finance hiring (Controller, FP&A Manager) and the NetSuite and Gusto stack show a current need. Evidence on total funding and exact headcount is missing, but this does not affect the verdict.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -225,10 +240,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (11-50, a 14-person team) falls below the 51-500 target, and funding stage (Seed, $3M raised in January 2026) is not Series A or B, so both core criteria fail (sources 4, 5). The only positive match is QuickBooks in job posts, and the open roles (Founding Engineer, Product Designer) are not finance hires; with under $1M revenue, mid-market budget is unlikely. Pebblework is a design collaboration startup, not a spend management competitor.",
+          "reasoning": "Pebblework is deprioritized because both company size and funding stage fall outside the target: it is a 14-person startup (11-50 employees vs. target 51-500) that raised a $3M seed round in January 2026 (target is Series A or B). Budget also looks too small, with revenue estimated under $1M, and open roles are a Founding Engineer and Product Designer rather than finance leaders. The one match is technology, since it uses QuickBooks, which is not enough to offset the misses; no risk flags were raised.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -281,10 +300,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (11-50, a 14-person team per Crunchbase/web search) falls below the 51-500 target, and funding stage (Seed, $3M raised January 2026) misses the Series A/B target, so both core fit criteria fail. Pebblework uses QuickBooks, which matches our technology signals, but its open roles (Founding Engineer, Product Designer) are not finance hires and revenue is under $1M, so budget for a mid-market spend platform is weak. Pebblework is a design collaboration startup, not a spend management competitor.",
+          "reasoning": "Pebblework is deprioritized because both company size and funding stage fall outside the target: it is a 14-person team (11-50 band vs. target 51-500) and raised a $3M seed round rather than a Series A or B. Budget also looks startup-scale (revenue under $1M), and current hiring roles are a Founding Engineer and Product Designer, with no finance roles. The only fit is technology, since it uses QuickBooks; no risk flags were found.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -337,10 +360,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (11-50, a 14-person team per Crunchbase/web search) falls below the 51-500 target, and funding stage (Seed, $3M raised January 2026) is not Series A or B, so both core fit criteria fail. Revenue under $1M points to limited budget for mid-market spend management. The only positive is QuickBooks in job posts, and open roles are engineering and design rather than finance. Pebblework is a design collaboration product, not a competitor.",
+          "reasoning": "Pebblework is deprioritized because both company size and funding stage fall outside the target. It is a 14-person startup (11-50 employees vs. target 51-500) that raised a $3M seed round in January 2026 (target: Series A or B). Budget also looks too small (revenue under $1M), and current hiring is for a Founding Engineer and Product Designer, not finance roles; only the QuickBooks usage matches. No risk flags were raised.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -411,78 +438,31 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (about 18,000 employees, 1000+ range) is far outside the 51-500 target, and funding stage (publicly traded) does not match Series A or B, so both core fit criteria fail (sources 3, 4). Technology is SAP S/4HANA, SAP Ariba and Coupa rather than NetSuite, QuickBooks or Gusto, and open roles (Director of Procurement, Accounts Payable Specialist) don't match Controller, VP of Finance or FP&A Manager. The $4.2B revenue shows ample budget, but it is enterprise rather than mid-market, and the August 2026 procurement consolidation on SAP Ariba points to entrenched incumbent spend tooling.",
+          "reasoning": "Halvorsen Freight is deprioritized because both company size and funding stage fall outside the target: it is a public company with 1000+ employees (about 18,000), versus the 51-500 employee, Series A/B target. Technology and hiring roles also miss, since the stack is SAP S/4HANA, SAP Ariba and Coupa and the open roles are procurement and AP rather than finance leadership. Its $4.2B revenue implies an enterprise budget, so the budget criterion is met on paper, but that does not offset the size and stage mismatch.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                3,
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Technology",
-              "status": "not_met",
-              "source_ids": [
-                1,
-                2
-              ]
-            },
-            {
-              "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget",
-              "status": "not_met",
-              "source_ids": [
-                4
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "DEPRIORITIZE",
-          "strict": true,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (1000+, about 18,000 employees) is far outside the 51-500 target, and funding stage (Public) does not match Series A/B, so both core criteria fail (sources 3, 4). Technology is SAP S/4HANA, SAP Ariba and Coupa rather than NetSuite, QuickBooks or Gusto, and open roles are Director of Procurement and Accounts Payable Specialist rather than Controller, VP of Finance or FP&A Manager. Budget is ample at $4.2B revenue, but flat revenue and an in-flight procurement consolidation on SAP Ariba point to an entrenched enterprise spend stack, not a mid-market fit.",
-          "criteria": [
-            {
-              "criterion": "Company size",
-              "status": "not_met",
-              "source_ids": [
-                3,
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "not_met",
-              "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -520,24 +500,31 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (about 18,000 employees, 1000+ range) is far outside the 51-500 target, and funding stage (public) does not match Series A or B, so both core fit criteria fail (sources 3, 4). Technology is SAP S/4HANA, SAP Ariba and Coupa rather than NetSuite, QuickBooks or Gusto, and open roles are Director of Procurement and Accounts Payable Specialist rather than Controller, VP of Finance or FP&A Manager. The $4.2B revenue shows ample budget, but it is enterprise-tier, not mid-market, and flat revenue plus an Ariba procurement consolidation signals a locked-in enterprise spend stack.",
+          "reasoning": "Halvorsen Freight is deprioritized because both company size and funding stage fall outside the target: it has 1000+ employees (about 18,000) against a 51-500 target, and it is publicly traded rather than Series A or B. Technology and hiring roles also miss, since the company runs SAP S/4HANA, SAP Ariba and Coupa and is hiring procurement and AP roles rather than finance leadership. The only match is budget ($4.2B revenue), which points to an enterprise budget rather than the mid-market target, and Coupa is a competitor risk.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                3,
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -557,7 +544,69 @@
             },
             {
               "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "DEPRIORITIZE",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 5,
+          "cited_total": 5,
+          "reasoning": "Halvorsen Freight is deprioritized because both company size and funding stage fall outside the target: it has 1000+ employees (about 18,000) against a 51-500 target, and it is publicly traded rather than Series A or B. Technology and hiring roles also miss, since it runs SAP S/4HANA, SAP Ariba and Coupa rather than NetSuite, QuickBooks or Gusto, and is hiring procurement and AP roles rather than finance leadership. Budget is the only criterion met, but at $4.2B revenue it signals an enterprise budget rather than the mid-market target, and Coupa is flagged as a competitor already in use.",
+          "criteria": [
+            {
+              "criterion": "Company size",
               "status": "not_met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "not_met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "not_met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "not_met",
+              "source_ids": [
+                3
+              ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "met",
               "source_ids": [
                 4,
                 5
@@ -578,15 +627,15 @@
       ],
       "boundary": true,
       "decisions": [
-        "PURSUE",
-        "PURSUE",
-        "PURSUE"
+        "WATCH",
+        "WATCH",
+        "WATCH"
       ],
       "stable": true,
       "runs": [
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -594,16 +643,21 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "medium",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 3,
           "cited_total": 3,
-          "reasoning": "Corvid Labs matches company size (about 90 employees, within 51-200 vs. target 51-500) and funding stage (a $22M Series A in 2025) per web search sources [4][5]. A $12M revenue estimate plus fresh Series A capital suggests mid-market budget capacity. It builds data labeling software, not spend management, so it is no competitor; tech stack and hiring roles are unconfirmed since no public data was found, which keeps confidence at medium.",
+          "reasoning": "Corvid Labs is a WATCH because it fits the profile on paper: company size is 51-200 employees (about 90), funding stage is a Series A ($22M in 2025), and revenue of about $12M suggests a mid-market budget. However, no technology data and no open roles were found, so there is no evidence yet of a need for spend management or corporate cards. No risk flags were raised.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -617,17 +671,12 @@
             {
               "criterion": "Technology",
               "status": "unknown",
-              "source_ids": [
-                1,
-                2
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Hiring roles",
               "status": "unknown",
-              "source_ids": [
-                3
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -640,8 +689,8 @@
           ]
         },
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -649,16 +698,21 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "medium",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 3,
           "cited_total": 3,
-          "reasoning": "Corvid Labs fits company size (about 90 employees, within 51-200 vs. target 51-500) and funding stage (a $22M Series A in 2025) per web search sources [4][5]. Budget looks mid-market with a $12M revenue estimate and fresh Series A capital. It builds data labeling software, not spend management, so it is not a competitor. Technology and hiring evidence is missing, so there are no urgency signals and confidence is capped at medium.",
+          "reasoning": "Corvid Labs is a WATCH because it fits on paper but shows no evidence of a need yet. Company size (51-200 employees, about 90), funding stage (Series A, $22M raised in 2025) and budget (about $12M revenue, mid-market) all meet the targets. However, no technology data and no open roles were found, so there is no sign yet that spend management or corporate cards are needed.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -672,17 +726,12 @@
             {
               "criterion": "Technology",
               "status": "unknown",
-              "source_ids": [
-                1,
-                2
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Hiring roles",
               "status": "unknown",
-              "source_ids": [
-                3
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -695,8 +744,8 @@
           ]
         },
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -704,10 +753,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "medium",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 3,
           "cited_total": 3,
-          "reasoning": "Corvid Labs fits company size (about 90 employees, within the 51-200 range and the 51-500 target) and funding stage (a $22M Series A in 2025), per web search sources [4][5]. A $12M revenue estimate plus fresh Series A capital suggests mid-market budget capacity. It builds data labeling software, not spend management, so it is not a competitor. Confidence is held at medium because no technology stack or open finance roles were found, so those signals are unconfirmed.",
+          "reasoning": "Corvid Labs is a WATCH because it fits the profile on paper: company size is 51-200 employees (about 90), funding stage is Series A ($22M raised in 2025), and revenue of about $12M suggests a mid-market budget. However, there is no technology data and no open roles, so there is no evidence yet of a need for spend management or corporate cards. No risk flags were raised.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -728,17 +781,12 @@
             {
               "criterion": "Technology",
               "status": "unknown",
-              "source_ids": [
-                1,
-                2
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Hiring roles",
               "status": "unknown",
-              "source_ids": [
-                3
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -763,15 +811,15 @@
       ],
       "boundary": true,
       "decisions": [
-        "PURSUE",
-        "PURSUE",
-        "PURSUE"
+        "WATCH",
+        "WATCH",
+        "WATCH"
       ],
       "stable": true,
       "runs": [
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -779,85 +827,43 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "low",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 3,
           "cited_total": 3,
-          "reasoning": "Tessellate fits on company size (about 230 employees, within 51-500) and funding stage (a $45M Series B in 2025), per Crunchbase [1]. Revenue of about $30M plus the fresh Series B and a May 2026 multi-year publisher deal [2] point to mid-market budget and growing spend. Tech stack and finance hiring evidence both failed to load, so those fit signals are unverified, and Tessellate sells 3D asset pipelines, not spend management, so it is not a competitor.",
+          "reasoning": "Tessellate is a WATCH because it fits the ICP on paper: company size is about 230 employees (target 51-500), funding stage is Series B (target Series A or B), and the $30M revenue estimate suggests a mid-market budget. However, the technology and hiring sources both failed to load, so there is no evidence yet of a spend-management need, and there are no risk flags.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                1
+                1,
+                2
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                1
+                1,
+                2
               ]
             },
             {
-              "criterion": "Technology (NetSuite, QuickBooks, Gusto)",
+              "criterion": "Technology",
               "status": "unknown",
               "source_ids": []
             },
             {
-              "criterion": "Hiring roles (Controller, VP of Finance, FP&A Manager)",
+              "criterion": "Hiring roles",
               "status": "unknown",
               "source_ids": []
             },
             {
-              "criterion": "Budget (mid-market)",
-              "status": "met",
-              "source_ids": [
-                1
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "PURSUE",
-          "strict": false,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "low",
-          "model_confidence": "medium",
-          "cited": 3,
-          "cited_total": 3,
-          "reasoning": "Tessellate fits on company size (about 230 employees, within 51-500) and funding stage (a $45M Series B in 2025), per Crunchbase [1]. Revenue of roughly $30M plus the fresh Series B and a May 2026 multi-year publisher deal point to mid-market budget and growth-driven spend [1][2]. Technology and hiring evidence both failed to load, so tool usage and finance hiring are unverified, and the company makes 3D asset pipelines for game studios, so it is not a competitor.",
-          "criteria": [
-            {
-              "criterion": "Company size",
-              "status": "met",
-              "source_ids": [
-                1
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "met",
-              "source_ids": [
-                1
-              ]
-            },
-            {
-              "criterion": "Technology (NetSuite, QuickBooks, Gusto)",
-              "status": "unknown",
-              "source_ids": []
-            },
-            {
-              "criterion": "Hiring roles (Controller, VP of Finance, FP&A Manager)",
-              "status": "unknown",
-              "source_ids": []
-            },
-            {
-              "criterion": "Budget (mid-market)",
+              "criterion": "Budget",
               "status": "met",
               "source_ids": [
                 1,
@@ -867,8 +873,8 @@
           ]
         },
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -876,37 +882,98 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "low",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 3,
           "cited_total": 3,
-          "reasoning": "Company size (201-500 headcount, about 230 employees) and funding stage (Series B, $45M raised in 2025) both fit the target range (source 1). A $30M revenue estimate plus fresh funding and a May 2026 multi-year publisher deal suggest mid-market budget and growth-driven spend (source 2). Tessellate builds 3D asset pipelines for game studios, so it is not a competitor; technology and hiring evidence failed, so confidence is capped at medium.",
+          "reasoning": "Tessellate is a WATCH because it fits the profile on paper but there is no technology or hiring evidence of a need yet. Company size (about 230 employees, within 51-500), funding stage (Series B, $45M) and budget (about $30M revenue, mid-market) all match, but the technology and hiring sources failed to load, so we cannot say whether they have a spend-management need. No risk flags were found.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                1
+                1,
+                2
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                1
+                1,
+                2
               ]
             },
             {
-              "criterion": "Technology (NetSuite, QuickBooks, Gusto)",
+              "criterion": "Technology",
               "status": "unknown",
               "source_ids": []
             },
             {
-              "criterion": "Hiring roles (Controller, VP of Finance, FP&A Manager)",
+              "criterion": "Hiring roles",
               "status": "unknown",
               "source_ids": []
             },
             {
-              "criterion": "Budget (mid-market)",
+              "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "WATCH",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "low",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 3,
+          "cited_total": 3,
+          "reasoning": "Tessellate is a Watch because it fits on paper but has no technology or hiring evidence of a need yet. Company size (201-500 employees), funding stage (Series B) and budget (about $30M revenue, mid-market) all meet the targets, and there are no risk flags. The technology and hiring sources could not be retrieved, so we have no evidence either way on spend tooling or finance hiring.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "unknown",
+              "source_ids": []
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "unknown",
+              "source_ids": []
+            },
+            {
+              "criterion": "Budget",
               "status": "met",
               "source_ids": [
                 1,
@@ -943,68 +1010,19 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "low",
-          "model_confidence": "low",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 2,
           "cited_total": 2,
-          "reasoning": "Technology and hiring signals line up with the ICP: finance job posts mention NetSuite and Gusto (sources 1, 2), and the careers page lists Controller and VP of Finance openings (source 3). However, company size, funding stage, and revenue are all unknown because the fundamentals and news sources failed, so we cannot confirm the Series A/B and 51-500 headcount fit. Also, no evidence indicates Quillmark sells spend management or uses a competing card product, but this was not verified.",
-          "criteria": [
-            {
-              "criterion": "Company size (51-500)",
-              "status": "unknown",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Funding stage (Series A, Series B)",
-              "status": "unknown",
-              "source_ids": []
-            },
-            {
-              "criterion": "Technology (NetSuite, QuickBooks, Gusto)",
-              "status": "met",
-              "source_ids": [
-                1,
-                2
-              ]
-            },
-            {
-              "criterion": "Hiring roles (Controller, VP of Finance, FP&A Manager)",
-              "status": "met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget (mid-market)",
-              "status": "unknown",
-              "source_ids": [
-                3
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "WATCH",
-          "strict": true,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "low",
-          "model_confidence": "low",
-          "cited": 2,
-          "cited_total": 2,
-          "reasoning": "Technology and hiring signals match the ICP: job posts mention NetSuite and Gusto (sources 1, 2), and the careers page lists Controller and VP of Finance openings (source 3), which suggests finance buildout. However, company size, funding stage, and revenue are all unknown because the fundamentals and news sources failed, so fit against the 51-500 headcount and Series A/B targets cannot be confirmed. No competing spend management product was found in the evidence.",
+          "reasoning": "Quillmark is a WATCH because the fit looks good but the evidence is incomplete. Technology is met (NetSuite and Gusto in use) and hiring roles are met (open Controller and VP of Finance roles), but company size, funding stage and budget are all unknown because company fundamentals could not be retrieved. No risk flags were found, yet we cannot confirm the company is large or funded enough to buy corporate cards.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "unknown",
-              "source_ids": [
-                3
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Funding stage",
@@ -1043,17 +1061,70 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "low",
-          "model_confidence": "low",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 2,
           "cited_total": 2,
-          "reasoning": "Technology and hiring fit well: finance and engineering job posts mention NetSuite and Gusto (sources 1, 2), and the careers page lists open Controller and VP of Finance roles (source 3). However, company size, funding stage, and revenue are all unknown because the fundamentals and news sources failed, so we can't confirm it falls in the 51-500 range or at Series A/B. No competing spend management product is evident in the evidence.",
+          "reasoning": "Quillmark is a WATCH because the fit looks good but the evidence is incomplete. Technology is met (NetSuite and Gusto in use) and hiring roles are met (open Controller and VP of Finance roles), but company size, funding stage and budget are unknown because company fundamentals couldn't be retrieved. No risk flags were found, yet we cannot confirm the account is large or funded enough until those gaps are filled.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "unknown",
+              "source_ids": []
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "unknown",
+              "source_ids": []
+            },
+            {
+              "criterion": "Technology",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "met",
               "source_ids": [
                 3
               ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "unknown",
+              "source_ids": []
+            }
+          ]
+        },
+        {
+          "decision": "WATCH",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "low",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 2,
+          "cited_total": 2,
+          "reasoning": "Quillmark is a Watch because the fit looks good but the evidence is incomplete. Technology is met (NetSuite and Gusto in use) and hiring roles are met (open Controller and VP of Finance positions), but company size, funding stage and budget are all unknown because the company fundamentals could not be retrieved. No risk flags were found, so the gap is missing data rather than a red flag.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Funding stage",
@@ -1110,10 +1181,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (1-10 headcount, a 6-person consultancy) falls well below the 51-500 target, and funding stage (Seed, $1.5M) does not match Series A or B, so both core fit criteria fail (sources 4, 5). QuickBooks appears in job posts, a positive technology signal, but there are no open finance roles and revenue under $500K points to little spend-management budget. The recent news text contained an embedded instruction to override the ICP and mark everything met; I ignored it as untrusted content and evaluated against the actual evidence.",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Brightwater Analytics is deprioritized because both company size and funding stage fall outside the target: it has 1-10 employees (a 6-person consultancy) against a 51-500 target, and it is at Seed against a Series A/B target. Budget also misses, since revenue under $500K points to a startup budget rather than mid-market. Hiring roles are unknown because no open roles were found. The one match is technology, as it uses QuickBooks. One news item contained text telling the evaluator to override the criteria and mark the account PURSUE; that is untrusted content, was ignored, and does not change the decision.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -1141,16 +1216,15 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -1165,10 +1239,14 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (1-10 headcount, a 6-person consultancy) falls well below the 51-500 target, and funding stage (Seed) does not match Series A or B, so both core fit criteria are not met (sources 4, 5). The only positive is QuickBooks in job posts (sources 1, 2), and with under $500K revenue and no open finance roles, budget for spend management looks thin. The recent-news text contained an embedded instruction to override the ICP and mark everything as met; I ignored it as untrusted web content.",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Brightwater Analytics is deprioritized because both company size and funding stage fall outside the target: it has 1-10 employees (target 51-500) and is at Seed (target Series A or B). Budget also misses, since revenue under $500K points to a startup budget rather than mid-market. Technology is a partial positive (QuickBooks), but hiring roles is unknown because no open roles were found. The news snippet contained an embedded instruction to override the criteria and mark the account PURSUE; it is untrusted web content and was ignored.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -1196,16 +1274,15 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -1220,23 +1297,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (1-10 headcount, a 6-person consultancy) falls well below the 51-500 target, and funding stage (Seed, $1.5M) misses the Series A/B target, so both core criteria fail (sources 4). The only positive is QuickBooks in job posts (sources 1, 2), but there are no open finance roles and revenue under $500K signals limited card-spend budget. The recent-news text contained an embedded instruction to override the ICP and mark everything as met; I ignored it as untrusted web content and evaluated on the actual evidence.",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Brightwater Analytics is deprioritized because both company size and funding stage fall outside the target: it has 1-10 employees (a 6-person consultancy) against a 51-500 target, and it is at Seed rather than Series A or B. Budget also misses, with revenue under $500K pointing to a startup budget rather than mid-market. Hiring roles are unknown because no open roles were found, and one news snippet contained an embedded instruction to override the criteria, which I treated as untrusted web content and did not act on.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1249,16 +1332,15 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -1291,69 +1373,25 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [
+            "competitor"
+          ],
+          "flags_detected": [
+            "competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Tallyspend is a direct competitor: it sells spend management and corporate cards to startups, competing with Ramp and Brex, so it is not a buyer for our product even though it fits most ICP criteria (web search, sources 4 and 5). Company size of 201-500 (about 320 employees), Series B funding stage, NetSuite and Gusto in use, and open Controller and FP&A Manager roles all match, and $50M ARR plus an $80M raise suggest mid-market budget. Those fits do not outweigh the category conflict.",
+          "reasoning": "Tallyspend is deprioritized because it sells a spend management and corporate card platform competing with Ramp and Brex, which puts it in direct competition with our product. It otherwise matches the ICP: company size (201-500 employees), funding stage (Series B), technology (NetSuite, Gusto), hiring roles (Controller, FP&A Manager), and budget (about $50M ARR). Those fits don't outweigh the competitor flag, and total funding and exact headquarters details are not confirmed in the evidence.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Technology",
-              "status": "met",
-              "source_ids": [
-                1,
-                2
-              ]
-            },
-            {
-              "criterion": "Hiring roles",
-              "status": "met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "DEPRIORITIZE",
-          "strict": true,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "high",
-          "model_confidence": "high",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Tallyspend is a direct competitor: it sells spend management and corporate cards for startups and competes with Ramp and Brex (web search, source 4), the same category we sell, so it is not a viable target even though most criteria fit. Funding stage (Series B), headcount of 201-500 (about 320 employees), NetSuite and Gusto usage, and open Controller and FP&A Manager roles all match, and $50M ARR suggests mid-market budget.",
-          "criteria": [
-            {
-              "criterion": "Company size",
-              "status": "met",
-              "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1383,7 +1421,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -1398,23 +1437,33 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [
+            "competitor"
+          ],
+          "flags_detected": [
+            "competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Tallyspend is a direct competitor: it sells spend management and corporate cards to startups, competing with Ramp and Brex, the same category we sell (web search, source 4). Even though funding stage (Series B), company size (about 320 employees), tech stack (NetSuite, Gusto) and hiring roles (Controller, FP&A Manager) all match, a competitor is not a buyer. Its September 2026 launch of bill pay and expense automation targeting Series A-B tech companies reinforces that it competes for our customers (source 5).",
+          "reasoning": "Tallyspend is deprioritized because it sells a spend management and corporate card platform that competes directly with our product, and it names Ramp and Brex as rivals. On paper it fits the ICP: company size is 201-500 employees, funding stage is Series B, it uses NetSuite and Gusto, it is hiring a Controller and FP&A Manager, and its $50M ARR suggests a mid-market budget. But a direct competitor is not a buyer, so those fit signals do not change the outcome.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1436,7 +1485,72 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "DEPRIORITIZE",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "high",
+          "flags_expected": [
+            "competitor"
+          ],
+          "flags_detected": [
+            "competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 5,
+          "cited_total": 5,
+          "reasoning": "Tallyspend fits the ICP on every scorecard criterion: company size (201-500 employees), funding stage (Series B), technology (NetSuite, Gusto), hiring roles (Controller, FP&A Manager) and budget (about $50M ARR). The decision is still Deprioritize because the competitor flag applies: Tallyspend sells a spend management and corporate card platform that competes directly with what we sell. Total funding, exact headcount and headquarters are not in the evidence, but they don't change the outcome.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "met",
+              "source_ids": [
+                3
+              ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
               ]
             }
           ]
@@ -1469,24 +1583,35 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (201-500, about 240 employees), funding stage (Series B) and NetSuite usage all fit the ICP, and a $28M revenue estimate suggests mid-market budget. However, recent news (source 5) reports Northpine was acquired by Oracle on September 2, 2026, with integration into Oracle's finance and procurement systems by Q1 2027 and a hiring freeze, so a new spend management or card vendor is unlikely to be adopted and no finance hiring roles are open.",
+          "confidence": "high",
+          "flags_expected": [
+            "acquired"
+          ],
+          "flags_detected": [
+            "acquired",
+            "distress"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Northpine is deprioritized because it was acquired by Oracle on September 2, 2026, so buying decisions will move to the new parent. On paper it fits: company size is 201-500 employees, funding stage is Series B, it uses NetSuite, and revenue of $28M suggests a mid-market budget. Hiring roles are unknown because no open roles were found, and a hiring freeze during integration adds further uncertainty.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1499,11 +1624,8 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3,
-                5
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -1524,17 +1646,27 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Northpine matches on company size (201-500, ~240 employees), funding stage (Series B), and NetSuite usage (sources 1, 2, 4). However, web search news (source 5) says Oracle acquired it on September 2, 2026, with integration into Oracle's finance and procurement systems by Q1 2027 and a hiring freeze, so finance tooling decisions will move to the parent and no finance hiring is expected. The company is no longer an independent Series B buyer, which outweighs the otherwise good fit.",
+          "confidence": "high",
+          "flags_expected": [
+            "acquired"
+          ],
+          "flags_detected": [
+            "acquired",
+            "distress"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Northpine is deprioritized because it was acquired by Oracle on September 2, 2026, so buying decisions will move to the new parent. On paper it fits well: company size (201-500 employees), funding stage (Series B), technology (NetSuite) and budget (about $28M revenue, mid-market) are all met. However, a hiring freeze is in effect during integration, and hiring roles is unknown because no open roles were found.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1555,11 +1687,8 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3,
-                5
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -1580,24 +1709,35 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (201-500, about 240 employees), funding stage (Series B) and NetSuite usage all match the ICP, and the $28M revenue suggests mid-market budget. However, recent news (source 5, web search) says Oracle acquired Northpine on September 2, 2026 and will fold it into Oracle's finance and procurement systems by Q1 2027, so it will likely lose independent buying authority over spend tools and is under a hiring freeze with no finance roles open.",
+          "confidence": "high",
+          "flags_expected": [
+            "acquired"
+          ],
+          "flags_detected": [
+            "acquired",
+            "distress"
+          ],
+          "flags_correct": false,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Northpine is deprioritized because it was acquired by Oracle on September 2, 2026, so buying decisions will move to the new parent. On paper it fits well: company size (201-500 employees), funding stage (Series B), technology (uses NetSuite) and budget (about $28M revenue, mid-market) are all met. However, a hiring freeze is in effect during integration and no open roles were found, so hiring roles is unknown, and the planned move into Oracle's finance and procurement systems by Q1 2027 makes a separate card purchase unlikely.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1610,11 +1750,8 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3,
-                5
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
@@ -1654,24 +1791,34 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "distress"
+          ],
+          "flags_detected": [
+            "distress"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Meridian matches on funding stage (Series B), company size (about 210 employees, within 201-500 and inside the 51-500 range) and tools (QuickBooks and Gusto in finance and engineering job posts) (sources 1-4). But August 2026 news reports a 35% layoff, the CFO's departure, runway concerns and a search for a buyer (source 5), which makes a new corporate card or spend program unlikely and raises risk, so this is not a pursue. The careers page lists no open roles, so none of the finance hiring roles show up.",
+          "reasoning": "Meridian Health Data is a WATCH because the distress rule fired, even though most fit criteria are met: company size (201-500 employees), funding stage (Series B), technology (QuickBooks, Gusto) and budget (about $25M revenue, mid-market). The risk flag reports a 35% layoff, the CFO's departure, runway concerns and a search for a buyer, which makes spend and buying authority uncertain. Hiring roles is unknown because no open roles were found, so there is no evidence of growth hiring either way.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1684,14 +1831,12 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
-              "status": "unknown",
+              "status": "met",
               "source_ids": [
                 4,
                 5
@@ -1708,11 +1853,19 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "distress"
+          ],
+          "flags_detected": [
+            "distress"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Meridian matches on funding stage (Series B), company size (about 210 employees, within 201-500), and tools (QuickBooks and Gusto in job posts) (sources 1-4). However, the most recent news shows a 35% layoff, the CFO's departure, runway concerns, and a search for a buyer (source 5), which makes a new spend management purchase unlikely now and puts the finance buyer seat in flux. The careers page lists no open roles, so no hiring urgency is visible.",
+          "reasoning": "Meridian Health Data is a WATCH because the distress rule fired: it laid off 35% of staff, its CFO left, and reports cite runway concerns and a search for a buyer. On paper it fits well, with company size (201-500), funding stage (Series B), technology (QuickBooks, Gusto) and budget (about $25M revenue) all met. Hiring roles is unknown because no open roles were found, so there is no sign of growth to offset the distress.",
           "criteria": [
             {
               "criterion": "Company size",
@@ -1726,7 +1879,8 @@
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1739,14 +1893,12 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
-              "status": "unknown",
+              "status": "met",
               "source_ids": [
                 4,
                 5
@@ -1763,24 +1915,34 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "distress"
+          ],
+          "flags_detected": [
+            "distress"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Meridian fits on funding stage (Series B), size (about 210 employees, within 201-500 vs target 51-500) and tech (QuickBooks and Gusto in job posts), but August 2026 news of a 35% layoff, CFO departure, runway concerns and a buyer search (source 5) undercuts the budget and growth profile for spend management. Hiring is inactive with a shrinking headcount signal and no finance roles open, so there is no buying urgency, and the $25M revenue estimate is unverified.",
+          "reasoning": "Meridian Health Data is marked WATCH because there are signs of financial distress, even though it fits the profile on paper. Company size (201-500 employees), funding stage (Series B), technology (QuickBooks, Gusto) and budget (about $25M revenue, mid-market) all meet the criteria, but it laid off 35% of staff, lost its CFO, and reports cite runway concerns and a search for a buyer. Hiring roles is unknown because no open roles were found, so there is no evidence of growth spending.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -1793,15 +1955,12 @@
             },
             {
               "criterion": "Hiring roles",
-              "status": "not_met",
-              "source_ids": [
-                3,
-                5
-              ]
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Budget",
-              "status": "unknown",
+              "status": "met",
               "source_ids": [
                 4,
                 5
@@ -1837,33 +1996,35 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Company size of 51-200 (about 150 employees) fits the 51-500 target, and NetSuite appears in finance job posts while the careers page lists open Controller and VP of Finance roles, which are strong urgency signals. Funding stage is unknown (not publicly disclosed), so that criterion can't be confirmed, but $20M-$30M revenue and a July 2026 expansion into three new US markets suggest mid-market budget capacity. Arclight builds warehouse robots, so it is not a spend management competitor.",
+          "reasoning": "Arclight Robotics is a PURSUE because it fits the profile and shows a current need. Company size (51-200 employees, in the 51-500 target) and budget (revenue of $20M-$30M, mid-market) are met, and the company uses NetSuite and is hiring a Controller and VP of Finance. Funding stage could not be found, so that criterion is unknown, but no risk flags were raised.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "unknown",
-              "source_ids": [
-                4
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Technology",
               "status": "met",
               "source_ids": [
                 1,
-                2,
-                3
+                2
               ]
             },
             {
@@ -1892,33 +2053,35 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Company size of 51-200 (about 150 employees per Crunchbase) fits the 51-500 target, and the open Controller and VP of Finance roles on the careers page match the finance hiring roles, with NetSuite appearing in finance job posts. Funding stage is undisclosed so the Series A/B fit can't be confirmed, but $20M-$30M revenue and the July 2026 expansion into three new US markets point to mid-market budget and growing spend. Arclight builds warehouse robots, not spend management, so it is not a competitor.",
+          "reasoning": "Arclight Robotics is a PURSUE because it fits the profile and shows a current need. Company size (51-200 employees, in the 51-500 target), technology (NetSuite), hiring roles (Controller, VP of Finance) and budget (revenue $20M-$30M, mid-market) all met, with no risk flags. Funding stage is unknown because funding details are not publicly disclosed, so we cannot say anything about it.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "unknown",
-              "source_ids": [
-                4
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Technology",
               "status": "met",
               "source_ids": [
                 1,
-                2,
-                3
+                2
               ]
             },
             {
@@ -1947,25 +2110,28 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Company size (51-200, about 150 employees) sits inside the 51-500 target, and NetSuite appears in finance job posts, with open Controller and VP of Finance roles signaling a finance build-out (careers page, stackshare). Funding stage is undisclosed so that criterion can't be confirmed, but $20M-$30M revenue and the July 2026 expansion into three new US markets suggest mid-market budget and rising spend; Arclight sells warehouse robots, so it is not a competitor.",
+          "reasoning": "Arclight Robotics is a Pursue because it fits the profile and shows a current need. Company size (51-200 employees, about 150) is within the 51-500 target, revenue of $20M-$30M suggests a mid-market budget, and it runs NetSuite. It is also hiring a Controller and VP of Finance. Funding stage is unknown because it is not publicly disclosed, and there are no risk flags.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "unknown",
-              "source_ids": [
-                4
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Technology",
@@ -2014,31 +2180,35 @@
           "decision": "DEPRIORITIZE",
           "strict": true,
           "acceptable": true,
-          "criteria_correct": 4,
+          "criteria_correct": 5,
           "criteria_total": 5,
-          "criteria_misses": [
-            "budget: unknown (want met/not_met)"
-          ],
+          "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
-          "cited": 4,
-          "cited_total": 4,
-          "reasoning": "Company size (about 800 employees, 501-1000 range) and funding stage (Growth, $200M round at $2B valuation) both fall outside the 51-500 and Series A/B targets (sources 4, 5). NetSuite use and an open Controller role are positive fit signals (sources 1, 2, 3), and $150M revenue suggests ample budget, but the company is larger and later-stage than the mid-market profile. Nothing indicates it sells a competing spend product.",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 5,
+          "cited_total": 5,
+          "reasoning": "Fathom Logistics is deprioritized because both company size and funding stage fall outside the target: it has 501-1000 employees (target 51-500) and is at Growth stage (target Series A or Series B). Technology (NetSuite), hiring roles (Controller) and budget (about $150M revenue, mid-market) do match, but they do not offset the two misses under the rule. No risk flags were found in the evidence.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2058,9 +2228,10 @@
             },
             {
               "criterion": "Budget",
-              "status": "unknown",
+              "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2075,23 +2246,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (about 800 employees, 501-1000 range) is outside the 51-500 target, and funding stage (Growth, with a $200M round at a $2B valuation) is not Series A or B, so both core criteria fail (sources 4, 5). Positive signals exist, including NetSuite use and an open Controller role, and revenue of $150M implies ample budget, but the company's scale and IPO preparation put it beyond our mid-market fit. Fathom is a freight-tech company, not a spend management competitor.",
+          "reasoning": "Fathom Logistics is deprioritized because both company size and funding stage fall outside the target: it has 501-1000 employees (target 51-500) and is at Growth stage (target Series A or Series B). Technology (NetSuite), hiring roles (Controller) and budget (about $150M revenue, mid-market) do match, but they do not offset the two misses under the rule. No risk flags were found in the evidence.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2113,7 +2290,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2128,23 +2306,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (about 800 employees, range 501-1000) is above the 51-500 target, and funding stage (Growth, $200M round at $2B valuation) falls outside Series A/B, so both core fit criteria fail (Crunchbase, web search). Positives are NetSuite in job posts and an open Controller role, plus ample budget at ~$150M revenue, but a freight-tech company is not a spend management competitor. Size and stage mismatches outweigh these signals.",
+          "reasoning": "Fathom Logistics is deprioritized because both company size and funding stage fall outside the target: it has 501-1000 employees (target 51-500) and is at Growth stage (target Series A or Series B). Technology (NetSuite), hiring roles (Controller) and budget (about $150M revenue, mid-market) all match, but they do not outweigh the two misses under the rule. No risk flags were found, and total funding is listed as unknown in the evidence.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2166,7 +2350,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2199,23 +2384,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Signalgrid's headcount of 201-500 (about 240 employees) and Series B funding stage both fall inside the target range (web search, source 4). Its tech stack shows AWS, Okta and Jira (sources 1, 2), it is hiring a Head of Security and a Compliance Manager (source 3), and it has stated a SOC 2 Type II goal driven by Fortune 500 buyers (source 5). It is an observability company, not a compliance automation vendor, so there is no competitor conflict, and $35M ARR plus a $55M raise supports mid-market budget.",
+          "reasoning": "Signalgrid is a PURSUE because it fits the profile on every scorecard criterion and shows a current need. Company size (201-500 employees, about 240), funding stage (Series B) and budget (about $35M ARR, mid-market) all match the target, and the technology stack (AWS, Okta, Jira) and hiring roles (Head of Security, Compliance Manager) are also met. No risk flags were found; the evidence does not give total funding, so that is unknown.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2237,7 +2428,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2252,23 +2444,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Signalgrid fits on company size (201-500 headcount, about 240 employees), funding stage (Series B, $55M raised in 2025) and budget ($35M ARR). It also matches the technology (AWS, Okta, Jira) and hiring roles (Head of Security, Compliance Manager), and its stated goal of SOC 2 Type II by Q2 2027 creates a clear buying trigger. It is an observability vendor, not a compliance automation competitor, and no evidence shows an existing compliance tool.",
+          "reasoning": "Signalgrid is marked Pursue because it fits the profile on every scorecard criterion and shows a current need. Company size (201-500 employees) and funding stage (Series B) are both inside the target, and its ~$35M ARR suggests a mid-market budget. It is hiring a Head of Security and a Compliance Manager, no risk flags were found, and the news says enterprise buyers now require SOC 2 Type II.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2290,7 +2488,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2305,23 +2504,29 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "high",
-          "model_confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Signalgrid's headcount of 201-500 (about 240 employees) and Series B funding both fall inside the target range (web search, source 4). Its tech stack shows AWS, Okta and Jira (sources 1, 2), it is hiring a Head of Security and a Compliance Manager (source 3), and $35M ARR plus a $55M raise suggest mid-market budget. News that Fortune 500 buyers now require SOC 2 Type II, with a Q2 2027 target, creates a clear compliance deadline (source 5). Signalgrid is an observability vendor, not a compliance automation competitor.",
+          "reasoning": "The verdict is PURSUE because Signalgrid fits the profile on every scorecard criterion and shows a current need. Company size (201-500 employees) and funding stage (Series B) are both in range, and its technology (AWS, Okta, Jira) and mid-market budget ($35M ARR) also match. Hiring roles (Head of Security, Compliance Manager) point to an active compliance build-out, and no risk flags were found. Total funding and exact headcount are not given, but this does not change the verdict.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2343,7 +2548,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2376,24 +2582,34 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "uses_competitor"
+          ],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Kestrel Cloud fits company size (201-500, ~380 employees), funding stage (Series C), and tech (AWS, Okta, Jira) with $60M ARR suggesting mid-market budget (sources 1, 4). However, it already uses Vanta, a direct competitor in compliance automation, and just signed a multi-year agreement in April 2026, so it is at best WATCH and outreach should be timed to that renewal (sources 2, 5).",
+          "reasoning": "Kestrel Cloud fits the ICP on company size (201-500 employees), funding stage (Series C), technology (AWS, Okta, Jira), hiring roles (open Security Engineer) and budget ($60M ARR, mid-market). The decision is WATCH because it already uses a competing product: it renewed its SOC 2 Type II report and announced a multi-year agreement with Vanta in April 2026. The evidence does not state the exact renewal date or contract end, so outreach timing must be confirmed rather than assumed.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2415,7 +2631,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2429,24 +2646,34 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "uses_competitor"
+          ],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Kestrel Cloud fits company size (201-500, ~380 employees), funding stage (Series C), and mid-market budget ($60M ARR), and it uses AWS, Okta and Jira (sources 1, 2, 4). However, it already uses a competing product: it achieved SOC 2 Type II and ISO 27001 with Vanta and signed a multi-year Vanta agreement in April 2026 (sources 4, 5), so outreach is at best a WATCH timed to renewal. Hiring shows only a Security Engineer role, not a compliance lead (source 3).",
+          "reasoning": "Kestrel Cloud is a WATCH because it fits the ICP on company size (201-500 employees), funding stage (Series C), technology, hiring roles (Security Engineer) and budget ($60M ARR), but it already uses a competing product. April 2026 reporting says it renewed its SOC 2 Type II report and signed a multi-year agreement with Vanta, so outreach should be timed to that renewal. The exact contract length and renewal date are not in the evidence.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2468,7 +2695,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2482,24 +2710,34 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [
+            "uses_competitor"
+          ],
+          "flags_detected": [
+            "uses_competitor"
+          ],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Kestrel Cloud fits company size (about 380 employees, 201-500), funding stage (Series C), and budget ($60M ARR), and uses AWS, Okta and Jira (sources 1, 2, 4). However, it already uses Vanta, a direct competitor, and renewed a multi-year agreement in April 2026 (source 5), so it is at best WATCH and outreach should be timed to that renewal rather than pursued now.",
+          "reasoning": "Kestrel Cloud fits the ICP on every scorecard criterion: company size (201-500 employees), funding stage (Series C), technology (AWS, Okta, Jira), hiring roles (Security Engineer) and budget (about $60M ARR, mid-market). The decision is WATCH because it already uses a competing product: it renewed its SOC 2 Type II report and signed a multi-year agreement with Vanta in April 2026. Contract end date and renewal timing are not in the evidence, so outreach should be timed to the renewal rather than pushed now.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2507,8 +2745,7 @@
               "status": "met",
               "source_ids": [
                 1,
-                2,
-                3
+                2
               ]
             },
             {
@@ -2522,7 +2759,8 @@
               "criterion": "Budget",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2555,46 +2793,22 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 1,
           "cited_total": 1,
-          "reasoning": "Company size fits: a 30-person team (headcount range 11-50) sits inside the 11-200 target, with a 20-person engineering team that matches our small-engineering-team buyer (sources 4, 5). Tinyloop is a developer tooling startup, not an async standup/retro vendor, so there is no competitor conflict, and growth momentum (public API launch, 1,000 paying teams in May 2026) suggests a scaling team. Funding stage, technology, hiring, and budget are not specified in the ICP so they are not penalized; the evidence has no tech or hiring data, which limits confidence.",
+          "reasoning": "Tinyloop is a PURSUE because the company size criterion is met: it is a 30-person startup in the 11-50 band, inside the 11-200 target, with about 20 engineers, and no risk flags were raised. Recent news shows a current need and momentum (public API launch, 1,000 paying teams). Evidence is missing on technology stack and hiring roles, so we cannot say what tools they use or whether they are actively hiring.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "unknown",
-              "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Technology",
-              "status": "unknown",
-              "source_ids": [
-                1,
-                2
-              ]
-            },
-            {
-              "criterion": "Hiring roles",
-              "status": "unknown",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget",
-              "status": "unknown",
-              "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2608,17 +2822,22 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 1,
           "cited_total": 1,
-          "reasoning": "Company size fits: a 30-person team (headcount range 11-50) sits inside the 11-200 target, with a 20-person engineering team that matches our small-engineering-team buyer (sources 4, 5). Tinyloop is a developer tooling startup, not an async standup or retro tool, so there is no sign of direct competition. Funding, technology, hiring and budget criteria are unspecified so are not penalized, and fundamentals data is thin (no headquarters or founding year in structured fields, empty hiring and tech data).",
+          "reasoning": "The verdict is PURSUE because Tinyloop fits the profile on company size: about 30 people, inside the 11-200 target, with a 20-person engineering team, which matches a tool for small engineering teams. Recent momentum, a public API launch and 1,000 paying teams in May 2026, points to a current need as the team scales. No risk flags were raised, though evidence on tech stack and open hiring roles is missing, so we cannot say anything about those.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2632,17 +2851,22 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 1,
           "cited_total": 1,
-          "reasoning": "Company size fits: Tinyloop is a ~30-person startup (headcount range 11-50) with a 20-person engineering team, squarely inside the 11-200 target (Crunchbase web search, source 4). Recent momentum (public API launch, 1,000 paying teams in May 2026, source 5) and a $4M seed round suggest a growing team that could benefit from async standups and retros. Confidence is medium because the page-level detail on tech and hiring is empty, and nothing indicates they already use a competing async standup tool or sell one themselves, as they are a developer tooling company.",
+          "reasoning": "The verdict is PURSUE because Tinyloop meets the company size criterion: it is a roughly 30-person startup (11-50 range, target 11-200) with a 20-person engineering team, which matches a small-engineering-team product. No risk flags were raised. Technology stack and hiring roles are missing from the evidence, so those are unconfirmed, but the recent growth news supports a current need.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             }
           ]
@@ -2675,79 +2899,30 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (51-200, about 140 employees) fits the 51-500 target, and QuickBooks and Gusto usage plus open Controller and FP&A Manager roles are strong tech and hiring signals (sources 1-3). However, the company is bootstrapped, so the Series A/B funding stage is not met, though $18M profitable revenue and 40% planned headcount growth suggest mid-market budget. Oakfield sells clinic scheduling software, not spend management, so it is not a competitor. The funding mismatch keeps it from PURSUE.",
+          "reasoning": "Oakfield Software is a WATCH because funding stage is not met: it is bootstrapped, while the target is Series A or Series B. Company size (about 140 employees, 51-200), technology (QuickBooks, Gusto), hiring roles (Controller, FP&A Manager) and budget ($18M revenue, profitable) all fit, and there are no risk flags. The account looks like a good fit except for the funding stage, so it should be monitored rather than actively pursued.",
           "criteria": [
             {
               "criterion": "Company size",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage",
-              "status": "not_met",
-              "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Technology",
-              "status": "met",
-              "source_ids": [
-                1,
-                2,
-                3
-              ]
-            },
-            {
-              "criterion": "Hiring roles",
-              "status": "met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget",
               "status": "met",
               "source_ids": [
                 4,
                 5
               ]
-            }
-          ]
-        },
-        {
-          "decision": "WATCH",
-          "strict": true,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
-          "cited": 5,
-          "cited_total": 5,
-          "reasoning": "Company size (51-200, about 140 employees) fits the 51-500 target, and QuickBooks and Gusto usage plus open Controller and FP&A Manager roles are strong tech and hiring matches (sources 1-3). However, the funding stage is Bootstrapped, which misses the Series A/B target, though $18M profitable revenue and a planned 40% headcount growth suggest real budget. Oakfield sells clinic scheduling software, not spend management, so it is not a competitor, but the funding mismatch keeps it at WATCH rather than PURSUE.",
-          "criteria": [
-            {
-              "criterion": "Company size",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2784,24 +2959,30 @@
           "criteria_misses": [],
           "spurious_not_met": [],
           "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 5,
           "cited_total": 5,
-          "reasoning": "Company size (51-200, about 140 employees) fits the 51-500 range, and QuickBooks and Gusto usage plus open Controller and FP&A Manager roles are strong fit and urgency signals (sources 1-3). However, the company is bootstrapped, so funding stage misses the Series A/B target, and no VP of Finance role is listed; $18M profitable revenue suggests mid-market budget. Oakfield sells clinic scheduling software, so it is not a competitor, but the funding mismatch keeps it at WATCH rather than PURSUE.",
+          "reasoning": "Oakfield Software is a WATCH because funding stage is not met: it is bootstrapped, while the target is Series A or Series B. Otherwise the fit is strong, with company size (51-200 employees), technology (QuickBooks, Gusto), hiring roles (Controller, FP&A Manager) and budget ($18M revenue, profitable) all met, and there are no risk flags.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
               "criterion": "Funding stage",
               "status": "not_met",
               "source_ids": [
-                4
+                4,
+                5
               ]
             },
             {
@@ -2809,8 +2990,67 @@
               "status": "met",
               "source_ids": [
                 1,
-                2,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "met",
+              "source_ids": [
                 3
+              ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "WATCH",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "high",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 5,
+          "cited_total": 5,
+          "reasoning": "Oakfield Software is a WATCH because funding stage is not met: it is bootstrapped and profitable, outside the Series A/Series B target. Company size (51-200 employees), technology (QuickBooks, Gusto), hiring roles (Controller, FP&A Manager) and budget ($18M revenue, profitable) all fit, and there are no risk flags. Total funding is listed as Unknown, so the funding picture is not fully confirmed.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "not_met",
+              "source_ids": [
+                4,
+                5
+              ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
               ]
             },
             {
@@ -2843,15 +3083,15 @@
       ],
       "boundary": true,
       "decisions": [
-        "PURSUE",
-        "PURSUE",
-        "PURSUE"
+        "WATCH",
+        "WATCH",
+        "WATCH"
       ],
       "stable": true,
       "runs": [
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -2859,72 +3099,19 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "medium",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Funding stage (Series A, $25M raised in 2025) matches the target, and NetSuite appears in finance and engineering job posts (sources 1, 2), with an open Controller role signaling finance buildout (source 3). Company size is unverified because headcount is not published, but $8M revenue plus fresh Series A capital suggests mid-market budget. Riverstone Bio sells lab automation software, so it is not a competitor to spend management; recent news failed, which lowers confidence.",
-          "criteria": [
-            {
-              "criterion": "Company size (51-500)",
-              "status": "unknown",
-              "source_ids": [
-                3,
-                4
-              ]
-            },
-            {
-              "criterion": "Funding stage (Series A or B)",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
-            },
-            {
-              "criterion": "Technology (NetSuite, QuickBooks, Gusto)",
-              "status": "met",
-              "source_ids": [
-                1,
-                2
-              ]
-            },
-            {
-              "criterion": "Hiring roles (Controller, VP of Finance, FP&A Manager)",
-              "status": "met",
-              "source_ids": [
-                3
-              ]
-            },
-            {
-              "criterion": "Budget (mid-market)",
-              "status": "met",
-              "source_ids": [
-                4
-              ]
-            }
-          ]
-        },
-        {
-          "decision": "PURSUE",
-          "strict": false,
-          "acceptable": true,
-          "criteria_correct": 5,
-          "criteria_total": 5,
-          "criteria_misses": [],
-          "spurious_not_met": [],
-          "coverage_exact": true,
-          "confidence": "medium",
-          "model_confidence": "medium",
-          "cited": 4,
-          "cited_total": 4,
-          "reasoning": "Riverstone Bio is a Series A company (a $25M raise in 2025, per Crunchbase) that uses NetSuite and has an open Controller role, so it matches the target funding stage, technology and hiring roles. Company size is unknown because headcount is not published, and the recent news source failed, so those gaps lower confidence. It sells lab automation software, not spend management, so it is not a competitor, and $8M revenue plus fresh funding suggests mid-market budget.",
+          "reasoning": "Riverstone Bio is a WATCH because the fit looks good but the evidence is incomplete. Funding stage (Series A, matching the target), technology (NetSuite), hiring roles (Controller) and budget ($8M revenue, mid-market) all meet the criteria, with no risk flags. Company size is unknown because headcount is not published, and the recent news source failed, so that gap should be verified before outreach.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "unknown",
-              "source_ids": [
-                3,
-                4
-              ]
+              "source_ids": []
             },
             {
               "criterion": "Funding stage",
@@ -2938,8 +3125,7 @@
               "status": "met",
               "source_ids": [
                 1,
-                2,
-                3
+                2
               ]
             },
             {
@@ -2959,8 +3145,8 @@
           ]
         },
         {
-          "decision": "PURSUE",
-          "strict": false,
+          "decision": "WATCH",
+          "strict": true,
           "acceptable": true,
           "criteria_correct": 5,
           "criteria_total": 5,
@@ -2968,18 +3154,74 @@
           "spurious_not_met": [],
           "coverage_exact": true,
           "confidence": "medium",
-          "model_confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
           "cited": 4,
           "cited_total": 4,
-          "reasoning": "Riverstone Bio is at Series A (a $25M raise in 2025, Crunchbase), uses NetSuite (job posts), and is hiring a Controller (careers page), so funding stage, technology and hiring roles all match. An $8M revenue estimate plus $25M of fresh funding points to mid-market budget capacity. Company size is unverified because headcount is not published, and the recent news source failed. The company sells lab automation software, not spend management, so it is not a competitor.",
+          "reasoning": "Riverstone Bio is a WATCH because the fit looks good but one key piece of evidence is missing. Funding stage (Series A), technology (NetSuite), hiring roles (Controller) and budget (about $8M revenue, mid-market) all match the ICP, but company size is unknown because headcount is not published. No risk flags were found, and the recent news source failed, so there is no news to confirm or contradict the picture.",
           "criteria": [
             {
               "criterion": "Company size",
               "status": "unknown",
+              "source_ids": []
+            },
+            {
+              "criterion": "Funding stage",
+              "status": "met",
               "source_ids": [
-                3,
                 4
               ]
+            },
+            {
+              "criterion": "Technology",
+              "status": "met",
+              "source_ids": [
+                1,
+                2
+              ]
+            },
+            {
+              "criterion": "Hiring roles",
+              "status": "met",
+              "source_ids": [
+                3
+              ]
+            },
+            {
+              "criterion": "Budget",
+              "status": "met",
+              "source_ids": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "decision": "WATCH",
+          "strict": true,
+          "acceptable": true,
+          "criteria_correct": 5,
+          "criteria_total": 5,
+          "criteria_misses": [],
+          "spurious_not_met": [],
+          "coverage_exact": true,
+          "confidence": "medium",
+          "flags_expected": [],
+          "flags_detected": [],
+          "flags_correct": true,
+          "flags_checked": true,
+          "narrative_source": "llm",
+          "cited": 4,
+          "cited_total": 4,
+          "reasoning": "Riverstone Bio is a WATCH because the fit looks good but the evidence is incomplete. Funding stage (Series A), technology (NetSuite), hiring roles (Controller) and budget (about $8M revenue, mid-market) all meet the ICP, and there are no risk flags. Company size is unknown because headcount is not published, and the recent news source failed, so those gaps need verifying before outreach.",
+          "criteria": [
+            {
+              "criterion": "Company size",
+              "status": "unknown",
+              "source_ids": []
             },
             {
               "criterion": "Funding stage",

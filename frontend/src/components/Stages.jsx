@@ -2,6 +2,7 @@ import React from 'react';
 
 // The pipeline's real stages, in the order /analyze/stream reports them.
 export const STAGES = [
+  { id: 'identify', title: 'Company', detail: 'The name is matched to one company and its website, so a namesake or typo never gets researched by mistake.' },
   { id: 'icp', title: 'Criteria', detail: 'What you sell becomes editable buying criteria: size, funding, tech, hiring, budget.' },
   { id: 'research', title: 'Research', detail: 'Fundamentals, news, technology and hiring are searched in parallel on the public web.' },
   { id: 'verdict', title: 'Verdict', detail: 'Each criterion is scored and cited; confidence is capped when evidence is missing.' },

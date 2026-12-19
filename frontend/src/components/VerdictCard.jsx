@@ -3,6 +3,13 @@ import { InlineFormattedText } from './FormattedText';
 
 const DECISION_LABELS = { PURSUE: 'Pursue', WATCH: 'Watch', DEPRIORITIZE: 'Deprioritize' };
 
+const FLAG_LABELS = {
+  competitor: 'Sells a competing product:',
+  uses_competitor: 'Already uses a competing product:',
+  acquired: 'Recently acquired:',
+  distress: 'Signs of financial distress:',
+};
+
 const STATUS = {
   met: { glyph: '✓', label: 'Met' },
   not_met: { glyph: '✗', label: 'Not met' },
@@ -118,6 +125,12 @@ function VerdictCard({ verdict, company, sources, hotId = null, onHover = () => 
       {verdict?.confidence_note && (
         <p className="confidence-note"><i className="ti ti-alert-triangle" aria-hidden="true" />{verdict.confidence_note}</p>
       )}
+      {verdict?.flags?.map((flag, idx) => (
+        <p key={idx} className="confidence-note">
+          <i className="ti ti-flag" aria-hidden="true" />
+          <span>{flag.explanation || FLAG_LABELS[flag.type] || flag.type}{flag.quote && <> &ldquo;{flag.quote}&rdquo;</>}</span>
+        </p>
+      ))}
 
       {verdict?.reasoning && <p className="reasoning"><InlineFormattedText text={verdict.reasoning} /></p>}
 

@@ -1,21 +1,23 @@
 {
   "summary": {
-    "companies": 16,
-    "runs": 32,
-    "field_accuracy": 0.995,
+    "companies": 50,
+    "runs": 50,
+    "field_accuracy": 0.972,
     "per_field": {
-      "funding_stage": 0.969,
-      "headcount_range": 1.0,
+      "funding_stage": 1.0,
+      "headcount_range": 0.938,
       "founded_year": 1.0,
-      "headquarters": 1.0,
-      "technology": 1.0,
-      "hiring": 1.0
+      "headquarters": 0.98,
+      "technology": 0.978,
+      "hiring": 0.932
     },
     "runs_with_source_errors": 0,
-    "firmographics_stable": "14/16",
-    "latency_p50_s": 15.3,
-    "latency_max_s": 17.7,
-    "note": "Run 2026-10-17, 2 runs per company, all after the funding-stage/headcount extractor fix except WS01-WS04 (Shopify, Datadog, Cloudflare, Atlassian), which scored 6/6 before it and were not rerun."
+    "firmographics_stable": null,
+    "latency_p50_s": 4.2,
+    "latency_max_s": 6.8,
+    "tokens_total": 447615,
+    "llm_calls": 148,
+    "note": "WS39-WS50 re-run sequentially after Tavily 429s in the parallel run"
   },
   "rows": [
     {
@@ -35,76 +37,35 @@
           "got": {
             "funding_stage": "Public",
             "headcount_range": "1000+",
-            "founded_year": 2004,
-            "headquarters": "Ottawa, Ontario, Canada",
+            "founded_year": 2006,
+            "headquarters": "Ottawa, Canada",
             "technologies": [
               "React",
               "TypeScript",
+              "React Native",
+              "Batman.js",
+              "jQuery",
+              "prototype.js",
               "JavaScript",
-              "Remix",
+              "GraphQL",
+              "Liquid",
               "Hydrogen",
-              "Tailwind CSS",
-              "core-js",
-              "Open Graph",
-              "Google Fonts API",
-              "Priority Hints",
-              "HTTP/3",
+              "Ruby",
               "Ruby on Rails"
             ],
             "open_positions": [
-              "Senior Partner Solution Architect",
-              "Partner Solutions Architect (Cross-Border)",
-              "Partner Solution Architect (Global)",
-              "Enterprise Solution Engineer",
-              "Senior Solution Engineer (Mid Market)"
+              "Senior Account Executive",
+              "Account Executive",
+              "Lead Account Executive",
+              "Sales Development Representative",
+              "Account Executive, Small and Medium Business"
             ]
           },
           "errors": {},
-          "source_count": 29,
-          "latency_s": 17.7
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Public",
-            "headcount_range": "1000+",
-            "founded_year": 2004,
-            "headquarters": "151 O'Connor Street, Ottawa, Ontario, Canada",
-            "technologies": [
-              "React",
-              "React Router",
-              "Remix",
-              "TypeScript",
-              "JavaScript",
-              "Hydrogen",
-              "React Native",
-              "FlashList",
-              "Skia",
-              "WebGPU",
-              "Reanimated",
-              "GraphQL"
-            ],
-            "open_positions": [
-              "Senior Partner Solution Architect",
-              "Enterprise Solution Engineer",
-              "Partner Solutions Architect (Cross-Border)",
-              "Partner Solution Architect (Global)",
-              "Senior Solution Engineer (Mid Market)"
-            ]
-          },
-          "errors": {},
-          "source_count": 26,
-          "latency_s": 15.7
+          "source_count": 16,
+          "latency_s": 5.6
         }
-      ],
-      "code": "before extractor fix"
+      ]
     },
     {
       "id": "WS02",
@@ -124,75 +85,30 @@
             "funding_stage": "Public",
             "headcount_range": "1000+",
             "founded_year": 2010,
-            "headquarters": "620 8th Ave, 45th Floor, New York, NY 10018, United States",
+            "headquarters": "New York City, New York, United States",
             "technologies": [
               "React",
               "TypeScript",
-              "Hugo",
-              "Bootstrap",
+              "React.js",
+              "AngularJS",
+              "jQuery",
+              "D3.js",
+              "JavaScript",
               "Go",
               "Python",
               "Java",
-              "Rust",
               "C++",
-              "Ruby",
-              "PHP",
-              "Kafka"
+              "Node.js"
             ],
             "open_positions": [
-              "Enterprise Sales Executive",
-              "Strategic Account Executive",
-              "Major Account Manager",
-              "Commercial Sales Engineer",
-              "Senior Sales Engineer, Majors"
+              "Director, Enterprise Sales (Nordics)"
             ]
           },
           "errors": {},
-          "source_count": 32,
-          "latency_s": 16.4
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Public",
-            "headcount_range": "1000+",
-            "founded_year": 2010,
-            "headquarters": "620 8th Avenue, New York City",
-            "technologies": [
-              "React",
-              "TypeScript",
-              "Redux",
-              "Hugo",
-              "Bootstrap",
-              "Alpine.js",
-              "Webpack",
-              "Module Federation",
-              "JavaScript",
-              "WordPress",
-              "Go",
-              "Python"
-            ],
-            "open_positions": [
-              "Enterprise Sales Executive (SLED)",
-              "Strategic Account Executive",
-              "Major Account Manager",
-              "Commercial Sales Engineer",
-              "Sales Development Representative"
-            ]
-          },
-          "errors": {},
-          "source_count": 32,
-          "latency_s": 14.6
+          "source_count": 20,
+          "latency_s": 5.3
         }
-      ],
-      "code": "before extractor fix"
+      ]
     },
     {
       "id": "WS03",
@@ -212,75 +128,34 @@
             "funding_stage": "Public",
             "headcount_range": "1000+",
             "founded_year": 2009,
-            "headquarters": "San Francisco, CA",
+            "headquarters": "San Francisco, California, United States",
             "technologies": [
-              "HTML",
-              "CSS",
-              "JavaScript",
+              "React",
               "TypeScript",
-              "Go",
-              "Rust",
-              "Lua",
-              "SQL",
-              "NGINX",
-              "Cap'n Proto",
-              "Zstandard",
-              "Workers"
-            ],
-            "open_positions": [
-              "Software Engineer, Agentic Discovery",
-              "Senior Software Engineer, Security Platform",
-              "Senior Software Engineer, Cloudflare for SaaS",
-              "Engineering Manager, Edge SRE",
-              "Senior Software Engineer, Zero Trust Client"
-            ]
-          },
-          "errors": {},
-          "source_count": 34,
-          "latency_s": 17.0
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Public",
-            "headcount_range": "1000+",
-            "founded_year": 2009,
-            "headquarters": "101 Townsend Street, San Francisco, CA 94107",
-            "technologies": [
-              "Browserify",
               "cf-ui",
+              "JavaScript",
               "Rust",
               "Go",
-              "Workers",
-              "NGINX",
-              "Kafka",
-              "Postgres",
-              "TimescaleDB",
-              "Salt",
-              "Docker",
-              "Jetflow"
+              "Lua",
+              "C",
+              "Python",
+              "PostgreSQL",
+              "ClickHouse",
+              "Kafka"
             ],
             "open_positions": [
-              "Software Engineer, Agentic Discovery",
-              "Senior Software Engineer, Cloudflare for SaaS",
-              "Senior Software Engineer, Zero Trust Client",
-              "Senior Software Engineer, Load Balancing",
-              "Software Engineer, Mobile SDK"
+              "Senior Solutions Architect, Cloudflare Developer Platform",
+              "Senior Account Executive, Startups (Seattle)",
+              "Senior Partner Marketing Manager",
+              "Senior Forward Deployed Engineer",
+              "Engineering Director, Deploy at Scale"
             ]
           },
           "errors": {},
-          "source_count": 37,
-          "latency_s": 16.4
+          "source_count": 20,
+          "latency_s": 5.5
         }
-      ],
-      "code": "before extractor fix"
+      ]
     },
     {
       "id": "WS04",
@@ -300,75 +175,34 @@
             "funding_stage": "Public",
             "headcount_range": "1000+",
             "founded_year": 2002,
-            "headquarters": "Sydney, New South Wales, Australia",
+            "headquarters": "Sydney, Australia",
             "technologies": [
               "React",
               "TypeScript",
-              "Atlaskit",
-              "Atlassian Design Guidelines",
+              "GraphQL",
               "Java",
               "Kotlin",
-              "Node.js",
-              "Python",
+              "Scala",
               "Spring Boot",
-              "Express",
-              "Forge",
-              "AWS"
+              "PostgreSQL",
+              "MySQL",
+              "DynamoDB",
+              "Redis",
+              "Apache Kafka"
             ],
             "open_positions": [
-              "Senior Machine Learning System Engineer, Agentic Search & Intelligence",
-              "Principal Machine Learning Engineer",
-              "Principal Data Scientist",
-              "Backend Software Engineer",
-              "Senior Full Stack Software Engineer"
+              "Finance Director - Geo Strategic Sales",
+              "Head of Sourcing - Cloud and AI",
+              "Corporate FP&A Senior Manager",
+              "Director of Investor Relations",
+              "Principal Product Designer, DX"
             ]
           },
           "errors": {},
-          "source_count": 26,
-          "latency_s": 15.6
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Public",
-            "headcount_range": "1000+",
-            "founded_year": 2002,
-            "headquarters": "San Francisco",
-            "technologies": [
-              "React",
-              "Atlaskit",
-              "Atlassian Design System",
-              "Tesseract",
-              "Emotion",
-              "core-js",
-              "Priority Hints",
-              "TypeScript",
-              "HTML5",
-              "ESLint",
-              "Java",
-              "Kotlin"
-            ],
-            "open_positions": [
-              "Account Executive",
-              "Solutions Engineer",
-              "Senior Manager of Solutions Engineering",
-              "Head of Sales Development",
-              "Head of Customer Success EMEA (DX)"
-            ]
-          },
-          "errors": {},
-          "source_count": 25,
-          "latency_s": 15.3
+          "source_count": 16,
+          "latency_s": 5.7
         }
-      ],
-      "code": "before extractor fix"
+      ]
     },
     {
       "id": "WS05",
@@ -388,75 +222,34 @@
             "funding_stage": "Public",
             "headcount_range": "1000+",
             "founded_year": 2012,
-            "headquarters": "San Francisco, California",
-            "technologies": [
-              "TypeScript",
-              "React",
-              "C++",
-              "WebAssembly",
-              "Skew",
-              "C++",
-              "TypeScript",
-              "LiveGraph",
-              "Multiplayer service",
-              "AWS",
-              "Postgres",
-              "Redis"
-            ],
-            "open_positions": [
-              "Forward Deployed Engineer",
-              "Data Platform Engineer",
-              "Compliance Engineer",
-              "Technical Program Manager, Infrastructure",
-              "Technical Program Manager, AI Tooling"
-            ]
-          },
-          "errors": {},
-          "source_count": 32,
-          "latency_s": 15.4
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Public",
-            "headcount_range": "1000+",
-            "founded_year": 2012,
             "headquarters": "San Francisco, California, United States",
             "technologies": [
               "React",
               "TypeScript",
               "WebAssembly",
+              "WebGL",
               "C++",
-              "Electron",
+              "Ruby on Rails",
+              "Go",
+              "Node.js",
               "C++",
               "Rust",
               "TypeScript",
-              "Node.js",
-              "Ruby",
-              "Unicorn",
-              "Skew"
+              "PostgreSQL"
             ],
             "open_positions": [
-              "Software Engineer - Traffic",
-              "Manager of Software Engineering",
-              "Software Engineer Intern",
-              "Forward Deployed Engineer",
-              "Account Executive, Federal"
+              "Director, Design - Communication Tools",
+              "Manager, Product Design - Expressive Design",
+              "Product Designer, AI Models",
+              "Product Designer, Developer Tools",
+              "Data Scientist, Marketing"
             ]
           },
           "errors": {},
-          "source_count": 34,
-          "latency_s": 15.3
+          "source_count": 16,
+          "latency_s": 4.0
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS06",
@@ -476,75 +269,34 @@
             "funding_stage": "Growth",
             "headcount_range": "1000+",
             "founded_year": 2010,
-            "headquarters": "San Francisco, United States",
+            "headquarters": "South San Francisco, California",
             "technologies": [
-              "TypeScript",
               "React",
-              "Swift",
-              "Kotlin",
-              "jQuery",
-              "HTML5",
               "Next.js",
-              "Ruby",
-              "Sorbet",
-              "Java",
-              "Go",
-              "Scala"
-            ],
-            "open_positions": [
-              "Machine Learning Engineer, Radar",
-              "AI Engineer",
-              "Integration Engineer",
-              "Backend Engineer, Payments & Risk",
-              "Engineering Manager, Self Serve Direct Onboarding"
-            ]
-          },
-          "errors": {},
-          "source_count": 39,
-          "latency_s": 17.0
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "1000+",
-            "founded_year": 2010,
-            "headquarters": "San Francisco, United States",
-            "technologies": [
               "TypeScript",
-              "React",
-              "JavaScript",
-              "Swift",
-              "Kotlin",
-              "Framer",
               "Ruby",
-              "Sorbet",
               "Java",
-              "Go",
               "Scala",
-              "Python"
+              "Go",
+              "Rust",
+              "MongoDB",
+              "PostgreSQL",
+              "Redis",
+              "Kafka"
             ],
             "open_positions": [
-              "Machine Learning Engineer, Radar",
-              "Backend Engineer, Payments & Risk",
-              "Software Engineer, Internal Identity",
-              "Engineering Manager, Self Serve Direct Onboarding",
-              "Staff Security Engineer, Abuse Control"
+              "PhD Machine Learning Engineer, Intern",
+              "Master's Machine Learning Engineer, Intern",
+              "Staff Software Engineer, Code Forge",
+              "PhD Data Scientist, Intern",
+              "Offensive Security Engineer"
             ]
           },
           "errors": {},
-          "source_count": 42,
-          "latency_s": 17.7
+          "source_count": 16,
+          "latency_s": 6.4
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS07",
@@ -564,75 +316,34 @@
             "funding_stage": "Growth",
             "headcount_range": "1000+",
             "founded_year": 2019,
-            "headquarters": "New York, NY",
+            "headquarters": "New York City, NY",
             "technologies": [
               "TypeScript",
               "React",
               "Vite",
-              "Ryu",
-              "Python",
-              "Celery",
-              "SQLAlchemy",
-              "Kotlin",
-              "AWS",
-              "Amazon Aurora",
-              "Amazon ElastiCache for Redis",
-              "Amazon ECS"
-            ],
-            "open_positions": [
-              "Software Engineer, Frontend",
-              "Mobile Engineer, iOS",
-              "Machine Learning Engineer",
-              "Applied AI Engineer",
-              "Security Engineer, Product"
-            ]
-          },
-          "errors": {},
-          "source_count": 32,
-          "latency_s": 13.4
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "1000+",
-            "founded_year": 2019,
-            "headquarters": "New York City",
-            "technologies": [
-              "TypeScript",
-              "React",
-              "Vite",
-              "Ryu",
+              "Next.js",
               "JavaScript",
-              "HTML5",
-              "CSS3",
-              "Kotlin",
               "Swift",
+              "SwiftUI",
               "Framer",
               "Webflow",
-              "Duda"
+              "Python",
+              "Flask",
+              "Elixir"
             ],
             "open_positions": [
-              "Software Engineer, Onboarding",
-              "Software Engineer, Production Engineering",
-              "Software Engineer, Security, Stablecoin",
-              "Machine Learning Engineer",
-              "Mobile Engineer, iOS"
+              "Solutions Lead",
+              "Software Engineer, Fullstack, Spend Controls",
+              "Manager, Enterprise Technical Consulting",
+              "Manager, Mid-Market Solutions Consulting",
+              "Security Engineer, Cloud"
             ]
           },
           "errors": {},
-          "source_count": 30,
-          "latency_s": 13.5
+          "source_count": 15,
+          "latency_s": 4.4
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS08",
@@ -654,73 +365,31 @@
             "founded_year": 2013,
             "headquarters": "San Francisco, California",
             "technologies": [
-              "React.js",
-              "Next.js",
-              "JavaScript",
+              "React",
               "TypeScript",
-              "HTML5",
-              "CSS 3",
               "Electron",
-              "React Native",
-              "Kotlin",
-              "Swift",
-              "WASM SQLite",
-              "Node.js"
-            ],
-            "open_positions": [
-              "Software Engineer, Developer Platform",
-              "Security Engineer, Detection and Response",
-              "Engineering Manager, Mobile AI",
-              "Engineering Manager, Web Infrastructure",
-              "Forward Deployed Engineer, GTM"
-            ]
-          },
-          "errors": {},
-          "source_count": 32,
-          "latency_s": 15.1
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "501-1000",
-            "founded_year": 2013,
-            "headquarters": "San Francisco, California",
-            "technologies": [
-              "React.js",
-              "TypeScript",
-              "JavaScript",
-              "Next.js",
-              "HTML5",
-              "CSS 3",
-              "Kotlin",
-              "Swift",
               "Node.js",
-              "Python",
-              "Postgres",
-              "Kafka"
+              "PostgreSQL",
+              "Redis",
+              "Memcached",
+              "Elasticsearch",
+              "AWS",
+              "Kubernetes",
+              "CloudFront"
             ],
             "open_positions": [
-              "Software Engineer Early Career",
-              "Forward Deployed Engineer GTM AMER",
-              "Technical Quality Program Manager",
-              "Security Engineer, Detection and Response",
-              "Engineering Manager, Mobile AI"
+              "Customer Success Manager, EMEA",
+              "Enterprise Customer Success Manager, AMER",
+              "Global Head of Customer Success",
+              "Software Engineer, Core Product",
+              "Software Engineer, Data Platform"
             ]
           },
           "errors": {},
-          "source_count": 30,
-          "latency_s": 13.7
+          "source_count": 20,
+          "latency_s": 3.9
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS09",
@@ -740,75 +409,34 @@
             "funding_stage": "Growth",
             "headcount_range": "201-500",
             "founded_year": 2020,
-            "headquarters": "San Francisco, CA",
-            "technologies": [
-              "Next.js",
-              "React",
-              "Tailwind",
-              "MobX",
-              "Supabase UI",
-              "TypeScript",
-              "JavaScript",
-              "Vue.js",
-              "PostgreSQL",
-              "Elixir",
-              "Phoenix",
-              "Rust"
-            ],
-            "open_positions": [
-              "FinOps Data Engineer",
-              "Platform Engineer \u2013 Compute",
-              "Platform Engineer, Managed Postgres",
-              "Cloud Platform Engineer",
-              "Multigres Engineer"
-            ]
-          },
-          "errors": {},
-          "source_count": 30,
-          "latency_s": 15.7
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
             "headquarters": null,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "201-500",
-            "founded_year": 2020,
-            "headquarters": "San Francisco",
             "technologies": [
-              "Next.js",
+              "TypeScript",
               "React",
-              "Tailwind",
-              "MobX",
-              "Supabase UI",
-              "TypeScript",
-              "JavaScript",
-              "Google Fonts",
-              "TypeScript",
-              "Go",
+              "Next.js",
+              "Svelte",
+              "Vue",
+              "React Native",
+              "Flutter",
+              "Supabase Studio",
+              "PostgreSQL",
+              "PostgREST",
               "Elixir",
               "Phoenix"
             ],
             "open_positions": [
-              "FinOps Data Engineer",
-              "Platform Engineer - Compute",
-              "Platform Engineer (Managed Postgres)",
-              "Engineering Manager (Billing)",
-              "Platform Security Engineer"
+              "Head of Ecosystem",
+              "Multigres Engineer",
+              "Storage Platform Engineer",
+              "Software Engineer - Auth",
+              "Engineering Manager - Data API"
             ]
           },
           "errors": {},
-          "source_count": 29,
-          "latency_s": 13.3
+          "source_count": 16,
+          "latency_s": 4.5
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS10",
@@ -826,77 +454,36 @@
           },
           "got": {
             "funding_stage": "Series C",
-            "headcount_range": "201-500",
+            "headcount_range": "51-200",
             "founded_year": 2019,
-            "headquarters": "San Francisco, California, United States",
+            "headquarters": "San Francisco, CA",
             "technologies": [
               "React",
-              "MobX",
-              "styled-components",
+              "TypeScript",
               "Electron",
               "Next.js",
-              "ProseMirror",
-              "Yjs",
-              "Radix UI",
-              "Rolldown-Vite",
-              "TypeScript",
-              "JavaScript",
-              "Node"
-            ],
-            "open_positions": [
-              "Product Engineer",
-              "Senior/Staff Product Engineer",
-              "Senior/Staff Fullstack Engineer",
-              "Analytics Engineer",
-              "Design Engineer (Web & Brand)"
-            ]
-          },
-          "errors": {},
-          "source_count": 29,
-          "latency_s": 14.8
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Series C",
-            "headcount_range": "201-500",
-            "founded_year": 2019,
-            "headquarters": "San Francisco, California",
-            "technologies": [
-              "React",
-              "MobX",
+              "Tailwind CSS",
               "styled-components",
-              "Rolldown-Vite",
-              "Rollup",
-              "Parcel",
-              "ProseMirror",
-              "y-prosemirror",
-              "Yjs",
-              "Radix UI",
-              "Next.js",
-              "Electron"
+              "Node.js",
+              "GraphQL",
+              "TypeScript",
+              "PostgreSQL",
+              "Redis",
+              "Cloudflare"
             ],
             "open_positions": [
-              "Product Engineer",
-              "Senior / Staff Product Engineer",
+              "Senior Staff Product Engineer, AI",
               "Senior / Staff Fullstack Engineer",
-              "Analytics Engineer",
-              "Design Engineer (Web & Brand)"
+              "Sales Enablement",
+              "Product Support Specialist, APAC",
+              "Customer Success Manager, APAC"
             ]
           },
           "errors": {},
-          "source_count": 27,
-          "latency_s": 14.5
+          "source_count": 16,
+          "latency_s": 4.0
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS11",
@@ -914,77 +501,36 @@
           },
           "got": {
             "funding_stage": "Growth",
-            "headcount_range": "201-500",
+            "headcount_range": "51-200",
             "founded_year": 2020,
-            "headquarters": "San Francisco, CA",
+            "headquarters": "San Francisco, California, United States",
             "technologies": [
               "React",
-              "Redux",
+              "TypeScript",
               "Kea",
-              "Ant Design",
-              "Next.js",
               "Tailwind CSS",
-              "GraphQL",
-              "Handlebars.js",
-              "Storybook",
-              "TypeScript",
-              "Django",
-              "Rust"
-            ],
-            "open_positions": [
-              "Backend Engineer \u2013 Ingestion",
-              "Backend Engineer \u2013 Billing",
-              "FinOps Engineer",
-              "ClickHouse Operations Engineer",
-              "Forward Deployed Engineer"
-            ]
-          },
-          "errors": {},
-          "source_count": 25,
-          "latency_s": 12.5
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "201-500",
-            "founded_year": 2020,
-            "headquarters": "San Francisco, CA",
-            "technologies": [
-              "React",
-              "Redux",
-              "Kea",
-              "Ant Design",
-              "TypeScript",
-              "Django",
-              "Rust",
+              "Vite",
               "Python",
+              "Django",
               "Django REST Framework",
               "Celery",
-              "Temporal",
-              "Dagster"
+              "Rust",
+              "Apache Kafka",
+              "HogQL"
             ],
             "open_positions": [
-              "Backend Engineer",
-              "Product Engineer",
-              "Forward Deployed Engineer",
+              "Product Manager, Observability",
+              "Revenue Accounting Manager",
               "AI Research Engineer",
-              "ClickHouse Operations Engineer"
+              "Technical Customer Success Manager - EMEA",
+              "Technical Customer Success Manager - Americas"
             ]
           },
           "errors": {},
-          "source_count": 26,
-          "latency_s": 14.4
+          "source_count": 20,
+          "latency_s": 5.2
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS12",
@@ -1003,76 +549,35 @@
           "got": {
             "funding_stage": "Series A",
             "headcount_range": "51-200",
-            "founded_year": 2022,
+            "founded_year": 2023,
             "headquarters": "San Francisco, California",
             "technologies": [
               "React",
               "Next.js",
               "Tailwind CSS",
-              "Radix Primitives",
-              "Radix Colors",
-              "Framer Motion",
-              "Three.js",
-              "Lucide",
-              "Turbopack",
-              "LottieFiles",
-              "React Email",
-              "TypeScript"
-            ],
-            "open_positions": [
-              "Backend Engineer",
-              "Backend Engineer (MTA)",
-              "Platform Engineer",
-              "Security Engineer (Platform)",
-              "Software Engineer, Developer Tools"
-            ]
-          },
-          "errors": {},
-          "source_count": 31,
-          "latency_s": 13.5
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": null
-          },
-          "got": {
-            "funding_stage": "Series A",
-            "headcount_range": "51-200",
-            "founded_year": 2023,
-            "headquarters": "San Francisco, CA",
-            "technologies": [
-              "React",
-              "Next.js",
-              "Tailwind CSS",
-              "Radix Primitives",
-              "Radix Colors",
-              "React Server Components",
+              "Base UI",
               "SWR",
               "Zod",
-              "Framer Motion",
-              "Three.js",
-              "Lucide",
-              "LottieFiles"
+              "React Server Components",
+              "React Email",
+              "Supabase",
+              "Inngest",
+              "Svix",
+              "Mintlify"
             ],
             "open_positions": [
-              "Backend Engineer",
-              "Backend Engineer, MTA",
+              "Technical Account Executive",
               "Platform Engineer",
-              "Security Engineer, Platform",
-              "Software Engineer, Developer Tools"
+              "Backend Engineer",
+              "Software Engineer, Trust & Safety",
+              "Product Designer"
             ]
           },
           "errors": {},
-          "source_count": 30,
-          "latency_s": 14.0
+          "source_count": 16,
+          "latency_s": 3.8
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS13",
@@ -1092,63 +597,28 @@
             "funding_stage": "Bootstrapped",
             "headcount_range": "51-200",
             "founded_year": 1999,
-            "headquarters": "Chicago, Illinois, United States",
+            "headquarters": "Chicago, IL",
             "technologies": [
               "Hotwire",
-              "Turbo",
-              "Stimulus",
-              "Hotwire Native",
-              "HTML5",
+              "HTML",
+              "CSS",
+              "JavaScript",
+              "Figma",
               "Ruby",
               "Ruby on Rails",
-              "Solid Queue",
-              "Solid Cache",
               "Solid Cable",
-              "MySQL",
-              "Percona MySQL 8"
+              "Thruster",
+              "Kamal",
+              "Docker",
+              "KVM"
             ],
             "open_positions": []
           },
           "errors": {},
-          "source_count": 33,
-          "latency_s": 17.5
-        },
-        {
-          "fields": {
-            "funding_stage": false,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": null
-          },
-          "got": {
-            "funding_stage": "Series A",
-            "headcount_range": "51-200",
-            "founded_year": 1999,
-            "headquarters": "Chicago, Illinois, United States",
-            "technologies": [
-              "Hotwire",
-              "Turbo",
-              "Stimulus",
-              "importmap",
-              "PWAs",
-              "Ruby",
-              "Ruby on Rails",
-              "Solid Cache",
-              "Solid Queue",
-              "Solid Cable",
-              "Minitest",
-              "MySQL"
-            ],
-            "open_positions": []
-          },
-          "errors": {},
-          "source_count": 31,
-          "latency_s": 17.2
+          "source_count": 15,
+          "latency_s": 5.5
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS14",
@@ -1168,75 +638,34 @@
             "funding_stage": "Growth",
             "headcount_range": "501-1000",
             "founded_year": 2015,
-            "headquarters": "San Francisco, California",
+            "headquarters": "San Francisco, California, United States",
             "technologies": [
               "Next.js",
               "React",
               "TypeScript",
-              "JavaScript",
-              "HTML5",
-              "CSS 3",
-              "Tailwind CSS",
-              "Server Components",
-              "Webpack",
-              "Turbopack",
-              "Babel",
-              "SWC"
-            ],
-            "open_positions": [
-              "Software Engineer, Agent",
-              "Software Engineer - Next.js",
-              "Software Engineer, Compute",
-              "Software Engineer, Trust & Safety",
-              "Software Engineer, Workflows"
-            ]
-          },
-          "errors": {},
-          "source_count": 39,
-          "latency_s": 16.0
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "501-1000",
-            "founded_year": 2015,
-            "headquarters": "San Francisco, California",
-            "technologies": [
-              "Next.js",
-              "React",
-              "TypeScript",
-              "JavaScript",
-              "HTML5",
-              "CSS3",
               "Tailwind CSS",
               "Next.js Server Components",
-              "Vercel design system",
-              "Turbopack",
-              "Node.js",
-              "Go"
+              "proprietary design system",
+              "serverless functions",
+              "PostgreSQL",
+              "Redis",
+              "PlanetScale",
+              "AI SDK",
+              "custom JavaScript/WebAssembly edge runtime"
             ],
             "open_positions": [
-              "Software Engineer, Agent",
-              "Software Engineer - Next.js",
-              "Software Engineer, Compute",
-              "Software Engineer, Trust & Safety",
-              "Software Engineer, Workflows"
+              "Software Engineer",
+              "Account Executive",
+              "Business Development Representative",
+              "Forward Deployed Engineer",
+              "Head of Solutions Architecture"
             ]
           },
           "errors": {},
-          "source_count": 37,
-          "latency_s": 15.6
+          "source_count": 18,
+          "latency_s": 3.5
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS15",
@@ -1246,7 +675,7 @@
         {
           "fields": {
             "funding_stage": true,
-            "headcount_range": true,
+            "headcount_range": false,
             "founded_year": true,
             "headquarters": true,
             "technology": true,
@@ -1254,77 +683,30 @@
           },
           "got": {
             "funding_stage": "Growth",
-            "headcount_range": "1000+",
+            "headcount_range": "201-500",
             "founded_year": 2017,
-            "headquarters": "San Francisco, California",
+            "headquarters": "San Francisco, California, United States",
             "technologies": [
-              "TypeScript",
               "React",
-              "Elm",
-              "HTML5",
-              "Google Fonts",
-              "Google Maps API",
-              "Haskell",
-              "Postgres",
-              "SQL",
               "Swift",
               "Kotlin",
-              "AWS"
+              "Haskell",
+              "AWS",
+              "Nix"
             ],
             "open_positions": [
-              "Senior Compliance Risk Manager - Securities Compliance",
-              "Lead Compliance Risk Manager, Product Compliance - AI",
-              "Senior Manager - Compliance Governance",
-              "Senior Recruiter - Compliance",
-              "Head of Market & Liquidity Risk"
+              "Senior Software Engineer, Data Platform",
+              "Executive Producer - Brand Creative",
+              "Customer Support Manager",
+              "Corporate Development Lead",
+              "Executive Assistant"
             ]
           },
           "errors": {},
-          "source_count": 30,
-          "latency_s": 16.2
-        },
-        {
-          "fields": {
-            "funding_stage": true,
-            "headcount_range": true,
-            "founded_year": true,
-            "headquarters": true,
-            "technology": true,
-            "hiring": true
-          },
-          "got": {
-            "funding_stage": "Growth",
-            "headcount_range": "1000+",
-            "founded_year": 2017,
-            "headquarters": "San Francisco, California",
-            "technologies": [
-              "React",
-              "TypeScript",
-              "Elm",
-              "Swift",
-              "Kotlin",
-              "HTML5",
-              "Google Fonts",
-              "Google Maps API",
-              "Haskell",
-              "PostgreSQL",
-              "ghciwatch",
-              "static-ls"
-            ],
-            "open_positions": [
-              "Senior Operational Risk Manager",
-              "Senior Manager \u2013 Compliance Governance",
-              "Model Risk Manager",
-              "Head of Market & Liquidity Risk",
-              "Senior Machine Learning Operations Engineer"
-            ]
-          },
-          "errors": {},
-          "source_count": 27,
-          "latency_s": 12.9
+          "source_count": 19,
+          "latency_s": 3.9
         }
-      ],
-      "code": "after extractor fix"
+      ]
     },
     {
       "id": "WS16",
@@ -1350,8 +732,1496 @@
           },
           "errors": {},
           "source_count": 0,
-          "latency_s": 9.0
-        },
+          "latency_s": 6.8
+        }
+      ]
+    },
+    {
+      "id": "WS17",
+      "company": "HubSpot",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2006,
+            "headquarters": "Cambridge, Massachusetts, United States",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "Sass",
+              "ES6",
+              "Bootstrap",
+              "CSS",
+              "Java",
+              "Kotlin",
+              "Python",
+              "MySQL",
+              "HBase"
+            ],
+            "open_positions": [
+              "Account Executive - Corporate",
+              "Account Executive, Corporate - Benelux",
+              "Account Executive, Corporate - Nordics",
+              "Account Executive - Enterprise",
+              "Account Executive, Enterprise"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.0
+        }
+      ]
+    },
+    {
+      "id": "WS18",
+      "company": "Twilio",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2008,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Redux",
+              "Webpack",
+              "Java",
+              "Python",
+              "Scala",
+              "Node.js",
+              "Dropwizard",
+              "Golang",
+              "Ruby",
+              "Rails"
+            ],
+            "open_positions": [
+              "Software Engineer (L2) SuperNetwork",
+              "Senior Engineer, Security Automation",
+              "Principal Engineer, Cloud Security",
+              "Software Engineer - Platform Engineering",
+              "Staff, Fullstack Software Engineer (P4)"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.3
+        }
+      ]
+    },
+    {
+      "id": "WS19",
+      "company": "MongoDB",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2007,
+            "headquarters": "New York City, New York, United States",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Leafygreen",
+              "Java",
+              "Go",
+              "C++",
+              "MongoDB",
+              "AWS",
+              "Google Cloud",
+              "Azure",
+              "Kubernetes",
+              "Atlas"
+            ],
+            "open_positions": [
+              "Senior Recruiter",
+              "Senior Solutions Architect",
+              "Senior Director, Product Analytics",
+              "Manager, Recruiting",
+              "Staff Engineer"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 5.5
+        }
+      ]
+    },
+    {
+      "id": "WS20",
+      "company": "Okta",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2009,
+            "headquarters": "San Francisco, California, United States",
+            "technologies": [
+              "Backbone.js",
+              "Underscore",
+              "Sass",
+              "JavaScript",
+              "jQuery",
+              "D3.js",
+              "RequireJS",
+              "Ruby",
+              "Java",
+              "Spring",
+              "Node.js",
+              ".NET"
+            ],
+            "open_positions": [
+              "Principal Customer Success Manager",
+              "APJ Senior Sales Strategy & Operations Manager",
+              "VC Partner Manager, Startups (Auth0)",
+              "Staff Technical Program Manager, Security",
+              "Field Enablement Manager, EMEA"
+            ]
+          },
+          "errors": {},
+          "source_count": 20,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS21",
+      "company": "Zoom",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": false
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2011,
+            "headquarters": "San Jose, California",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Tailwind CSS",
+              "HTML",
+              "JavaScript",
+              "CSS",
+              "Vue",
+              "Angular JS",
+              "Ionic",
+              "Swift",
+              "Objective C",
+              "Kotlin"
+            ],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 12,
+          "latency_s": 3.9
+        }
+      ]
+    },
+    {
+      "id": "WS22",
+      "company": "Duolingo",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "501-1000",
+            "founded_year": 2011,
+            "headquarters": "Pittsburgh, Pennsylvania",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "SwiftUI",
+              "Jetpack Compose",
+              "JavaScript",
+              "Bootstrap",
+              "jQuery",
+              "Swift",
+              "Objective-C",
+              "Webpack",
+              "Modernizr",
+              "MathJax"
+            ],
+            "open_positions": [
+              "Senior Product Designer"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 6.0
+        }
+      ]
+    },
+    {
+      "id": "WS23",
+      "company": "Toast",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2011,
+            "headquarters": "Boston, Massachusetts, United States",
+            "technologies": [
+              "React",
+              "GraphQL",
+              "ES6",
+              "JavaScript",
+              "jQuery",
+              "AngularJS",
+              "Gatsby",
+              "Swiper",
+              "Tailwind CSS",
+              "Bootstrap",
+              "Ant Design",
+              "Android"
+            ],
+            "open_positions": [
+              "Bilingual Strategic Cuisines Flex Account Executive (Thai)",
+              "Territory Account Executive, Retail - Jeffersonville, IN",
+              "Territory Account Executive, Retail - Louisville, KY",
+              "Territory Account Executive, Retail - New Albany, IN",
+              "Territory Account Executive, Retail - Carmel, IN"
+            ]
+          },
+          "errors": {},
+          "source_count": 19,
+          "latency_s": 3.8
+        }
+      ]
+    },
+    {
+      "id": "WS24",
+      "company": "Klaviyo",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2012,
+            "headquarters": "Boston, Massachusetts, United States",
+            "technologies": [
+              "WordPress",
+              "Python",
+              "Django",
+              "NGINX",
+              "Amazon EC2",
+              "Ubuntu",
+              "Google Analytics",
+              "Twilio SendGrid",
+              "AdRoll",
+              "G Suite"
+            ],
+            "open_positions": [
+              "Deal Desk Specialist",
+              "Senior Product Marketing Manager, AI - Composer",
+              "Senior Marketing Systems Architect",
+              "Senior Lead Machine Learning Engineer",
+              "Senior Customer Success Manager, Mid-Enterprise"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 3.6
+        }
+      ]
+    },
+    {
+      "id": "WS25",
+      "company": "Samsara",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2015,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "Vue.js",
+              "Nuxt.js",
+              "React",
+              "React Native",
+              "TypeScript",
+              "ES6",
+              "Tailwind CSS",
+              "DaisyUI",
+              "Ant Design",
+              "Bootstrap",
+              "Swiper",
+              "Babel"
+            ],
+            "open_positions": [
+              "Inside Sales Manager, Account Development",
+              "Finance & Billing Support Specialist",
+              "Enterprise Core Account Executive - Public Sector (Arizona)",
+              "Head of Data Science",
+              "Sr. Growth Marketing Manager - New Products"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 3.8
+        }
+      ]
+    },
+    {
+      "id": "WS26",
+      "company": "monday.com",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2012,
+            "headquarters": "Tel Aviv, Israel",
+            "technologies": [
+              "React",
+              "Ruby on Rails",
+              "Node.js",
+              "PostgreSQL",
+              "MySQL",
+              "Redis",
+              "Kafka",
+              "Elasticsearch"
+            ],
+            "open_positions": [
+              "Pre-Sales Solution Engineer- EMEA",
+              "AI Engineer - Agentic Solutions (CCO)",
+              "DevOps Team Lead (BigBrain)",
+              "Senior DevOps Engineer - Delivery Experience",
+              "Engineering Team Lead- Boards Group"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS27",
+      "company": "Navan",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": null,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2015,
+            "headquarters": "Palo Alto, California, United States",
+            "technologies": [
+              "Next.js",
+              "Tailwind CSS",
+              "Bootstrap",
+              "DaisyUI",
+              "Ant Design",
+              "Vite",
+              "Swiper",
+              "Lottie",
+              "React Native",
+              "C3.js",
+              "Cloudinary",
+              "Lazy Loading"
+            ],
+            "open_positions": [
+              "Integrations Manager",
+              "Navan Pro Travel Consultant",
+              "Staff Product Manager, Navan Events",
+              "Senior Revenue Operations Analyst, Data Quality",
+              "Strategy & Operations Manager, Global Operations & Service"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 3.9
+        }
+      ]
+    },
+    {
+      "id": "WS28",
+      "company": "Wise",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2011,
+            "headquarters": "London, United Kingdom",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Tailwind CSS",
+              "Bootstrap",
+              "Radix UI",
+              "shadcn/ui",
+              "DaisyUI",
+              "Vite",
+              "AngularJS",
+              "HTML5",
+              "Less"
+            ],
+            "open_positions": [
+              "Staff Analyst - Pricing Experience",
+              "Engineering Lead - Embedded Solutions",
+              "Backend Engineer - Account Sharing",
+              "Senior Software Developer - Contacts Team",
+              "Analytics Manager - Internal Audit"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.5
+        }
+      ]
+    },
+    {
+      "id": "WS29",
+      "company": "Klarna",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Public",
+            "headcount_range": "1000+",
+            "founded_year": 2005,
+            "headquarters": "Stockholm, Sweden",
+            "technologies": [
+              "React",
+              "React Native",
+              "TypeScript",
+              "JavaScript",
+              "GraphQL",
+              "HTML",
+              "Java",
+              "Kotlin",
+              "Scala",
+              "Node.js",
+              "Python",
+              "Erlang"
+            ],
+            "open_positions": [
+              "Senior Business Development Manager, Partner Success",
+              "Go-to-Market Lead, Payment Partnerships",
+              "Lead Analyst - US Prime Credit Policy",
+              "Investor Relations Manager",
+              "Head of Investor Relations"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.8
+        }
+      ]
+    },
+    {
+      "id": "WS30",
+      "company": "Databricks",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2013,
+            "headquarters": "San Francisco, CA",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Scala",
+              "Python",
+              "Java",
+              "Apache Spark",
+              "Delta Lake",
+              "Kafka",
+              "MLflow",
+              "Lakebase",
+              "Unity Catalog",
+              "Model Serving"
+            ],
+            "open_positions": [
+              "Applied AI Architect",
+              "Staff Machine Learning Engineer, CustomerLake (ML/LLM)",
+              "Software Engineer, Infrastructure",
+              "Specialist Solutions Architect - AI/ML (Healthcare & Life Sciences)",
+              "Sr. Forward Deployed Engineer (FDE) - Public Sector/National Security"
+            ]
+          },
+          "errors": {},
+          "source_count": 20,
+          "latency_s": 3.8
+        }
+      ]
+    },
+    {
+      "id": "WS31",
+      "company": "Canva",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2013,
+            "headquarters": "Sydney, Australia",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "Redux",
+              "Storybook",
+              "Webpack",
+              "WebGL",
+              "WebSockets",
+              "Java",
+              "Node.js",
+              "Python",
+              "MySQL"
+            ],
+            "open_positions": [
+              "Sales Manager, SMB",
+              "EMEA People Lead (12 months FTC)",
+              "Senior Manager, Infrastructure Finance",
+              "Sales Lead - Public Sector"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.2
+        }
+      ]
+    },
+    {
+      "id": "WS32",
+      "company": "Rippling",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": false
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2016,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "JavaScript",
+              "HTML5",
+              "Sass",
+              "ES6",
+              "React",
+              "React Native",
+              "TypeScript",
+              "Webpack",
+              "Babel",
+              "npm",
+              "Python",
+              "Django"
+            ],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 3.9
+        }
+      ]
+    },
+    {
+      "id": "WS33",
+      "company": "Deel",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": false,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "Unknown",
+            "founded_year": 2019,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "Next.js",
+              "React",
+              "Emotion",
+              "Material UI",
+              "Webpack",
+              "MobX",
+              "RxJS",
+              "Node.js",
+              "Django",
+              "Scala",
+              "Celery",
+              "MongoDB"
+            ],
+            "open_positions": [
+              "Sales Development Representative Expansion, SMB / UK&I",
+              "Account Executive, SMB / DACH",
+              "Account Executive, Deel IT - Enterprise",
+              "Account Executive",
+              "Operations Manager"
+            ]
+          },
+          "errors": {},
+          "source_count": 14,
+          "latency_s": 4.9
+        }
+      ]
+    },
+    {
+      "id": "WS34",
+      "company": "Gusto",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": false,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "Unknown",
+            "founded_year": 2011,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "React",
+              "JavaScript",
+              "TypeScript",
+              "Bootstrap",
+              "HTML5",
+              "CSS3",
+              "Sass",
+              "Backbone.js",
+              "Handlebars.js",
+              "Underscore",
+              "CoffeeScript",
+              "jQuery"
+            ],
+            "open_positions": [
+              "AI Solutions Architect",
+              "Licensed Benefits Advisor",
+              "Enterprise Application AI Architect",
+              "Head of Engineering - Money Group",
+              "Principal Software Engineer, Money Group"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 5.0
+        }
+      ]
+    },
+    {
+      "id": "WS35",
+      "company": "Plaid",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2013,
+            "headquarters": "San Francisco, California, United States",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Sass",
+              "Go",
+              "Node.js",
+              "Python",
+              "gRPC",
+              "Kafka",
+              "Amazon Kinesis",
+              "AWS",
+              "Amazon CloudFront",
+              "Amazon EC2"
+            ],
+            "open_positions": [
+              "Account Executive - Banking and Wealth, Territory Accounts",
+              "Senior Brand Designer, Systems",
+              "Product Manager - Account Verification",
+              "Technical Account Manager - Partnerships",
+              "Account Manager - Banking and Wealth"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.3
+        }
+      ]
+    },
+    {
+      "id": "WS36",
+      "company": "Vanta",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2018,
+            "headquarters": "San Francisco, CA",
+            "technologies": [
+              "JavaScript",
+              "HTML5",
+              "CSS 3",
+              "TypeScript",
+              "Webflow",
+              "Node.js",
+              "Go",
+              "Python",
+              "GraphQL",
+              "MongoDB",
+              "Amazon S3",
+              "Apache Airflow"
+            ],
+            "open_positions": [
+              "Product Marketing Manager, Technical",
+              "Customer Success Manager, Upmarket - EMEA",
+              "Senior Revenue Enablement Manager, EMEA",
+              "Head of Enterprise Sales, EMEA",
+              "Staff Product Designer, Activation"
+            ]
+          },
+          "errors": {},
+          "source_count": 19,
+          "latency_s": 3.7
+        }
+      ]
+    },
+    {
+      "id": "WS37",
+      "company": "Clay",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "51-200",
+            "founded_year": 2017,
+            "headquarters": "New York, NY",
+            "technologies": [
+              "react",
+              "webflow",
+              "postgresql",
+              "clickhouse",
+              "openai",
+              "anthropic",
+              "claude",
+              "mistral ai",
+              "elevenlabs",
+              "perplexity",
+              "n8n",
+              "circleci"
+            ],
+            "open_positions": [
+              "Strategic Partner Manager, Solutions Partners",
+              "ClayDR (Sales Development Representative)",
+              "Head of RevOps",
+              "Solutions Engineer",
+              "GTM Engineer (Sales Assist)"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.0
+        }
+      ]
+    },
+    {
+      "id": "WS38",
+      "company": "Harvey",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": null,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2022,
+            "headquarters": "San Francisco, CA",
+            "technologies": [
+              "Angular",
+              "React",
+              "TypeScript",
+              "TailwindCSS",
+              "Next.js",
+              "CSS",
+              "HTML",
+              "HTML5",
+              "GraphQL",
+              "gRPC",
+              "GSAP",
+              "Android"
+            ],
+            "open_positions": [
+              "Staff Product Designer",
+              "Technical User Operations Specialist (EMEA, Wed-Sun)",
+              "Senior Product Operations Manager, Data"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.4
+        }
+      ]
+    },
+    {
+      "id": "WS39",
+      "company": "Sierra",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": null,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": null,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "501-1000",
+            "founded_year": 2023,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "GitHub",
+              "Hex",
+              "Cursor",
+              "Codex",
+              "Claude Code",
+              "Slack",
+              "Linear",
+              "Ramp",
+              "Deepgram"
+            ],
+            "open_positions": [
+              "Security Engineer",
+              "Software Engineer, Agent Architecture",
+              "Software Engineer, Agent Studio",
+              "Software Engineer, Frontend",
+              "Software Engineer, Insights"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS40",
+      "company": "Apollo.io",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": null,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2015,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "React",
+              "jQuery",
+              "TypeScript",
+              "Angular",
+              "Python",
+              "Ruby",
+              "GraphQL",
+              "MongoDB",
+              "Redis",
+              "RSpec",
+              "OAuth",
+              "Cloudflare"
+            ],
+            "open_positions": [
+              "Senior Backend Engineer, Monetization",
+              "Senior Data Engineer",
+              "Senior Frontend Engineer",
+              "Staff AI Engineer",
+              "Staff Backend Engineer, AI Infra"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.3
+        }
+      ]
+    },
+    {
+      "id": "WS41",
+      "company": "Brex",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": null,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": null
+          },
+          "got": {
+            "funding_stage": "Growth",
+            "headcount_range": "1000+",
+            "founded_year": 2017,
+            "headquarters": "San Francisco, California",
+            "technologies": [
+              "TypeScript",
+              "React",
+              "Gatsby",
+              "Angular",
+              "Kotlin",
+              "Elixir",
+              "Python",
+              "PostgreSQL",
+              "ArangoDB",
+              "Redis",
+              "Kafka",
+              "gRPC"
+            ],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.5
+        }
+      ]
+    },
+    {
+      "id": "WS42",
+      "company": "Attio",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": null,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Series B",
+            "headcount_range": "51-200",
+            "founded_year": 2019,
+            "headquarters": "London, United Kingdom",
+            "technologies": [
+              "React",
+              "React Native",
+              "TypeScript",
+              "JavaScript",
+              "Remix",
+              "Expo",
+              "styled-components",
+              "Storybook",
+              "Webpack",
+              "CSS",
+              "Redux",
+              "Node.js"
+            ],
+            "open_positions": [
+              "Senior Design Engineer",
+              "Solutions Engineer [Pre and Post-Sales] - SMB",
+              "Solutions Engineer [Pre and Post-Sales] - Mid-Market",
+              "Sales Development Representative",
+              "Account Executive"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.5
+        }
+      ]
+    },
+    {
+      "id": "WS43",
+      "company": "Raycast",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": false,
+            "technology": true,
+            "hiring": null
+          },
+          "got": {
+            "funding_stage": "Series B",
+            "headcount_range": "11-50",
+            "founded_year": 2020,
+            "headquarters": "Altrincham, United Kingdom",
+            "technologies": [
+              "React",
+              "TypeScript",
+              "Next.js",
+              "Webpack",
+              "Tailwind",
+              "AppKit",
+              "WPF",
+              "UIKit",
+              "Node.js",
+              "Rust",
+              "Swift",
+              "C#"
+            ],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS44",
+      "company": "n8n",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": false
+          },
+          "got": {
+            "funding_stage": "Series C",
+            "headcount_range": "201-500",
+            "founded_year": 2019,
+            "headquarters": "Berlin, Germany",
+            "technologies": [
+              "Vue.js",
+              "TypeScript",
+              "Sass",
+              "Storybook",
+              "Cypress",
+              "Node.js",
+              "TypeScript",
+              "JavaScript",
+              "Python",
+              "ExpressJS",
+              "TypeORM",
+              "LangChain"
+            ],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS45",
+      "company": "Granola",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": null,
+            "headquarters": true,
+            "technology": null,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Series C",
+            "headcount_range": "51-200",
+            "founded_year": 2023,
+            "headquarters": "London, United Kingdom",
+            "technologies": [
+              "Next.js",
+              "Tailwind CSS",
+              "shadcn/ui",
+              "Radix UI",
+              "DaisyUI",
+              "Bootstrap",
+              "Vite",
+              "React",
+              "TypeScript",
+              "JavaScript",
+              "CSS",
+              "Swift"
+            ],
+            "open_positions": [
+              "Account Executive, Enterprise (NYC)",
+              "Community Manager (San Francisco)",
+              "Affiliate and Influencer Marketer",
+              "Engineering Manager",
+              "AI Engineer (Core Harness)"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 4.1
+        }
+      ]
+    },
+    {
+      "id": "WS46",
+      "company": "Zoho",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Bootstrapped",
+            "headcount_range": "1000+",
+            "founded_year": 1996,
+            "headquarters": "Chennai, Tamil Nadu, India",
+            "technologies": [
+              "Angular",
+              "AJAX",
+              "CSS3",
+              "Node.js",
+              "Flask",
+              "Java API",
+              "Apache Kafka",
+              "Apache Ignite",
+              "MongoDB",
+              "Cloudflare",
+              "NGINX",
+              "AWS Lambda"
+            ],
+            "open_positions": [
+              "Demand Generation Manager (B2B SaaS)",
+              "Lead - Growth & Demand Marketing (Full Stack)",
+              "Head of Customer Implementation(India)",
+              "Senior Analyst Relations Manager",
+              "ITSM Technical Consultant - ManageEngine ServiceDesk Plus"
+            ]
+          },
+          "errors": {},
+          "source_count": 15,
+          "latency_s": 3.7
+        }
+      ]
+    },
+    {
+      "id": "WS47",
+      "company": "Ahrefs",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": false,
+            "hiring": null
+          },
+          "got": {
+            "funding_stage": "Bootstrapped",
+            "headcount_range": "51-200",
+            "founded_year": 2010,
+            "headquarters": "Singapore",
+            "technologies": [
+              "Bootstrap",
+              "jQuery",
+              "Google Fonts",
+              "PHP",
+              "OpenResty",
+              "Amazon CloudFront",
+              "CloudFlare",
+              "NGINX",
+              "Ubuntu",
+              "Amazon Web Services (AWS)",
+              "Segment",
+              "KISSmetrics"
+            ],
+            "open_positions": [
+              "Brand Communications Manager",
+              "VP of Operations",
+              "Database Engineer",
+              "Events Marketing Executive",
+              "Marketing Manager, Indonesia Market"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.3
+        }
+      ]
+    },
+    {
+      "id": "WS48",
+      "company": "Plausible Analytics",
+      "nonexistent": false,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": null
+          },
+          "got": {
+            "funding_stage": "Bootstrapped",
+            "headcount_range": "1-10",
+            "founded_year": 2018,
+            "headquarters": "Tartu, Estonia",
+            "technologies": [
+              "React",
+              "Phoenix LiveView",
+              "TailwindCSS",
+              "Elixir",
+              "Phoenix",
+              "Docker",
+              "Docker Compose",
+              "Alpine Linux",
+              "ClickHouse",
+              "PostgreSQL",
+              "WordPress plugin"
+            ],
+            "open_positions": [
+              "Product Engineer"
+            ]
+          },
+          "errors": {},
+          "source_count": 16,
+          "latency_s": 4.9
+        }
+      ]
+    },
+    {
+      "id": "WS49",
+      "company": "Quorvane Systems",
+      "nonexistent": true,
+      "runs": [
+        {
+          "fields": {
+            "funding_stage": true,
+            "headcount_range": true,
+            "founded_year": true,
+            "headquarters": true,
+            "technology": true,
+            "hiring": true
+          },
+          "got": {
+            "funding_stage": "Unknown",
+            "headcount_range": "Unknown",
+            "founded_year": null,
+            "headquarters": null,
+            "technologies": [],
+            "open_positions": []
+          },
+          "errors": {},
+          "source_count": 3,
+          "latency_s": 3.3
+        }
+      ]
+    },
+    {
+      "id": "WS50",
+      "company": "Lumetric Fieldworks",
+      "nonexistent": true,
+      "runs": [
         {
           "fields": {
             "funding_stage": true,
@@ -1371,10 +2241,9 @@
           },
           "errors": {},
           "source_count": 0,
-          "latency_s": 8.0
+          "latency_s": 1.2
         }
-      ],
-      "code": "after extractor fix"
+      ]
     }
   ]
 }

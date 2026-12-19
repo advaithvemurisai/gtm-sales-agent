@@ -2,6 +2,16 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import app
+from backend.agent.resolve import CompanyChoiceNeeded, WebsiteUnreachable
+
+
+@pytest.fixture(autouse=True)
+def _identity(monkeypatch):
+    """Identification makes a web search; by default treat every name as an exact, known company."""
+    def resolve(name, website):
+        domain = (website or f"{name.lower()}.com").removeprefix("https://").removeprefix("www.").rstrip("/")
+        return {"name": name, "domain": domain, "match": "website" if website else "exact", "typed": name}
+    monkeypatch.setattr("backend.app.resolve_company", resolve)
 
 
 def test_analyze_rejects_oversized_product_description():
@@ -130,7 +140,8 @@ def test_analyze_forwards_company_website(monkeypatch):
     })
 
     assert response.status_code == 200
-    assert seen["company_website"] == "https://example.com"
+    assert seen["company_website"] == "example.com"
+    assert response.json()["company"]["match"] == "website"
 
 
 def test_analyze_rejects_oversized_company_website():
@@ -214,8 +225,8 @@ def test_analyze_stream_emits_real_stage_events_then_result(monkeypatch):
 
     events = [line.removeprefix("event: ") for line in response.text.splitlines() if line.startswith("event: ")]
     assert response.headers["content-type"].startswith("text/event-stream")
-    assert events == ["stage", "stage", "stage", "result"]  # icp, research, verdict, result
-    assert '"stage": "icp"' in response.text
+    assert events == ["stage", "stage", "stage", "stage", "result"]  # identify, icp, research, verdict, result
+    assert '"stage": "identify"' in response.text and '"stage": "icp"' in response.text
 
 
 def test_analyze_stream_reports_errors_as_events(monkeypatch):
@@ -225,3 +236,73 @@ def test_analyze_stream_reports_errors_as_events(monkeypatch):
 
     assert "event: error" in response.text
     assert "secret" not in response.text
+
+
+def _pipeline_result(**kwargs):
+    return {
+        "web_search": {"raw_data": {"company_signals": {}}}, "technology": {"raw_data": {}},
+        "hiring": {"raw_data": {}}, "sources": [],
+        "verdict": {"decision": "WATCH", "reasoning": "Limited evidence.", "signals": []},
+    }
+
+
+def test_ambiguous_name_asks_the_user_before_any_research(monkeypatch):
+    monkeypatch.setattr("backend.app._request_windows", {})
+    candidates = [{"name": "Mercury", "domain": "mercury.com"}, {"name": "Mercury Systems", "domain": "mrcy.com"}]
+    monkeypatch.setattr("backend.app.resolve_company", lambda name, website: (_ for _ in ()).throw(CompanyChoiceNeeded(name, candidates)))
+    monkeypatch.setattr("backend.app.infer_icp_signals", lambda description: pytest.fail("should not infer"))
+    monkeypatch.setattr("backend.app.run_evaluation_pipeline", lambda **kwargs: pytest.fail("should not research"))
+
+    response = TestClient(app).post("/analyze", json={"company_name": "Mercury", "product_description": "y"})
+    streamed = TestClient(app).post("/analyze/stream", json={"company_name": "Mercury", "product_description": "y"})
+
+    assert response.status_code == 409
+    assert response.json()["code"] == "choose_company"
+    assert response.json()["candidates"] == candidates
+    assert "choose_company" in streamed.text and "mrcy.com" in streamed.text
+
+
+def test_unreachable_website_is_a_fixable_input_error(monkeypatch):
+    monkeypatch.setattr("backend.app._request_windows", {})
+    monkeypatch.setattr("backend.app.resolve_company", lambda name, website: (_ for _ in ()).throw(WebsiteUnreachable("nope")))
+
+    response = TestClient(app).post("/analyze", json={"company_name": "Rippling", "product_description": "y", "company_website": "rippleing.com"})
+
+    assert response.status_code == 422
+    assert response.json()["code"] == "bad_website"
+
+
+def test_corrected_identity_drives_research_and_is_returned(monkeypatch):
+    monkeypatch.setattr("backend.app._request_windows", {})
+    monkeypatch.setattr("backend.app.infer_icp_signals", lambda description: {})
+    monkeypatch.setattr("backend.app.resolve_company", lambda name, website: {
+        "name": "Rippling", "domain": "rippling.com", "match": "corrected", "typed": name})
+    seen = {}
+
+    def run(**kwargs):
+        seen.update(kwargs)
+        return _pipeline_result()
+
+    monkeypatch.setattr("backend.app.run_evaluation_pipeline", run)
+    response = TestClient(app).post("/analyze", json={"company_name": "Rippleing", "product_description": "y"})
+
+    assert (seen["company_name"], seen["company_website"], seen["identity_confirmed"]) == ("Rippling", "rippling.com", True)
+    assert response.json()["company_name"] == "Rippling"
+    assert response.json()["company"]["typed"] == "Rippleing"
+
+
+def test_failed_identification_search_researches_unconfirmed(monkeypatch):
+    monkeypatch.setattr("backend.app._request_windows", {})
+    monkeypatch.setattr("backend.app.infer_icp_signals", lambda description: {})
+    monkeypatch.setattr("backend.app.resolve_company", lambda name, website: (_ for _ in ()).throw(TimeoutError("search down")))
+    seen = {}
+
+    def run(**kwargs):
+        seen.update(kwargs)
+        return _pipeline_result()
+
+    monkeypatch.setattr("backend.app.run_evaluation_pipeline", run)
+    response = TestClient(app).post("/analyze", json={"company_name": "Acme", "product_description": "y"})
+
+    assert response.status_code == 200
+    assert seen["identity_confirmed"] is False and seen["company_website"] is None

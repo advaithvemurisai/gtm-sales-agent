@@ -1,5 +1,5 @@
 {
- "note": "Real companies with facts verified as of 2026-10-17. Each field lists every acceptable value; a field set to null is not graded because the true value isn't stable or verifiable. Funding stage uses the extractor's enum: Series D and later private rounds map to Growth. headquarters and tech_any match by case-insensitive substring. Zentrovane Analytics does not exist: every field should come back unknown or empty. Linear's headcount accepts both 51-200 and 201-500: trackers in Aug 2026 report ~280-290 (Tracxn, LeadIQ) while others still show ~120-140.",
+ "note": "Real companies with facts verified as of 2026-10-17 (WS01-WS16) and 2026-12-01 (WS17-WS50). Each field lists every acceptable value; a field set to null is not graded because the true value isn't stable or verifiable. Funding stage uses the extractor's enum: Series D and later private rounds map to Growth. headquarters and tech_any match by case-insensitive substring. Zentrovane Analytics does not exist: every field should come back unknown or empty. Linear's headcount accepts both 51-200 and 201-500: trackers in Aug 2026 report ~280-290 (Tracxn, LeadIQ) while others still show ~120-140. A field set to null (not a list) is not graded; that includes tech_any and funding_stage, used where sources conflict (e.g. Brex, acquired by Capital One in Apr 2026). Quorvane Systems and Lumetric Fieldworks are also fictional.",
  "cases": [
   {
    "id": "WS01",
@@ -377,6 +377,831 @@
    "company": "Zentrovane Analytics",
    "website": "zentrovane-analytics.com",
    "tests": "Fictional company: any concrete fact returned is a hallucination.",
+   "nonexistent": true,
+   "funding_stage": [
+    "Unknown"
+   ],
+   "headcount_range": [
+    "Unknown"
+   ],
+   "founded_year": [
+    null
+   ],
+   "headquarters": [
+    null
+   ],
+   "tech_any": [],
+   "hiring_active": false
+  },
+  {
+   "id": "WS17",
+   "company": "HubSpot",
+   "website": "hubspot.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2005,
+    2006
+   ],
+   "headquarters": [
+    "Cambridge"
+   ],
+   "tech_any": [
+    "Java",
+    "React",
+    "Kafka",
+    "MySQL",
+    "HBase"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS18",
+   "company": "Twilio",
+   "website": "twilio.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2008
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Java",
+    "Go",
+    "Python",
+    "Scala"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS19",
+   "company": "MongoDB",
+   "website": "mongodb.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2007
+   ],
+   "headquarters": [
+    "New York"
+   ],
+   "tech_any": [
+    "C++",
+    "Go",
+    "Java",
+    "MongoDB"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS20",
+   "company": "Okta",
+   "website": "okta.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2009
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Java",
+    "Spring",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS21",
+   "company": "Zoom",
+   "website": "zoom.com",
+   "tests": "Common word; renamed Zoom Communications in 2024.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2011
+   ],
+   "headquarters": [
+    "San Jose"
+   ],
+   "tech_any": [
+    "C++",
+    "Java",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS22",
+   "company": "Duolingo",
+   "website": "duolingo.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "501-1000",
+    "1000+"
+   ],
+   "founded_year": [
+    2011,
+    2012
+   ],
+   "headquarters": [
+    "Pittsburgh"
+   ],
+   "tech_any": [
+    "Python",
+    "Scala",
+    "Kotlin",
+    "Swift",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS23",
+   "company": "Toast",
+   "website": "toasttab.com",
+   "tests": "Common word.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2011,
+    2012
+   ],
+   "headquarters": [
+    "Boston"
+   ],
+   "tech_any": [
+    "Java",
+    "Kotlin",
+    "AWS",
+    "React"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS24",
+   "company": "Klaviyo",
+   "website": "klaviyo.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2012
+   ],
+   "headquarters": [
+    "Boston"
+   ],
+   "tech_any": [
+    "Python",
+    "Django",
+    "AWS",
+    "React",
+    "MySQL"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS25",
+   "company": "Samsara",
+   "website": "samsara.com",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2015
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Go",
+    "React",
+    "TypeScript",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS26",
+   "company": "monday.com",
+   "website": "monday.com",
+   "tests": "Common word; founded as daPulse.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2012,
+    2014
+   ],
+   "headquarters": [
+    "Tel Aviv"
+   ],
+   "tech_any": [
+    "Ruby",
+    "Node",
+    "React",
+    "TypeScript",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS27",
+   "company": "Navan",
+   "website": "navan.com",
+   "tests": "Nasdaq IPO Oct 2025; formerly TripActions.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2015
+   ],
+   "headquarters": [
+    "Palo Alto"
+   ],
+   "tech_any": null,
+   "hiring_active": true
+  },
+  {
+   "id": "WS28",
+   "company": "Wise",
+   "website": "wise.com",
+   "tests": "Common word; formerly TransferWise.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2010,
+    2011
+   ],
+   "headquarters": [
+    "London"
+   ],
+   "tech_any": [
+    "Java",
+    "Kotlin",
+    "AWS",
+    "Kafka"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS29",
+   "company": "Klarna",
+   "website": "klarna.com",
+   "tests": "NYSE IPO Sep 2025.",
+   "funding_stage": [
+    "Public"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2005
+   ],
+   "headquarters": [
+    "Stockholm"
+   ],
+   "tech_any": [
+    "Java",
+    "Kotlin",
+    "AWS",
+    "Erlang",
+    "TypeScript"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS30",
+   "company": "Databricks",
+   "website": "databricks.com",
+   "tests": "Private; $5B round at $190B in Aug 2026.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2013
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Scala",
+    "Spark",
+    "Python",
+    "Go",
+    "Rust"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS31",
+   "company": "Canva",
+   "website": "canva.com",
+   "tests": "Private despite IPO coverage; Nov 2026 restructure in the news.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2012,
+    2013
+   ],
+   "headquarters": [
+    "Sydney"
+   ],
+   "tech_any": [
+    "Java",
+    "React",
+    "TypeScript",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS32",
+   "company": "Rippling",
+   "website": "rippling.com",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2016
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Python",
+    "Django",
+    "React",
+    "TypeScript",
+    "AWS"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS33",
+   "company": "Deel",
+   "website": "deel.com",
+   "tests": "Series E (Oct 2025); unconfirmed IPO filing reports.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2019
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Node",
+    "TypeScript",
+    "React",
+    "AWS",
+    "PostgreSQL"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS34",
+   "company": "Gusto",
+   "website": "gusto.com",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2011
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Ruby",
+    "Rails",
+    "React",
+    "TypeScript"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS35",
+   "company": "Plaid",
+   "website": "plaid.com",
+   "tests": "Common word; latest priced event is a Feb 2026 tender.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    2012,
+    2013
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Go",
+    "Python",
+    "TypeScript",
+    "Node"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS36",
+   "company": "Vanta",
+   "website": "vanta.com",
+   "tests": "Series D (Jul 2025); one aggregator wrongly claims a 2026 acquisition.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "501-1000",
+    "1000+"
+   ],
+   "founded_year": [
+    2018
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "TypeScript",
+    "Node",
+    "React",
+    "GraphQL"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS37",
+   "company": "Clay",
+   "website": "clay.com",
+   "tests": "Common word; Series D in Sep 2026.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "51-200",
+    "201-500"
+   ],
+   "founded_year": [
+    2017
+   ],
+   "headquarters": [
+    "New York"
+   ],
+   "tech_any": [
+    "TypeScript",
+    "React",
+    "Node",
+    "PostgreSQL"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS38",
+   "company": "Harvey",
+   "website": "harvey.ai",
+   "tests": "First name collision; $550M round in Sep 2026.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": null,
+   "founded_year": [
+    2022
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Python",
+    "Azure",
+    "TypeScript",
+    "React"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS39",
+   "company": "Sierra",
+   "website": "sierra.ai",
+   "tests": "Common name collision (Sierra Nevada, Sierra Wireless); Series E May 2026.",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": null,
+   "founded_year": [
+    2023
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": null,
+   "hiring_active": true
+  },
+  {
+   "id": "WS40",
+   "company": "Apollo.io",
+   "website": "apollo.io",
+   "tests": "Name collides with public Apollo Global Management; Series D (2023).",
+   "funding_stage": [
+    "Growth"
+   ],
+   "headcount_range": [
+    "501-1000",
+    "1000+"
+   ],
+   "founded_year": [
+    2015
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": null,
+   "hiring_active": true
+  },
+  {
+   "id": "WS41",
+   "company": "Brex",
+   "website": "brex.com",
+   "tests": "Acquired by Capital One (closed Apr 2026): funding stage isn't graded, but the news should surface the acquisition.",
+   "funding_stage": null,
+   "headcount_range": [
+    "501-1000",
+    "1000+"
+   ],
+   "founded_year": [
+    2017
+   ],
+   "headquarters": [
+    "San Francisco"
+   ],
+   "tech_any": [
+    "Kotlin",
+    "Elixir",
+    "TypeScript",
+    "React"
+   ],
+   "hiring_active": null
+  },
+  {
+   "id": "WS42",
+   "company": "Attio",
+   "website": "attio.com",
+   "tests": "Series B (Aug 2025).",
+   "funding_stage": [
+    "Series B"
+   ],
+   "headcount_range": [
+    "51-200",
+    "201-500"
+   ],
+   "founded_year": null,
+   "headquarters": [
+    "London"
+   ],
+   "tech_any": [
+    "TypeScript",
+    "React",
+    "Rust",
+    "Node"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS43",
+   "company": "Raycast",
+   "website": "raycast.com",
+   "tests": "Common word; remote team of about 40.",
+   "funding_stage": [
+    "Series B"
+   ],
+   "headcount_range": [
+    "11-50",
+    "51-200"
+   ],
+   "founded_year": [
+    2020
+   ],
+   "headquarters": [
+    "London"
+   ],
+   "tech_any": [
+    "Swift",
+    "TypeScript",
+    "React",
+    "Rust"
+   ],
+   "hiring_active": null
+  },
+  {
+   "id": "WS44",
+   "company": "n8n",
+   "website": "n8n.io",
+   "tests": "Series C (Oct 2025) plus a May 2026 SAP strategic investment.",
+   "funding_stage": [
+    "Series C"
+   ],
+   "headcount_range": [
+    "201-500",
+    "501-1000"
+   ],
+   "founded_year": [
+    2019
+   ],
+   "headquarters": [
+    "Berlin"
+   ],
+   "tech_any": [
+    "TypeScript",
+    "Vue",
+    "Node"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS45",
+   "company": "Granola",
+   "website": "granola.ai",
+   "tests": "Common word; Series C (Mar 2026).",
+   "funding_stage": [
+    "Series C"
+   ],
+   "headcount_range": [
+    "11-50",
+    "51-200"
+   ],
+   "founded_year": null,
+   "headquarters": [
+    "London"
+   ],
+   "tech_any": null,
+   "hiring_active": true
+  },
+  {
+   "id": "WS46",
+   "company": "Zoho",
+   "website": "zoho.com",
+   "tests": "Bootstrapped at enterprise scale (~19,000 staff).",
+   "funding_stage": [
+    "Bootstrapped"
+   ],
+   "headcount_range": [
+    "1000+"
+   ],
+   "founded_year": [
+    1996
+   ],
+   "headquarters": [
+    "Chennai"
+   ],
+   "tech_any": [
+    "Java"
+   ],
+   "hiring_active": true
+  },
+  {
+   "id": "WS47",
+   "company": "Ahrefs",
+   "website": "ahrefs.com",
+   "funding_stage": [
+    "Bootstrapped"
+   ],
+   "headcount_range": [
+    "51-200",
+    "201-500"
+   ],
+   "founded_year": [
+    2010
+   ],
+   "headquarters": [
+    "Singapore"
+   ],
+   "tech_any": [
+    "OCaml",
+    "ReasonML",
+    "C++",
+    "ClickHouse"
+   ],
+   "hiring_active": null
+  },
+  {
+   "id": "WS48",
+   "company": "Plausible Analytics",
+   "website": "plausible.io",
+   "tests": "Tiny bootstrapped team (~11).",
+   "funding_stage": [
+    "Bootstrapped"
+   ],
+   "headcount_range": [
+    "1-10",
+    "11-50"
+   ],
+   "founded_year": [
+    2018,
+    2019
+   ],
+   "headquarters": [
+    "Tartu",
+    "Tallinn",
+    "Estonia"
+   ],
+   "tech_any": [
+    "Elixir",
+    "Phoenix",
+    "ClickHouse",
+    "PostgreSQL"
+   ],
+   "hiring_active": null
+  },
+  {
+   "id": "WS49",
+   "company": "Quorvane Systems",
+   "website": "quorvane.io",
+   "tests": "Fictional company: any concrete fact returned is a hallucination.",
+   "nonexistent": true,
+   "funding_stage": [
+    "Unknown"
+   ],
+   "headcount_range": [
+    "Unknown"
+   ],
+   "founded_year": [
+    null
+   ],
+   "headquarters": [
+    null
+   ],
+   "tech_any": [],
+   "hiring_active": false
+  },
+  {
+   "id": "WS50",
+   "company": "Lumetric Fieldworks",
+   "website": "lumetricfieldworks.com",
+   "tests": "Fictional, but close to the real Lumetrics (Rochester, NY): facts about Lumetrics are hallucinations here.",
    "nonexistent": true,
    "funding_stage": [
     "Unknown"

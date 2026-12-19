@@ -3,8 +3,8 @@
 Run from the repo root: python scripts/eval_web_search.py [--runs 1] [--only WS01,WS16] [--workers 4]
 
 Each case in scripts/web_search_cases.json lists the acceptable values for the fields the verdict relies on.
-Makes paid API calls with web search (about 7 calls per company per run). Reports per field accuracy,
-source failures, hallucinations on a fictional company, latency and cost.
+Billed per run: 4 Tavily searches and up to 3 LLM extraction calls per company per run. Reports per
+field accuracy, source failures, hallucinations on a fictional company, latency and token usage.
 """
 
 import argparse
@@ -39,9 +39,10 @@ def grade(case: dict, evidence: dict) -> dict:
     tools = [tool for group in (tech.get("technologies") or {}).values() for tool in group]
 
     results: dict = {}
+    # A field set to null in the case isn't graded: its true value couldn't be pinned down.
     for field in ("funding_stage", "headcount_range"):
-        results[field] = signals.get(field, "Unknown") in case[field]
-    results["founded_year"] = signals.get("founded_year") in case["founded_year"]
+        results[field] = None if case[field] is None else signals.get(field, "Unknown") in case[field]
+    results["founded_year"] = None if case["founded_year"] is None else signals.get("founded_year") in case["founded_year"]
 
     hq = signals.get("headquarters")
     if case["headquarters"] is None:
@@ -51,7 +52,9 @@ def grade(case: dict, evidence: dict) -> dict:
     else:
         results["headquarters"] = bool(hq) and any(city.lower() in hq.lower() for city in case["headquarters"])
 
-    if tech.get("error"):
+    if case["tech_any"] is None:
+        results["technology"] = None
+    elif tech.get("error"):
         results["technology"] = False
     elif case["tech_any"]:
         results["technology"] = any(_matches_word(want, tool) for want in case["tech_any"] for tool in tools)
@@ -171,7 +174,7 @@ def main():
                   f"{'  misses: ' + '; '.join(misses) if misses else ''}")
 
     summary = summarize(rows)
-    summary["cost_usd_total"] = round(capture.cost(), 3)
+    summary["tokens_total"] = capture.tokens()
     summary["llm_calls"] = len(capture.calls)
     Path(args.output).write_text(json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n")
     print("\n" + json.dumps(summary, indent=2))
