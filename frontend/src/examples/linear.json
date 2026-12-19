@@ -9,274 +9,185 @@
     ],
     "tech_signals": [
       "NetSuite",
-      "QuickBooks",
-      "Slack",
+      "QuickBooks Online",
       "Expensify",
-      "Workday"
+      "Slack",
+      "Bill.com"
     ],
     "hiring_signals": [
       "Controller",
       "VP of Finance",
       "Head of Accounting",
-      "Director of FP&A",
-      "Finance Operations Manager"
+      "Finance Manager",
+      "CFO"
     ],
     "budget_indicator": "mid-market",
     "raw_description": "Spend management and corporate cards for fast-growing tech companies."
   },
   "verdict": {
-    "decision": "PURSUE",
-    "reasoning": "Linear fits on company size (201-500 headcount, roughly 270-290 per Tracxn), funding stage (Series C, $82M in June 2025) and budget ($100M ARR, cashflow positive, $134M raised) per web search sources [16][18]. Slack is confirmed in the tech stack [2][8] and a finance tool (Mercury) is listed, but no finance-leader hiring roles appear and Linear sells project management software, not spend management, so it is not a competitor. Confidence is medium because headcount figures conflict and the tools listing shows no NetSuite, QuickBooks, Expensify or Workday.",
+    "decision": "WATCH",
+    "reasoning": "Linear is a WATCH because it fits on paper: company size is about 141 employees (target 50-1000), funding stage is Series C (target Series A-C), and revenue near $100M suggests a mid-market budget. But there is no technology data at all, and the open hiring roles are engineering, sales, design and support, with no finance roles such as Controller, VP of Finance or CFO, so there is no evidence yet of a spend-management need.",
     "signals": [
       {
-        "text": "Company size: 201-500 headcount range, with the latest data point at 291 employees (Aug 2026), inside the 50-1000 target.",
+        "text": "Company size, funding stage and budget all met: about 141 employees, Series C, roughly $100M revenue estimate. Other sources report different headcounts (118, 181, 269, 303), so the size figure is not firm.",
         "source_ids": [
-          16,
-          17
-        ]
-      },
-      {
-        "text": "Funding stage and budget: Series C ($82M, June 2025, led by Accel), $134M total raised and about $100M ARR, so mid-market budget capacity is clear.",
-        "source_ids": [
-          16,
-          18,
-          23
-        ]
-      },
-      {
-        "text": "Technology: Slack is in the stack; Mercury is used for finance. No ERP or expense tool (NetSuite, QuickBooks, Expensify, Workday) was found, and no finance roles are open (hiring is engineering, design, GTM, recruiting).",
-        "source_ids": [
-          2,
           8,
-          12,
-          13
+          9,
+          10,
+          11,
+          12
         ]
+      },
+      {
+        "text": "Hiring roles not met: open roles include Senior Staff Product Engineer AI, Fullstack Engineer, Sales Enablement and APAC Product Support Specialist, with no finance or accounting roles listed.",
+        "source_ids": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "text": "Technology unknown: no technology data was found, so there is no sign of the finance or spend tools Linear uses today.",
+        "source_ids": []
       }
     ],
-    "color": "green",
-    "confidence": "medium",
-    "next_step": "Contact the Head of Finance or Operations (no Controller or VP of Finance posting is visible, so confirm who owns finance). Open with the growth story ($100M ARR, remote-first team across many locations, plus the August 2026 secondary) and ask how they handle card spend and expense workflows beyond Mercury.",
+    "color": "yellow",
+    "confidence": "high",
+    "next_step": "Verify first whether Linear has a finance owner (Controller, Head of Finance or COO Cristina Cordova's team) and which card or expense tools it uses, then re-check its careers page for finance hires before reaching out.",
     "confidence_note": "",
     "criteria": [
       {
         "criterion": "Company size",
         "status": "met",
-        "evidence": "201-500 headcount; Tracxn shows 291 as of Aug 2026, though other sources conflict (118 to 269)",
+        "evidence": "about 141 employees (target: 50-1000)",
         "source_ids": [
-          16,
-          17,
-          19
+          8,
+          9,
+          10,
+          11,
+          12
         ]
       },
       {
         "criterion": "Funding stage",
         "status": "met",
-        "evidence": "Series C, $82M raised June 2025 at $1.25B valuation",
+        "evidence": "Series C (target: Series A, Series B, Series C)",
         "source_ids": [
-          16,
-          18,
-          23
+          8,
+          9,
+          10,
+          11,
+          12
         ]
       },
       {
         "criterion": "Technology",
-        "status": "met",
-        "evidence": "Slack confirmed in job posting and tools listing; Mercury also used; no NetSuite, QuickBooks, Expensify or Workday found",
-        "source_ids": [
-          2,
-          8,
-          11
-        ]
+        "status": "unknown",
+        "evidence": "No technology data found",
+        "source_ids": []
       },
       {
         "criterion": "Hiring roles",
         "status": "not_met",
-        "evidence": "Open roles are engineering, design, product, CS, RevOps and recruiting; no Controller, VP Finance, FP&A or accounting roles seen",
+        "evidence": "Hiring Senior Staff Product Engineer, AI, Senior / Staff Fullstack Engineer, Sales Enablement, Product Support Specialist, APAC; none of Controller, VP of Finance, Head of Accounting, Finance Manager, CFO",
         "source_ids": [
-          12,
-          13,
-          14
+          3,
+          4,
+          5,
+          6,
+          7
         ]
       },
       {
         "criterion": "Budget",
         "status": "met",
-        "evidence": "About $100M ARR, cashflow positive since 2021, $134M total funding",
+        "evidence": "revenue $100M suggests a mid-market budget (target: mid-market)",
         "source_ids": [
-          16,
-          18,
-          24
+          8,
+          9,
+          10,
+          11,
+          12
         ]
       }
-    ]
+    ],
+    "decision_rule": "Watch: the company fits on paper, but there is no technology or hiring evidence of a need yet.",
+    "flags": []
   },
   "evidence": {
     "company_signals": {
       "funding_stage": "Series C",
       "total_funding": "$134M",
-      "headcount": 291,
-      "headcount_range": "201-500",
+      "headcount": 141,
+      "headcount_range": "51-200",
       "founded_year": 2019,
-      "headquarters": "San Francisco, California",
+      "headquarters": "San Francisco, CA",
       "revenue_estimate": "$100M"
     },
-    "technology": "- **Frontend:** TypeScript, JavaScript, React, MobX, styled-components, ProseMirror, Electron, Yjs, Radix UI, Rolldown-Vite, Next.js\n- **Backend:** Node.js, GraphQL, Postgres, Redis, Temporal, WebSocket sync engine, OpenAI JS SDK, Sanity, Algolia, Stripe\n- **Infrastructure:** Google Cloud, Kubernetes, Cloudflare, Google Cloud CDN, Let's Encrypt\n- **Other:** GitHub, Slack, Notion, Mercury, Ashby, Figma",
-    "hiring": "- **Hiring actively:** yes\n- **Open roles:** Senior / Staff Product Engineer, Senior / Staff Fullstack Engineer, Product Engineer, Analytics Engineer, Design Engineer, Solutions Engineer, Growth, Senior / Staff Product Designer, Mobile Product Designer, Production Designer, Product Manager\n- **Departments:** Engineering, Design, Product and marketing, Customer success, support and sales, People and recruiting\n- **Headcount trend:** growing",
-    "web_search": "**Fundamentals**\n**Linear (linear.app)**\n\n- **Funding stage:** Series C. The latest priced round was a Series C on Jun 10, 2025, for $82M. A later secondary sale reportedly valued the company at about $2.5B. The sale was structured so that $99M went to employees rather than to Linear's balance sheet. That means it wasn't new primary funding.\n- **Total funding:** about $134M. Sacra puts the figure at $134.2M across all rounds. Tracxn and Multiples agree on roughly $134M.\n- **Employee headcount:** sources disagree.\n  - PitchBook lists 141 employees as of 2026, but its page looks older.\n  - Tracxn reports 291 as of Aug 31, 2026.\n  - Another tracker shows 269 employees as of 2026-07-01.\n  - The most recent data points to roughly 270\u2013290.\n- **Founding year:** 2019. The founders are Karri Saarinen, Jori Lallo, and Tuomas Artman.\n- **Headquarters:** San Francisco, California.\n- **Revenue estimate:** about $100M in annual recurring revenue. Sacra estimates Linear hit $100M ARR in July 2026. One older ZoomInfo-based estimate of $42M also appears, but it is likely outdated.\n\n**Recent news**\n# Linear: key news, 2025\u20132026\n\n## Funding and valuation\n- **Series C, June 2025.** Linear raised $82M at a $1.25B valuation. The round included primary and secondary funding and was led by Accel, with continued support from Sequoia and 01A. New backers included Seven Seven Six and Designer Fund.\n- **Use of funds.** The money was meant to speed up product development, including deeper AI and agent capabilities.\n- **Secondary sale, August 2026.** One aggregator reports a secondary sale at a $2.5B valuation, led by Accel with Salesforce Ventures, S32 and 01 Advisors participating. The amount is listed as $99M in one place and $100M in another. The same source says the money went to employees, not the company's balance sheet. I only found this on aggregator sites, so treat it as less certain.\n- **Profitability.** Linear has been cashflow positive since 2021 and holds more cash than it has ever raised in primary funding.\n\n## Growth\n- **Revenue.** A February 2026 profile reported more than 20,000 customer companies and $100M in 2025 revenue. Linear's own site now claims more than 40,000 product teams.\n- **Customers.** Named customers include OpenAI, Cursor, Ramp, Coinbase, Cash App and Oscar Health.\n- **Hiring.** Headcount figures conflict across sources: 118 employees, roughly 160 to 190, and 269. The company grows slowly and stays remote. I found no reliable report of specific hires or executive changes.\n\n## Product launches\n- **Linear Diffs, 2026.** A way to review PRs directly inside Linear, listed on Product Hunt as launched May 29, 2026. Stacked PR support has since been added.\n- **Linear Agent, March 24, 2026.** Public beta, free on all plans during the beta. Agents are full workspace members that can be assigned issues and mentioned in comments. It was followed by Code Intelligence and MCP support.\n- **Shared Skills, June 4, 2026.** Lets teams save and reuse agent instructions.\n- **Coding Sessions, June 11, 2026.** Linear Agent can now write code using Claude Code and Codex. It is generally available on Basic, Business and Enterprise plans, and AI credits are required.\n- **Loops, July 20, 2026.** Recurring agent automations that run on a schedule or in response to an event. They are available on Business and Enterprise plans.\n- **Smaller releases.** These include a Priority inbox (Sept 3), Loops scheduling options (Sept 4) and agent-drafted projects (Sept 8). Other recent additions are agent-assisted project updates and private sub-teams.\n\n## Partnerships and integrations\n- **Coding agents.** The coding-agent features build on Claude Code and Codex. The changelog also lists GPT-5.6 Luna as a model option and GitHub Copilot for Linear.\n- **Integrations.** In June 2026 Linear announced integrations with Slack, Notion, Discord, Glean, Attio, Figma, Descript, YouTube, Miro, Loom and Tella. It also added compliance tools such as Vanta, Drata and Orca Security.\n- **Sequoia.** Linear appeared in a May 2026 Startup Grind conversation with Sequoia Capital about AI agents.\n\n## Setbacks and caveats\n- **Security incident.** Linear published a post-mortem on a security incident on March 24, 2026. I did not open it, so I can't give details.\n- **User complaints.** Some users report slow first-page loads, sync bugs, and growing complexity.\n- **Acquisition claim.** One aggregator says Linear \"was acquired.\" Other sources describe it as an independently run, venture-backed private company, so I'd disregard that claim.\n\nI can look further into the March 2026 security incident or the details of the August secondary sale if you'd like.",
+    "technology": "",
+    "hiring": "- **Hiring actively:** yes\n- **Open roles:** Senior Staff Product Engineer, AI, Senior / Staff Fullstack Engineer, Sales Enablement, Product Support Specialist, APAC, Customer Success Manager, APAC, Solutions Engineer\n- **Departments:** Design, Sales, Customer & support, Software engineering, Marketing & growth, Product\n- **Headcount trend:** growing",
+    "web_search": "**Fundamentals**\n[1] Linear Company Profile | PitchBook (https://tour.pitchbook.com/answers/linear-company-profile)\n# Linear Company Profile\nLinear, founded in 2019 and headquartered in San Francisco, is a private software development company with 141 employees as of 2026, specializing in an issue-tracking and project management tool that streamlines software development processes for startups and companies, having raised a total of $134 million across multiple funding rounds including a $82 million Series C in June 2025, and operating primarily in the CloudTech, DevOps, and SaaS verticals. [...] \n## Overview\n* \u200bYear Founded: 2019\n* \u200bStatus: Private\n* \u200bEmployees: 141 (as of 2026)\n* \u200bLatest Deal Type: Series C\n* \u200bLatest Deal Amount: $82M\n* \u200bTotal Funding Raised: $134M\n* \u200bNumber of Investors: 66\n* \u200bPrimary Industry: Software Development Applications\n* \u200bOther Industries: Business/Productivity Software\n* \u200bVerticals: CloudTech & DevOps, SaaS\n* \u200bHeadquarters: 2261 Market Street, Suite 10632, San Francisco, CA 94114, United States\n* \u200bWebsite: www.linear.app [...] \n## Frequently Asked Questions\n### When was Linear founded?\nLinear was founded in 2019.\n\n### Where is Linear headquartered?\n\nLinear is headquartered in San Francisco, CA.\n\n### What is the size of Linear?\n\nLinear has 141 total employees.\n\n### What industry is Linear in?\n\nLinear\u2019s primary industry is Software Development Applications.\n\n### Is Linear a private or public company?\n\nLinear is a private company.\n\n### How much funding has Linear raised over time?\n\nLinear has raised $134M.\n\n[2] Linear \u2014 founder & CEO Karri Saarinen \u00b7 $1.25B (https://siliconvalleyinvestclub.com/pl/linear)\nSilicon Valley Investclub\n\nCompanies Data \u00b7 Company profile\n\nLinear logo\n\n# Linear\n\nDownload PDF\n\nProduct development platform for software teams\n\nFounded2019HQSan Francisco, CaliforniaEmployees269Websitelinear.app\n\nsoftware developmentproduct managementissue trackingproject managementAI workflows\n\nLinear \u2014 interview\n\nFounded2019\n\nLatest valuation (Jun 2025)$1.25B\n\nTotal raised to date$134M\n\nHeadquartersSan Francisco, California\n\nEmployees269\n\nOverview\n\n[3] Linear in 2026: Revenue, Valuation, Funding, CEO - LeadWave (https://getleadwave.io/dossier/linear)\n# Linear at a glance\n| Question | Answer | As of |\n|---|---|---|\n| Headquarters | San Francisco (mailing address); remote-first, with staff in 15+ countries | Oct 2025 |\n| Employees | 118 by Linear\u2019s own count; 181 people listed on its about page in October | Jan 2026; Oct 2026 |\n| Website | linear.app; linear.com is a different company (Analog Devices) | Oct 2026 |\n| Email format | {first}@linear.app (about 90% of addresses) | Oct 2026 | [...] \n# Where is Linear headquartered, and how many employees does it have?\nLinear is a San Francisco company on paper: its privacy policy and DPA give 2261 Market St, San Francisco, as its address. In practice it has been remote-first since 2019. In October 2025 its team spanned more than 15 countries and 10 time zones, with coworking hubs in Berlin, New York and San Francisco, and it hires across North America, Europe, Singapore and Australia. Saarinen lives in Southern California; his co-founders live in New York and Finland. [...] \nAt 181 people and more than $100 million in annual recurring revenue, Linear brings in over $500,000 of recurring revenue per person. Saarinen calls the small team a choice: \u201cPeople should be surprised how small your team is, not how big it is\u201d. It had more than 30 open roles in August 2026.\n\n[4] Linear Company Profile: Valuation, Funding, Investors & Issue Tracking (https://capfinch.com/company-linear.html)\nThis Linear company profile covers the company's valuation, revenue, funding rounds, investors and history. Linear works in software, with a focus on product development and issue tracking. It was founded in 2019 and is headquartered in San Francisco, California, United States. Its latest valuation on record is US$2.5 billion (employee tender offer) (August 2026). Every figure links to a public source, and anything the company hasn't disclosed is marked as such. [...] \n# Linear timeline\nKey dates from the sources on this page, oldest first. Metric snapshots are listed after the funding events.\n- 2019 \u2014 Linear is founded in San Francisco by Karri Saarinen (CEO), Tuomas Artman and Jori Lallo.\n- 2023 \u2014 Series B: US$35M, valuing the company at About US$400M. Investors: Accel (lead).\n- Jun 2025 \u2014 Series C: US$82M, valuing the company at US$1.25B. Investors: Accel (lead); 01 Advisors, Sequoia Capital, Seven Seven Six, Designer Fund. [...] \n# Linear at a glance\nLinear is a San Francisco-based, remote-first software company founded in 2019 by Karri Saarinen, Tuomas Artman and Jori Lallo. It makes fast issue tracking and product development software used by more than 15,000 companies. It raised an US$82 million Series C at a US$1.25 billion valuation in June 2025, led by Accel, and reports being profitable.\n\n[5] Linear - Products, Competitors, Financials, Employees, Headquarters Locations (https://www.cbinsights.com/company/linear-1)\n# Linear\n## Latest Linear News\n### Linear Frequently Asked Questions (FAQ)\nLinear was founded in 2019.\n- Where is Linear's headquarters?\nLinear's headquarters is located at 2261 Market Street, San Francisco.\n- What is Linear's latest funding round?\nLinear's latest funding round is Secondary Market - II.\n- How much did Linear raise?\nLinear raised a total of $134.2M.\n- Who are the investors of Linear?\nInvestors of Linear include Accel, 01 Advisors, Section 32, Salesforce Ventures, Indie.vc and 39 more.\n- Who are Linear's competitors?\n\n**Recent news**\n[1] Linear (https://tavily.com/knowledge/company/E3W1VhyB83vZ)\n# Linear\nwww.linear.app\nLegal name: Linear Orbit, Inc.\nAlso known as: linear (ca)\nIndustry: Software Development\nHeadquarters: San Francisco, California, United States\nLinkedIn: www.linkedin.com/company/linearapp \u00b7 93,241 followers\n\nDescription: At Linear, we are on a mission to bring magic back to software. To empower product teams to do their best work, we are building an issue tracking and project management tool that combines UI elegance with world-class performance. [...] \n## Funding\n\u200e\u200fCuervo, Stephanie Zhan, Stewart Butterfield, Tikhon Bernstam, TK Ventures, Vlad Loktev\n- All rounds:\n  - Secondary Market \u00b7 2026-08-01 \u00b7 99.00M USD \u00b7 Accel, Salesforce Ventures, 01 Advisors\n  - Series C \u00b7 2025-07-10 \u00b7 82.00M USD \u00b7 Lauren Loktev, Seven Seven Six, Soleio \u200e\u200fCuervo, Designer Fund, Ilkka Paananen, Vlad Loktev, Jeff Weinstein, Indie.vc, Sequoia Capital, TK Ventures\n  - Secondary Market \u00b7 2025-06-10\n  - Secondary Market \u00b7 2025-06-10 \u00b7 Accel, 01 Advisors, Salesforce Ventures, S32 [...] - Series B \u00b7 2023-09-14 \u00b7 35.00M USD \u00b7 Oskari Saarenmaa, Praveen Neppalli Naga, Stewart Butterfield, Marianne Vikkula, Rudi Skogman, Lee Robinson, Robert Gentz, Pia Henrietta Kek\u00e4l\u00e4inen, Riku M\u00e4kel\u00e4, Sequoia Capital\n  - Series A \u00b7 2020-12-08 \u00b7 13.00M USD \u00b7 Julia DeWahl, Emilie Choi, Stephanie Zhan, Richard Costolo, Harry Stebbings, Sequoia Capital, Dylan Field, Jude Gomila, Gustaf Alstromer, Lenny Rachitsky",
     "sources": [
       {
         "id": 1,
-        "url": "https://news.ycombinator.com/item?id=33199304",
+        "url": "https://tavily.com/knowledge/company/E3W1VhyB83vZ",
         "group": "technology"
       },
       {
         "id": 2,
-        "url": "https://linear.app/careers/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+        "url": "https://rocketreach.co/linear-email-format_b40626b8fc2d513f",
         "group": "technology"
       },
       {
         "id": 3,
-        "url": "https://peerlist.io/company/linear/careers/senior--staff-frontend-engineer/jobh8ojb7na9mlkjah9rmmko9m89gg",
-        "group": "technology"
+        "url": "https://www.remjobs.works/job/linear-senior-staff-product-engineer-ai-b2fe9b5d-9145-4da9-b709-93bf013f1e7b",
+        "group": "hiring"
       },
       {
         "id": 4,
-        "url": "https://jobgether.com/offer/6956931d5737f7f2f20b60d1-senior-staff-fullstack-engineer",
-        "group": "technology"
+        "url": "https://www.theantijobboard.com/startups/companies/linear",
+        "group": "hiring"
       },
       {
         "id": 5,
-        "url": "https://detectzestack.com/tech/linear.app",
-        "group": "technology"
+        "url": "https://paulo@apify.com/akhil_rajesh/careers-jobs-tracker",
+        "group": "hiring"
       },
       {
         "id": 6,
-        "url": "https://platformchecker.com/blog/linear-tech-stack-2026",
-        "group": "technology"
+        "url": "https://linear.app/careers/cd5ae036-0223-427a-b038-ba16ef9dcb32?ashby_jid=",
+        "group": "hiring"
       },
       {
         "id": 7,
-        "url": "https://webreveal.io/scan/linear.app.html",
-        "group": "technology"
+        "url": "https://apify.com/ravensource/greenhouse-lever-ashby-jobs-scraper",
+        "group": "hiring"
       },
       {
         "id": 8,
-        "url": "https://www.crunchbase.com/organization/linear-app/technology",
-        "group": "technology"
-      },
-      {
-        "id": 9,
-        "url": "https://stacks.efficient.app/apps/linear",
-        "group": "technology"
-      },
-      {
-        "id": 10,
-        "url": "https://www.extern.com/post/linear-internship-guide",
-        "group": "technology"
-      },
-      {
-        "id": 11,
-        "url": "https://stackshare.io/companies/linear/stack",
-        "group": "technology"
-      },
-      {
-        "id": 12,
-        "url": "https://linear.app/careers/069c4628-88d7-4e4d-b393-c996fc7f3076",
-        "group": "hiring"
-      },
-      {
-        "id": 13,
-        "url": "https://jobs-radar.com/en/company/linear-9355",
-        "group": "hiring"
-      },
-      {
-        "id": 14,
-        "url": "https://layiq.ai/companies/linear-11281",
-        "group": "hiring"
-      },
-      {
-        "id": 15,
-        "url": "https://linear.app/careers/2ef60eea-7cff-45c2-abf2-eaedc4ea89bd",
-        "group": "hiring"
-      },
-      {
-        "id": 16,
-        "url": "https://tracxn.com/d/companies/linear/__xC97n-jdX7VZjDBpNyRfVH-H_Elzu354nD5Yz5FaUVI",
-        "group": "web search"
-      },
-      {
-        "id": 17,
-        "url": "https://multiples.vc/private-comps/linear",
-        "group": "web search"
-      },
-      {
-        "id": 18,
-        "url": "https://sacra.com/c/linear/",
-        "group": "web search"
-      },
-      {
-        "id": 19,
         "url": "https://tour.pitchbook.com/answers/linear-company-profile",
         "group": "web search"
       },
       {
-        "id": 20,
-        "url": "https://siliconvalleyinvestclub.com/companies/linear/",
+        "id": 9,
+        "url": "https://siliconvalleyinvestclub.com/pl/linear",
         "group": "web search"
       },
       {
-        "id": 21,
-        "url": "https://websets.exa.ai/websets/directory/linear-funding",
+        "id": 10,
+        "url": "https://getleadwave.io/dossier/linear",
         "group": "web search"
       },
       {
-        "id": 22,
-        "url": "https://linear.app/now/building-our-way",
+        "id": 11,
+        "url": "https://capfinch.com/company-linear.html",
         "group": "web search"
       },
       {
-        "id": 23,
-        "url": "https://www.thesaasnews.com/news/linear-raises-82-million-in-series-c/",
-        "group": "web search"
-      },
-      {
-        "id": 24,
-        "url": "https://blog.mean.ceo/linear-news-september-2026/",
-        "group": "web search"
-      },
-      {
-        "id": 25,
-        "url": "https://nubiapage.com/linear-review-2026-app-ai-login-company/",
-        "group": "web search"
-      },
-      {
-        "id": 26,
-        "url": "https://getlatka.com/companies/linear.app",
-        "group": "web search"
-      },
-      {
-        "id": 27,
-        "url": "https://www.producthunt.com/products/linear",
-        "group": "web search"
-      },
-      {
-        "id": 28,
-        "url": "https://www.siit.io/tools/trending/linear-app-review",
-        "group": "web search"
-      },
-      {
-        "id": 29,
-        "url": "https://linear.app/changelog/2026-06-11-coding-sessions",
-        "group": "web search"
-      },
-      {
-        "id": 30,
-        "url": "https://spyingbee.com/updates/linear/2026-06",
-        "group": "web search"
-      },
-      {
-        "id": 31,
-        "url": "https://linear.app/now",
+        "id": 12,
+        "url": "https://www.cbinsights.com/company/linear-1",
         "group": "web search"
       }
     ],
@@ -284,45 +195,32 @@
     "partial_errors": {},
     "source_urls": {
       "technology": [
-        "https://news.ycombinator.com/item?id=33199304",
-        "https://linear.app/careers/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
-        "https://peerlist.io/company/linear/careers/senior--staff-frontend-engineer/jobh8ojb7na9mlkjah9rmmko9m89gg",
-        "https://jobgether.com/offer/6956931d5737f7f2f20b60d1-senior-staff-fullstack-engineer",
-        "https://detectzestack.com/tech/linear.app",
-        "https://platformchecker.com/blog/linear-tech-stack-2026",
-        "https://webreveal.io/scan/linear.app.html",
-        "https://www.crunchbase.com/organization/linear-app/technology",
-        "https://stacks.efficient.app/apps/linear",
-        "https://www.extern.com/post/linear-internship-guide",
-        "https://stackshare.io/companies/linear/stack"
+        "https://tavily.com/knowledge/company/E3W1VhyB83vZ",
+        "https://rocketreach.co/linear-email-format_b40626b8fc2d513f"
       ],
       "hiring": [
-        "https://linear.app/careers/069c4628-88d7-4e4d-b393-c996fc7f3076",
-        "https://jobs-radar.com/en/company/linear-9355",
-        "https://layiq.ai/companies/linear-11281",
-        "https://linear.app/careers/2ef60eea-7cff-45c2-abf2-eaedc4ea89bd",
-        "https://www.extern.com/post/linear-internship-guide"
+        "https://www.remjobs.works/job/linear-senior-staff-product-engineer-ai-b2fe9b5d-9145-4da9-b709-93bf013f1e7b",
+        "https://www.theantijobboard.com/startups/companies/linear",
+        "https://paulo@apify.com/akhil_rajesh/careers-jobs-tracker",
+        "https://linear.app/careers/cd5ae036-0223-427a-b038-ba16ef9dcb32?ashby_jid=",
+        "https://apify.com/ravensource/greenhouse-lever-ashby-jobs-scraper"
       ],
       "web_search": [
-        "https://tracxn.com/d/companies/linear/__xC97n-jdX7VZjDBpNyRfVH-H_Elzu354nD5Yz5FaUVI",
-        "https://multiples.vc/private-comps/linear",
-        "https://sacra.com/c/linear/",
         "https://tour.pitchbook.com/answers/linear-company-profile",
-        "https://siliconvalleyinvestclub.com/companies/linear/",
-        "https://websets.exa.ai/websets/directory/linear-funding",
-        "https://linear.app/now/building-our-way",
-        "https://www.thesaasnews.com/news/linear-raises-82-million-in-series-c/",
-        "https://blog.mean.ceo/linear-news-september-2026/",
-        "https://nubiapage.com/linear-review-2026-app-ai-login-company/",
-        "https://getlatka.com/companies/linear.app",
-        "https://www.producthunt.com/products/linear",
-        "https://www.siit.io/tools/trending/linear-app-review",
-        "https://linear.app/changelog/2026-06-11-coding-sessions",
-        "https://spyingbee.com/updates/linear/2026-06",
-        "https://linear.app/now"
+        "https://siliconvalleyinvestclub.com/pl/linear",
+        "https://getleadwave.io/dossier/linear",
+        "https://capfinch.com/company-linear.html",
+        "https://www.cbinsights.com/company/linear-1",
+        "https://tavily.com/knowledge/company/E3W1VhyB83vZ"
       ]
     }
   },
+  "company": {
+    "name": "Linear",
+    "domain": "linear.app",
+    "match": "website",
+    "typed": "Linear"
+  },
   "product_description": "Spend management and corporate cards for fast-growing tech companies.",
-  "analyzed_at": "2026-10-17T18:26:31.374680+00:00"
+  "analyzed_at": "2026-12-19T17:27:46.845351+00:00"
 }

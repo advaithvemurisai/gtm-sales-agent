@@ -189,7 +189,7 @@ def test_probed_domain_finds_a_company_search_missed():
     ]
     decision = choose("Harvey", namesakes, [probe("harvey.ai", "Harvey | AI software for legal and professional services", order=1)])
     assert decision["status"] == "ambiguous"
-    assert decision["candidates"][0] == {"name": "Harvey", "domain": "harvey.ai"}
+    assert {k: decision["candidates"][0][k] for k in ("name", "domain")} == {"name": "Harvey", "domain": "harvey.ai"}
 
 
 def test_typo_domain_that_redirects_counts_as_the_real_company():
@@ -305,3 +305,16 @@ def test_a_dropped_connection_is_retried_once(monkeypatch):
     monkeypatch.setattr(socket, "getaddrinfo", lambda host, *a, **k: [(None, None, None, None, ("93.184.216.34", 443))])
     monkeypatch.setattr(resolve.httpx, "get", flaky)
     assert resolve.check_website("linear.app")["title"] == "Linear" and len(calls) == 2
+
+
+def test_pick_list_says_what_each_same_name_company_is():
+    results = [
+        r("http://www.apollo.com/", "Home | Apollo Global Management"),
+        r("https://www.apollo.com/funds", "Funds | Apollo Global Management"),
+        r("https://www.apollo.io/blog/new-home", "Building Apollo's New Home"),
+    ]
+    probes = [probe("apollo.io", "The AI GTM System for Go-to-Market Teams &amp; Sales", order=2)]
+    described = {c["domain"]: c["description"] for c in choose("Apollo", results, probes)["candidates"]}
+    assert described["apollo.com"] == "Home | Apollo Global Management"
+    assert described["apollo.io"] == "The AI GTM System for Go-to-Market Teams & Sales"
+    assert resolve._description("Apollo", "Apollo") == ""

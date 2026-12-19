@@ -26,245 +26,199 @@
   },
   "verdict": {
     "decision": "DEPRIORITIZE",
-    "reasoning": "Notion's headcount of roughly 1,000-2,000 (501-1000 in the company signals; CNBC and Unify figures in sources 20, 22) is above the 50-500 target, and its funding stage is Growth/late-stage (last round a $275M Series C in 2021, now a tender offer at an $11B valuation, with a possible IPO) rather than a Series A-C scaling company (sources 17, 22). Company size and funding stage both miss the target, even though AWS and a security engineer opening are positive signals.",
+    "reasoning": "Notion is deprioritized because both company size and funding stage fall outside the target: about 1,000 employees versus a 50-500 target, and a Growth stage versus Series A-C. Technology (AWS, GitHub) and budget (about $600M revenue, enterprise-scale) do match, but they don't offset the two misses. Hiring roles also don't match, since open roles are GTM, finance, and IT audit rather than security or GRC leadership, and there are no risk flags in the evidence.",
     "signals": [
       {
-        "text": "Company size: about 1,000+ employees (estimates up to 1,920) is well above the 50-500 range.",
+        "text": "Company size: about 1,000 employees (501-1000 range), double the top of the 50-500 target. One outlier source lists 5,000, which would be even further outside.",
         "source_ids": [
-          19,
-          20,
-          22
-        ]
-      },
-      {
-        "text": "Funding stage: late-stage private company with a Jan 2026 tender at an $11B valuation and possible IPO talk, not an early Series A-C scale-up.",
-        "source_ids": [
-          17,
-          22,
-          23
-        ]
-      },
-      {
-        "text": "Technology and hiring: AWS (EC2, S3, EKS) is in use and a Security Engineer, Detection and Response role is open, but no Okta, GitHub, Slack or Jira evidence and no GRC or compliance roles.",
-        "source_ids": [
-          5,
-          7,
-          10,
+          11,
+          12,
+          13,
+          14,
           15
+        ]
+      },
+      {
+        "text": "Funding stage: classed as Growth, not Series A/B/C. The last priced round was Series C in 2021 ($275M at a $10B valuation), followed by a 2026 employee share sale at about $11B.",
+        "source_ids": [
+          11,
+          12,
+          13,
+          16
+        ]
+      },
+      {
+        "text": "Hiring roles: no Head of Security, Security Engineer, GRC Manager, or Compliance Manager openings found. The closest is a Lead, IT Audit and Technology Risk role, plus a GRC intern posting that is not a buyer-level role. Technology fit is met via AWS and GitHub.",
+        "source_ids": [
+          1,
+          2,
+          6,
+          7,
+          8
         ]
       }
     ],
     "color": "red",
     "confidence": "high",
-    "next_step": "Revisit only if Notion's IPO preparation triggers a new compliance push (e.g., a GRC Manager or Head of Security hire), and then approach through the open Security Engineer, Detection and Response team; otherwise focus on Series A-C SaaS peers.",
+    "next_step": "Revisit only if Notion posts a Head of Security, GRC Manager, or Compliance Manager role, or if a specific compliance need emerges from the IT Audit and Technology Risk hire. Even then, size and funding stage would still sit outside the target, so treat it as an exception, not a standard pursuit.",
     "confidence_note": "",
     "criteria": [
       {
-        "criterion": "Company size (50-500)",
+        "criterion": "Company size",
         "status": "not_met",
-        "evidence": "Headcount about 1,000 per CNBC, 501-1000 range, up to 1,920 per other estimates",
+        "evidence": "about 1,000 employees, outside the target (50-500)",
         "source_ids": [
-          19,
-          20,
-          22
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       },
       {
-        "criterion": "Funding stage (Series A, B, C)",
+        "criterion": "Funding stage",
         "status": "not_met",
-        "evidence": "Growth/late stage; last primary round was Series C in 2021, now a $270M tender at $11B valuation",
+        "evidence": "Growth, outside the target (Series A, Series B, Series C)",
         "source_ids": [
-          17,
-          22
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       },
       {
-        "criterion": "Technology (AWS, GitHub, Okta, Slack, Jira)",
+        "criterion": "Technology",
         "status": "met",
-        "evidence": "AWS confirmed (EC2, S3, EKS, RDS); GitHub, Okta, Slack, Jira not found",
+        "evidence": "Uses AWS, GitHub",
         "source_ids": [
           1,
+          2,
+          3,
           4,
           5
         ]
       },
       {
-        "criterion": "Hiring roles (security and compliance)",
-        "status": "met",
-        "evidence": "Security Engineer, Detection and Response is open; no Head of Security, GRC or Compliance Manager roles seen",
+        "criterion": "Hiring roles",
+        "status": "not_met",
+        "evidence": "Hiring GTM Recruiter, EMEA, Country Manager, Spain, Lead, IT Audit and Technology Risk, Software Engineer, Developer Experience (Go Lead); none of Head of Security, Security Engineer, GRC Manager, Compliance Manager, VP of Engineering",
         "source_ids": [
-          10,
-          15
+          6,
+          7,
+          8,
+          9,
+          10
         ]
       },
       {
-        "criterion": "Budget (mid-market)",
-        "status": "not_met",
-        "evidence": "Revenue above $500M ARR and $344M raised, enterprise-scale rather than mid-market",
+        "criterion": "Budget",
+        "status": "met",
+        "evidence": "revenue $600M suggests a enterprise budget (target: mid-market)",
         "source_ids": [
-          17,
-          22
+          11,
+          12,
+          13,
+          14,
+          15
         ]
       }
-    ]
+    ],
+    "decision_rule": "Deprioritize: both company size and funding stage are outside the target.",
+    "flags": []
   },
   "evidence": {
     "company_signals": {
       "funding_stage": "Growth",
-      "total_funding": "$344M",
+      "total_funding": "$330M",
       "headcount": 1000,
       "headcount_range": "501-1000",
       "founded_year": 2013,
-      "headquarters": "San Francisco, CA",
-      "revenue_estimate": "$500M"
+      "headquarters": "San Francisco, California",
+      "revenue_estimate": "$600M"
     },
-    "technology": "- **Frontend:** React.js, TypeScript, Redux, Webpack, Swift, Cordova\n- **Backend:** Node.js, Express.js, Redis, PostgreSQL, Kafka, Debezium, Confluent Cloud, Apache Hudi Deltastreamer, Spark, WebSockets, CRDT\n- **Infrastructure:** AWS, EC2, S3, AWS RDS, AWS EKS, Kubernetes, Iceberg, EMR, Athena, Snowflake, Snowpipe, Snowflake Sink Connector",
-    "hiring": "- **Hiring actively:** yes\n- **Open roles:** Software Engineer, Developer Platform, Security Engineer, Detection and Response, Engineering Manager, Mobile AI, Engineering Manager, Web Infrastructure, Data Scientist, Forward Deployed Architect, Account Executive, Enterprise and Commercial, Solutions Engineer, Tokyo, Product Manager, AI Governance and Admin Experience, Head of Total Rewards\n- **Departments:** Engineering, Early career, Sales and go-to-market, Customer experience and support, Product and design, Marketing, People, finance and operations\n- **Headcount trend:** stable",
-    "web_search": "**Fundamentals**\nHere is what the sources show for Notion (Notion Labs, Inc.). Headcount and revenue estimates vary a lot between sources.\n\n- **Funding stage:** Late-stage, venture-backed and still private. Its last primary round was the $275M Series C in October 2021, led by Coatue and Sequoia. On January 26, 2026, it announced a $270M private tender offer at an $11B valuation, with GIC joining Sequoia and Index Ventures. A tender offer lets employees sell shares, so it isn't new capital for the company.\n- **Total funding:** About $344M. Sacra puts it at roughly $344M. SetterVC lists $1.08B across 7 rounds, but that figure appears to count the tender offers. I'd rely on the ~$344M figure for primary capital raised.\n- **Employee headcount:** There is no consistent number.\n  - Notion's co-founder told CNBC in September 2025 that it employs about 1,000 people.\n  - PitchBook says 1,200.\n  - Unify reports 1,920 as of April 2026.\n  - A third-party profile says about 600, which looks outdated.\n  - I would use roughly 1,000\u20132,000.\n- **Founding year:** 2013.\n- **Headquarters:** San Francisco, CA.\n- **Revenue estimate:** About $500\u2013600M in annual recurring revenue (ARR). Annualized revenue crossed $500M by September 2025, a figure the co-founder confirmed to CNBC. Another source estimates $600M ARR by December 2025. Notion reportedly says AI features now account for roughly half of revenue.\n\n**Recent news**\n# Notion's biggest news, 2025\u20132026\n\n## Funding and valuation\n- On January 26, 2026, Notion announced a $270 million private tender offer at an $11 billion valuation. GIC joined Sequoia Capital and Index Ventures. The previous round was a $275M Series C in October 2021, led by Coatue and Sequoia.\n- This was an employee tender offer, not a new primary raise. In September 2025, executive Akshay Kothari said Notion had more cash on hand than the $330M it had raised to date.\n- One source says Notion is reportedly preparing for a possible IPO as soon as late 2026. I haven't seen this confirmed by Notion.\n\n## Growth\n- In September 2025, Notion told CNBC it had passed $500M in annualized revenue.\n- Notion's finance team said more than 50% of its ARR came from AI-enabled customers at the end of 2025, and that the share more than doubled over the year.\n- Later 2026 revenue figures are third-party estimates and vary widely. One puts ARR near $600M. Sacra estimates $865M in July 2026, up 82% year over year. Treat these as unverified.\n- The user base is above 100 million, a milestone passed in August 2024.\n\n## Product launches\n- **Notion 3.0 and Agent (Sept 18, 2025):** Agents can work autonomously for up to 20 minutes across hundreds of pages. The release also added database row permissions, new AI connectors and more MCP integrations.\n- **AI pricing change:** Notion began including AI in its Business and Enterprise plans at no extra charge.\n- **Custom Agents (Feb 2026):** These are AI teammates for repetitive tasks. Customers have since built over 1 million agents, according to Notion.\n- **Developer Platform (May 13, 2026):** It extends custom agents, connects to external agents, and supports automated multistep workflows that pull from any database. It includes Workers, which run custom code directly inside Notion.\n- **Usage-based pricing:** Notion introduced a usage-based pricing layer in May 2026.\n- A July 2026 report from The Verge described a new Notion app that works as a hub for AI agents. I didn't find details on it.\n\n## Partnerships\n- At the developer platform launch, the supported partner agents were Claude Code, Cursor, Codex and Decagon. Notion said it plans to add more over time.\n- The September 2025 agent uses models from companies like OpenAI and Anthropic.\n- Named customer case studies include Remote, Baseten, Cursor and Ramp.\n\n## Hiring and acquisitions\n- Notion has about 1,000 employees, per Kothari's September 2025 CNBC interview. Some aggregator sites list 600, which looks outdated.\n- **ZeroEntropy acquisition (summer 2026):** Notion acquired the AI search startup and brought its whole team in-house to lead a new Model Research group. Sources date this July 24 or August 8, 2026.\n\nI didn't find reliable reporting on specific executive hires. Aggregator sites like Tracxn, SetterVC and Happierleads disagree on total funding and revenue, so I relied on Notion's own disclosures as reported by CNBC and TechCrunch where I could.",
+    "technology": "- **Frontend:** React, TypeScript, Electron, WebAssembly, esbuild, Vite, React Native\n- **Backend:** Node.js, PostgreSQL, Redis, Memcached, Elasticsearch\n- **Infrastructure:** AWS, Kubernetes, CloudFront, Buildkite, Git, GitHub",
+    "hiring": "- **Hiring actively:** yes\n- **Open roles:** GTM Recruiter, EMEA, Country Manager, Spain, Lead, IT Audit and Technology Risk, Software Engineer, Developer Experience (Go Lead), Corporate Accounting Manager, International Payroll Analyst, Enterprise Customer Success Manager, AMER, Product Designer, Global Head of Customer Success, Treasurer\n- **Departments:** Customer Success, Engineering, Finance, Sales, Marketing, Design, Recruiting, IT Audit and Risk\n- **Headcount trend:** growing",
+    "web_search": "**Fundamentals**\n[1] Notion Profile 2026: Financials, AI Strategy & Miro, Productboard, Saga Comparison (https://dexteragent.ai/companies/notion-1771895713)\n# What is Notion's business focus and history?\nNotion is a privately-held software company based in San Francisco, founded in 2013 by Ivan Zhao and others. It offers a productivity and collaboration platform integrating note-taking, task management, wikis, and databases. Notion has raised over $300 million in funding, with a valuation of $10 billion as of October 2021. The company reported $600 million in revenue in 2025 and has approximately 1,000 employees. Its key products include Notion AI, Notion Calendar, and Notion Mail.\n\n[2] Notion in 2026: Revenue, Valuation, Funding, CEO - LeadWave (https://getleadwave.io/dossier/notion)\n# Notion at a glance\n| Question | Answer | As of |\n|---|---|---|\n| Who owns Notion? | Its founders, employees and venture investors; CEO Ivan Zhao holds an estimated 30% or more (Forbes estimate) | Apr 2024 |\n| Annualized revenue | $500M+, the latest figure from Notion itself; Sacra estimates about $865M | Sep 2025; Jul 2026 |\n| Valuation | $11B, set by an employee share sale | Jan 26, 2026 |\n| Total raised | About $330M | Sep 2025 |\n| CEO | Ivan Zhao, co-founder | Oct 2026 | [...] \n| Founded | 2013 in San Francisco, by Ivan Zhao and Simon Last | 2013 |\n| Headquarters | San Francisco, California | Oct 2026 |\n| Employees | About 1,000 | Sep 2025 |\n| Users | 100M+ | Jul 2024 |\n| Website | notion.com; notion.so (the original domain), makenotion.com (its email domain) and notion.ai redirect to it, and the app moved to app.notion.com in June 2026 | Oct 2026 |\n| Email format | {first}@makenotion.com (about 64% of addresses) | Oct 2026 | [...] \n# Where is Notion headquartered, and how many employees does it have?\nNotion is headquartered in San Francisco. Its 2021 SEC filing lists 2300 Harrison Street, while its current privacy policy gives 685 Market Street as its mailing address. It also hires in New York, Dublin, Seoul, Hyderabad, Tokyo and Sydney.\n\n[3] Notion - Funding Rounds, Valuation & Investors | FundBat (https://fundbat.com/company/notion)\n# Notion\nPrivate\n\nAll-in-one workspace that combines notes, documents, wikis, project management, and AI-powered tools used by millions of individuals and teams worldwide.\n\nFounders\n\nIvan Zhao,Simon Last\n\nCEO\n\nIvan Zhao\n\n### Company\n\nFounded\n\n2013\n\nHeadquarters\n\nSan Francisco, US\n\nEmployees\n\n501-1000\n\n### Financials\n\nTotal Funding\n\n$637M\n\nLast Valuation\n\n$10.0B\n\nRevenue (ARR)\n\n$500M-$1B\n\n## Funding History\n\n5 rounds\n\nSeries C Oct 8, 2021\n\n$275M\n\nValuation: $10.0B\n\nSeries B Apr 1, 2020\n\n$50M\n\n[4] Notion: Contact Details, Revenue, Funding, Employees and Company Profile (https://siliconvalleyjournals.com/company/notion)\n# Notion\n## Notion Highlights:\n### Related\n\n- Notion annual revenue is $50.0M.\n- Notion total funding is $343.2M.\n- Notion headquartered in San Francisco, California.\n- Notion number of employees is 5,000.\n## Overview\n* Website: notion.so\n* Headquarters: San Francisco, California\n* Employees: 5,000\n* Founded: 2016\n* Funding: $343.2M\n* Revenue: $50.0M\n* Valuation: n/a\n## Contacts\n\n#### Rama Katkar\n\nCFO\n\nLinkedin\n* Email:  \\\\\\@notion.so [...] \nBuy the List to Unlock Contacts\n\n## Similar companies\n\n## Frequently Asked Questions related to Notion\n\nWhere is Notion's headquarter?\n\nNotion is located in San Francisco, California.\n\nIs Notion a Silicon Valley company?\n\nYes, Notion is a Silicon Valley company.\n\nHow much funding has Notion raised to date?\n\nNotion total funding is 343.2M.\n\nWhat is Notion revenue?\n\nNotion revenue is 50.0M.\n\nWhat is Notion number of employees?\n\nNotion\u2019s number of employees is 5,000.\n\nWho is Notion CEO?\n\n[5] Notion Company Profile: Valuation, Tender Offer, Funding & Investors (https://www.capfinch.com/company-notion.html)\n# Notion company profile: valuation, funding & revenue\nThis Notion company profile covers the company's valuation, revenue, funding rounds, investors and history. Notion works in productivity software, with a focus on connected workspace and AI. It was founded in 2013 and is headquartered in San Francisco, California, United States. Its latest valuation on record is US$11 billion (employee tender offer) (January 2026). Every figure links to a public source, and anything the company hasn't disclosed is marked as such. [...] \n## Notion timeline\nKey dates from the sources on this page, oldest first. Metric snapshots are listed after the funding events.\n- 2013 \u2014 Notion is founded in San Francisco by Ivan Zhao (CEO) and Simon Last.\n- Jan 2026 \u2014 Employee tender offer: About US$270M, valuing the company at US$11B. Investors: GIC (new), Sequoia Capital, Index Ventures.\n- End of 2025 \u2014 AI share of ARR: More than 50% of ARR came from AI-enabled customers at the end of 2025, more than double a year earlier. [...] \n## Key facts at a glance\nNotion is a San Francisco productivity software company founded in 2013 by Ivan Zhao and Simon Last. It completed a roughly US$270 million employee tender offer at an US$11 billion valuation in January 2026, with GIC, Sequoia Capital and Index Ventures as buyers. More than half of its ARR at the end of 2025 came from AI-enabled customers.\n\n**Recent news**\n[1] Notion (https://tavily.com/knowledge/company/7SBmAchUBYYa)\n# Notion\nwww.notion.com\nLegal name: Notion Labs, Inc.\nIndustry: Software Development\nHeadquarters: San Francisco, California, United States\nLinkedIn: www.linkedin.com/company/notionhq \u00b7 1,140,881 followers\n\nDescription: Notion blends your everyday work tools into one. Product roadmap? Company wiki? Meeting notes? With Notion, they're all in one place, and totally customizable to meet the needs of any workflow. It's the all-in-one workspace for you, your team, and your whole company. [...] \n## Funding\n- Total raised: 605.00M USD across 7 rounds (4 disclosed)\n- Investors: A_Capital, Avichal Garg, Aydin Senkut, Coatue Management, Daniel Gross, Draft Ventures, Elad Gil, Felicis, First Round Capital, GIC, Hari Raghavan, Index Ventures, Josh Kopelman, Lachy Groom, Matt MacInnis, Naval Ravikant, Oceans Ventures, Offline Ventures, Ram Shriram, Sequoia, Sherpalo Ventures, SV Angel, Terrence Rohan, Thibaud Elziere, Third Kind Venture Capital [...] \n- All rounds:\n  - Secondary Market \u00b7 2026-01-01 \u00b7 270.00M USD \u00b7 Index Ventures, Sequoia, GIC\n  - Venture Round \u00b7 2021-10-01 \u00b7 275.00M USD \u00b7 Sequoia, Coatue Management\n  - Venture Round \u00b7 2020-04-01 \u00b7 50.00M USD \u00b7 Index Ventures, Offline Ventures\n  - Angel Round \u00b7 2019-07-01 \u00b7 10.00M USD \u00b7 Josh Kopelman, Elad Gil, Aydin Senkut, Ram Shriram, Daniel Gross, Lachy Groom, Hari Raghavan",
     "sources": [
       {
         "id": 1,
-        "url": "https://www.techaheadcorp.com/blog/tech-stack-powering-notion-block-based-editor/",
+        "url": "https://noizz.io/stack/tech-stack-notion",
         "group": "technology"
       },
       {
         "id": 2,
-        "url": "https://slashdev.io/blog/breaking-down-notions-tech-stack",
+        "url": "https://www.uniqueside.io/tech-stack/notion",
         "group": "technology"
       },
       {
         "id": 3,
-        "url": "https://newsletter.pragmaticengineer.com/p/notion-going-native-on-ios-and-android",
-        "group": "technology"
-      },
-      {
-        "id": 4,
         "url": "https://platformchecker.com/blog/notion-tech-stack-2026",
         "group": "technology"
       },
       {
+        "id": 4,
+        "url": "https://slashdev.io/blog/breaking-down-notions-tech-stack-in-2025",
+        "group": "technology"
+      },
+      {
         "id": 5,
-        "url": "https://www.notion.com/blog/building-and-scaling-notions-data-lake",
+        "url": "https://www.techaheadcorp.com/blog/tech-stack-powering-notion-block-based-editor",
         "group": "technology"
       },
       {
         "id": 6,
-        "url": "https://factorhouse.io/articles/notion-kafka-architecture/",
-        "group": "technology"
+        "url": "https://aipplify.com/companies/notion",
+        "group": "hiring"
       },
       {
         "id": 7,
-        "url": "https://www.builtinsf.com/company/notion/jobs",
-        "group": "technology"
+        "url": "https://job-boards.greenhouse.io/notion/jobs/6076643003",
+        "group": "hiring"
       },
       {
         "id": 8,
-        "url": "https://theirstack.com/en/blog/how-to-discover-technology-stack-of-any-company",
-        "group": "technology"
+        "url": "https://www.landed.jobs/companies/notion",
+        "group": "hiring"
       },
       {
         "id": 9,
-        "url": "https://stackshare.io/companies/notion",
-        "group": "technology"
+        "url": "https://devsunite.com/companies/notion",
+        "group": "hiring"
       },
       {
         "id": 10,
-        "url": "https://hirejack.com/companies/notion.so/",
+        "url": "https://jobseek.dev/companies/notion",
         "group": "hiring"
       },
       {
         "id": 11,
-        "url": "https://www.builtinnyc.com/company/notion/jobs",
-        "group": "hiring"
+        "url": "https://dexteragent.ai/companies/notion-1771895713",
+        "group": "web search"
       },
       {
         "id": 12,
-        "url": "https://www.ziprecruiter.com/co/Notion/Jobs/--in-New-York",
-        "group": "hiring"
+        "url": "https://getleadwave.io/dossier/notion",
+        "group": "web search"
       },
       {
         "id": 13,
-        "url": "https://www.landearly.com/companies/notion",
-        "group": "hiring"
+        "url": "https://fundbat.com/company/notion",
+        "group": "web search"
       },
       {
         "id": 14,
-        "url": "https://www.jobfinder-ai.com/companies/notion",
-        "group": "hiring"
+        "url": "https://siliconvalleyjournals.com/company/notion",
+        "group": "web search"
       },
       {
         "id": 15,
-        "url": "https://www.notion.com/careers",
-        "group": "hiring"
+        "url": "https://www.capfinch.com/company-notion.html",
+        "group": "web search"
       },
       {
         "id": 16,
-        "url": "https://scoutify.com/companies/notion",
-        "group": "hiring"
-      },
-      {
-        "id": 17,
-        "url": "https://sacra.com/c/notion/",
-        "group": "web search"
-      },
-      {
-        "id": 18,
-        "url": "https://sqmagazine.co.uk/notion-statistics/",
-        "group": "web search"
-      },
-      {
-        "id": 19,
-        "url": "https://pitchbook.com/profiles/company/168506-47",
-        "group": "web search"
-      },
-      {
-        "id": 20,
-        "url": "https://sqmagazine.co.uk/how-many-people-work-at-notion/",
-        "group": "web search"
-      },
-      {
-        "id": 21,
-        "url": "https://settervc.com/company/notion",
-        "group": "web search"
-      },
-      {
-        "id": 22,
-        "url": "https://www.cnbc.com/2025/09/18/notion-launches-ai-agent-as-it-crosses-500-million-in-annual-revenue.html",
-        "group": "web search"
-      },
-      {
-        "id": 23,
-        "url": "https://blog.mexc.com/finance/notion-ipo-2026-valuation-competitors-how-to-invest/",
-        "group": "web search"
-      },
-      {
-        "id": 24,
-        "url": "https://axis-intelligence.com/notion-statistics/",
-        "group": "web search"
-      },
-      {
-        "id": 25,
-        "url": "https://sacra.com/research/notion-at-865m-year-growing-82-yoy/",
-        "group": "web search"
-      },
-      {
-        "id": 26,
-        "url": "https://www.reworked.co/collaboration-productivity/notion-30-introduces-ai-agents-for-task-automation/",
-        "group": "web search"
-      },
-      {
-        "id": 27,
-        "url": "https://techcrunch.com/2026/05/13/notion-just-turned-its-workspace-into-a-hub-for-ai-agents/",
-        "group": "web search"
-      },
-      {
-        "id": 28,
-        "url": "https://betanews.com/article/notion-developer-platform-ai-agents/",
-        "group": "web search"
-      },
-      {
-        "id": 29,
-        "url": "https://tracxn.com/d/companies/notion/__LQ8wyN9zLT-OwulhqbMYvw0Ayznneiugbu_OaKuGD4U",
+        "url": "https://tavily.com/knowledge/company/7SBmAchUBYYa",
         "group": "web search"
       }
     ],
@@ -272,42 +226,35 @@
     "partial_errors": {},
     "source_urls": {
       "technology": [
-        "https://www.techaheadcorp.com/blog/tech-stack-powering-notion-block-based-editor/",
-        "https://slashdev.io/blog/breaking-down-notions-tech-stack",
-        "https://newsletter.pragmaticengineer.com/p/notion-going-native-on-ios-and-android",
+        "https://noizz.io/stack/tech-stack-notion",
+        "https://www.uniqueside.io/tech-stack/notion",
         "https://platformchecker.com/blog/notion-tech-stack-2026",
-        "https://www.notion.com/blog/building-and-scaling-notions-data-lake",
-        "https://factorhouse.io/articles/notion-kafka-architecture/",
-        "https://www.builtinsf.com/company/notion/jobs",
-        "https://theirstack.com/en/blog/how-to-discover-technology-stack-of-any-company",
-        "https://stackshare.io/companies/notion"
+        "https://slashdev.io/blog/breaking-down-notions-tech-stack-in-2025",
+        "https://www.techaheadcorp.com/blog/tech-stack-powering-notion-block-based-editor"
       ],
       "hiring": [
-        "https://hirejack.com/companies/notion.so/",
-        "https://www.builtinnyc.com/company/notion/jobs",
-        "https://www.ziprecruiter.com/co/Notion/Jobs/--in-New-York",
-        "https://www.landearly.com/companies/notion",
-        "https://www.jobfinder-ai.com/companies/notion",
-        "https://www.notion.com/careers",
-        "https://scoutify.com/companies/notion"
+        "https://aipplify.com/companies/notion",
+        "https://job-boards.greenhouse.io/notion/jobs/6076643003",
+        "https://www.landed.jobs/companies/notion",
+        "https://devsunite.com/companies/notion",
+        "https://jobseek.dev/companies/notion"
       ],
       "web_search": [
-        "https://sacra.com/c/notion/",
-        "https://sqmagazine.co.uk/notion-statistics/",
-        "https://pitchbook.com/profiles/company/168506-47",
-        "https://sqmagazine.co.uk/how-many-people-work-at-notion/",
-        "https://settervc.com/company/notion",
-        "https://www.cnbc.com/2025/09/18/notion-launches-ai-agent-as-it-crosses-500-million-in-annual-revenue.html",
-        "https://blog.mexc.com/finance/notion-ipo-2026-valuation-competitors-how-to-invest/",
-        "https://axis-intelligence.com/notion-statistics/",
-        "https://sacra.com/research/notion-at-865m-year-growing-82-yoy/",
-        "https://www.reworked.co/collaboration-productivity/notion-30-introduces-ai-agents-for-task-automation/",
-        "https://techcrunch.com/2026/05/13/notion-just-turned-its-workspace-into-a-hub-for-ai-agents/",
-        "https://betanews.com/article/notion-developer-platform-ai-agents/",
-        "https://tracxn.com/d/companies/notion/__LQ8wyN9zLT-OwulhqbMYvw0Ayznneiugbu_OaKuGD4U"
+        "https://dexteragent.ai/companies/notion-1771895713",
+        "https://getleadwave.io/dossier/notion",
+        "https://fundbat.com/company/notion",
+        "https://siliconvalleyjournals.com/company/notion",
+        "https://www.capfinch.com/company-notion.html",
+        "https://tavily.com/knowledge/company/7SBmAchUBYYa"
       ]
     }
   },
+  "company": {
+    "name": "Notion",
+    "domain": "notion.com",
+    "match": "website",
+    "typed": "Notion"
+  },
   "product_description": "Security compliance automation for scaling SaaS companies.",
-  "analyzed_at": "2026-10-17T18:27:21.787052+00:00"
+  "analyzed_at": "2026-12-19T17:28:14.495083+00:00"
 }

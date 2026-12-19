@@ -13,6 +13,7 @@ its domain:
   fictional company finds nothing, but the verdict is marked unconfirmed).
 """
 import difflib
+import html
 import ipaddress
 import logging
 import re
@@ -171,10 +172,14 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = (), spelli
     redirects = {p["probed"]: p["domain"] for p in probes}
     by_domain: dict[str, dict] = {}
 
-    def add(domain: str, title: str, score: float, rank: int) -> None:
+    homepage_titles: dict[str, str] = {}
+
+    def add(domain: str, title: str, score: float, rank: int, homepage: bool = False) -> None:
         label = domain_label(domain)
         title_name = _title_name(title)
         name = title_name if title_name and similarity(title_name, label) >= 0.6 else label.capitalize()
+        if homepage and title.strip():
+            homepage_titles.setdefault(domain, title)
         current = by_domain.get(domain)
         if current is None or score > current["score"]:
             by_domain[domain] = {"name": name, "domain": domain, "score": score,
@@ -196,13 +201,15 @@ def _candidates(typed: str, results: list[dict], probes: list[dict] = (), spelli
         title_score = score(title_name) if title_name and (is_homepage or similarity(title_name, label) >= MATCH_SCORE) else 0
         if similarity(typed, label) < 1.0:
             title_score = min(title_score, 0.95)
-        add(domain, result.get("title") or "", max(score(label), title_score), rank)
+        add(domain, result.get("title") or "", max(score(label), title_score), rank, homepage=is_homepage)
 
     for probe in probes:
         if probe["domain"] not in _DIRECTORY_DOMAINS:
-            add(probe["domain"], probe["title"], score(domain_label(probe["domain"])), len(results) + probe["order"])
+            add(probe["domain"], probe["title"], score(domain_label(probe["domain"])), len(results) + probe["order"],
+                homepage=True)
 
     for candidate in by_domain.values():
+        candidate["description"] = _description(homepage_titles.get(candidate["domain"], ""), candidate["name"])
         candidate["mentions"] = _mentions(candidate["domain"], results)
         candidate["exact"] = similarity(typed, domain_label(candidate["domain"])) == 1.0
     return sorted(by_domain.values(), key=lambda c: (-c["score"], not c["exact"], -c["mentions"], c["rank"]))
@@ -230,11 +237,23 @@ def choose(typed: str, results: list[dict], probes: list[dict] = (), spelling: s
     if (not same_name_rival and leader["mentions"] >= DOMINANT_MENTIONS
             and all(leader["mentions"] >= 2 * c["mentions"] for c in close if c is not leader)):
         return {"status": "resolved", "company": _public(leader)}
-    return {"status": "ambiguous", "candidates": [_public(c) for c in strong[:MAX_CANDIDATES]]}
+    return {"status": "ambiguous", "candidates": [
+        {**_public(c), "description": c["description"]} for c in strong[:MAX_CANDIDATES]
+    ]}
 
 
 def _public(candidate: dict) -> dict:
     return {"name": candidate["name"], "domain": candidate["domain"]}
+
+
+def _description(title: str, name: str) -> str:
+    """A homepage title as a one-line hint of what a company does, for telling same-name companies apart
+    ("Home | Apollo Global Management", "The AI GTM System for Go-to-Market Teams"). Empty when the title is
+    only the name."""
+    text = re.sub(r"\s+", " ", html.unescape(title or "")).strip()
+    if not text or "".join(_words(text)) == "".join(_words(name)):
+        return ""
+    return text if len(text) <= 80 else text[:79].rsplit(" ", 1)[0] + "…"
 
 
 def _assert_public_host(host: str) -> None:

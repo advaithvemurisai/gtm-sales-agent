@@ -353,15 +353,22 @@ function App() {
         <nav><a href="#example" onClick={navigate('example')}>Examples</a><a href="#how-it-works" onClick={navigate('how-it-works')}>Method</a></nav>
       </header>
       {error && (
-        <div className={`notice ${error.code === 'demo_paused' ? 'notice-paused' : 'notice-error'}`} role="alert">
+        <div className={`notice ${error.code === 'demo_paused' || error.code === 'choose_company' ? 'notice-paused' : 'notice-error'}`} role="alert">
           <span>{error.code === 'demo_paused' ? 'Live research is paused right now. ' : error.message}</span>
           {error.code === 'demo_paused' && phase === 'input' && <a href="#example">See a real example below.</a>}
           {error.code === 'network' && lastRequest && <button type="button" onClick={() => handleAnalyze(lastRequest, lastRequest.icp_profile)}>Try again</button>}
-          {error.code === 'choose_company' && lastRequest && error.candidates?.map((candidate) => (
-            <button key={candidate.domain} type="button" onClick={() => chooseCompany(candidate)}>
-              {candidate.name} <span className="mono">· {candidate.domain}</span>
-            </button>
-          ))}
+          {error.code === 'choose_company' && lastRequest && (
+            <ul className="company-choices">
+              {error.candidates?.map((candidate) => (
+                <li key={candidate.domain}>
+                  <button type="button" onClick={() => chooseCompany(candidate)}>
+                    <span className="choice-name">{candidate.name} <span className="mono">{candidate.domain}</span></span>
+                    {candidate.description && <span className="choice-note">{candidate.description}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -369,7 +376,7 @@ function App() {
         <div role="status" aria-live="polite" className="loading">
           <h1 className="loading-title">Checking {companyName}<span>…</span></h1>
           <Stages vertical active={stage} skipped={STAGES.slice(0, STAGES.findIndex(({ id }) => id === stage)).map(({ id }) => id).filter((id) => !seenStages.includes(id))} />
-          <p className="elapsed">{String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:{String(elapsedSeconds % 60).padStart(2, '0')} elapsed · usually 20–60s</p>
+          <p className="elapsed">{String(Math.floor(elapsedSeconds / 60)).padStart(2, '0')}:{String(elapsedSeconds % 60).padStart(2, '0')} elapsed · usually 10–25s</p>
         </div>
       )}
 

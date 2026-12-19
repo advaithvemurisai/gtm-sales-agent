@@ -156,6 +156,12 @@ a { color: var(--accent); }
 .notice-paused { background: var(--accent-soft); }
 .notice-error { background: var(--deprioritize-soft); color: var(--deprioritize); }
 .notice a, .notice button { color: var(--accent); font-weight: 600; background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.company-choices { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.notice .company-choices button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 320px; padding: 8px 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--paper, #fff); color: var(--ink); text-align: left; text-decoration: none; font-weight: 400; }
+.notice .company-choices button:hover, .notice .company-choices button:focus-visible { border-color: var(--accent); }
+.choice-name { font-weight: 600; }
+.choice-name .mono { margin-left: 6px; font-weight: 400; color: var(--ink-3); }
+.choice-note { font-size: 13px; color: var(--ink-3); }
 
 /* Result dossier */
 .dossier { max-width: 1160px; margin: 0 auto; padding: 28px 24px 96px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
